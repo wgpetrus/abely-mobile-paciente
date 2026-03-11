@@ -1,0 +1,127 @@
+llms/design-llms.txt
+
+Baseado na arquitetura modular do projeto (`core_features`, `inner_features`, `border_features`).
+
+Objetivo: manter consistência visual, previsibilidade e alinhamento total com `lib/app_theme.dart`.
+
+---
+
+# Regra estrutural principal
+
+1. Fonte da verdade
+
+* `lib/app_theme.dart` é a única fonte oficial de cores, tipografia e tokens visuais.
+* Nenhum widget pode contrariar o tema.
+* Este arquivo apenas operacionaliza decisões para LLM.
+
+2. Proibição absoluta
+
+* Nunca hardcode:
+  * `Colors.*`
+  * `Color(0x...)`
+  * `TextStyle`
+  * tamanhos arbitrários de fonte
+
+* Sempre usar:
+  * `Get.theme.colors`
+  * `Get.textTheme`
+  * `Get.isDarkMode` * NESSE PROJETO SÓ TEM TEMA CLARO, ENTÃO É DESNECESSÁRIO
+  * `Get.changeThme` * IGNORAR PELO MOTIVO ACIMA
+
+3. A LLM nunca altera `app_theme.dart`
+
+* Só modificar o tema se o usuário pedir explicitamente.
+
+---
+
+# Tokens atuais do tema (resumo operacional)
+
+(Conferir sempre no `app_theme.dart` antes de gerar código)
+
+* primary: `#005C63`
+* secondary: `#E7B96F`
+* background: `#FDF6ED`
+
+Se houver divergência:
+
+* considerar `app_theme.dart` correto
+* atualizar este arquivo
+* nunca o contrário
+
+---
+
+# Layout e espaçamento
+
+Padrões obrigatórios:
+
+* borderRadius: `12`
+* padding interno padrão de página: `12`
+* margin padrão: `12`
+* espaçamento entre widgets:
+  * 12
+  * 6
+  * 3
+
+Não usar valores fora dessa escala para mais ou para menos.
+
+---
+
+# Uso de widgets
+
+1. Não usar `TextField` cru se existir widget padronizado em `core/widgets`.
+
+2. Priorizar:
+
+* widgets reutilizáveis do `core/widgets`
+* componentes específicos da feature apenas quando necessário
+
+3. Não usar:
+
+* `Ink`
+* `InkWell`
+* variações baseadas nesses widgets ou outros widgets não comuns
+
+---
+
+# Processo obrigatório antes de gerar/editar widget
+
+A LLM deve:
+
+1. Ler `lib/app_theme.dart`.
+2. Comparar com este `design-llms.txt`.
+3. Se houver divergência:
+   * considerar o tema como correto
+   * reescrever a seção divergente aqui
+4. Só então gerar/editar o widget. Baseado nas instruções do Agents.md
+
+---
+
+# Regras de consistência com arquitetura
+
+* Widget genérico → `core/widgets`
+* Widget específico → `features/.../widgets`
+* Não criar variação visual fora do padrão do tema.
+* Não criar “micro-tema” dentro de feature.
+* Não duplicar tokens visuais localmente.
+
+---
+
+# Checklist obrigatório (antes de finalizar código)
+
+* Nenhuma cor hardcoded?
+* Nenhum TextStyle hardcoded?
+* borderRadius = 12?
+* Espaçamentos seguem escala 12/6/3?
+* Está usando widget do core quando deveria?
+* Não utilizou Ink/InkWell?
+* Conferiu app_theme.dart?
+
+Se alguma resposta for “não”, corrigir antes de finalizar.
+
+---
+
+Se quiser, posso também:
+
+* Compactar ainda mais (versão ultra-minimalista para LLM),
+* Ou transformar isso em um “modo estrito” com regras bloqueantes explícitas,
+* Ou integrar esse guia diretamente ao checklist técnico final da arquitetura.

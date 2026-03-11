@@ -1,0 +1,142 @@
+Guia de Logs e Debug
+Escopo deste arquivo: APENAS regras de logs, prints e debug em código Dart.
+Nenhuma regra de comentário ou arquitetura aqui.
+
+---
+
+1) Filosofia base
+
+Log existe para rastrear comportamento em produção e facilitar investigação de erro.
+Não existe para confirmar que o código executou — isso é função do debugger.
+
+Ruim:
+  print('entrou no metodo');
+  print('salvou');
+
+Bom:
+  logger.erro('[PerfilRepository] falha ao salvar perfil — ${e.toString()}');
+
+Regra: se o log não ajuda a diagnosticar um problema real em produção, ele não deveria existir.
+
+---
+
+2) print() é proibido
+
+Nenhum print() pode existir em nenhuma camada em nenhuma situação.
+Usar sempre o logger do projeto (definido em core/helpers).
+
+Também proibido:
+- debugPrint() solto sem flag de ambiente
+- print() comentado deixado no código ("// print(dados)")
+- log() da dart:developer sem passar pelo wrapper do projeto
+
+Único caso permitido para debugPrint: dentro do próprio wrapper de logger do projeto,
+controlado por flag de ambiente.
+
+---
+
+3) Onde log é permitido
+
+Repository:
+- Erro de integração com Firebase, API ou serviço externo
+- Fallback ativado (quando o comportamento muda por causa do erro)
+
+Controller:
+- Erro de fluxo crítico que não é tratável na UI
+- Situação inesperada que não deveria ocorrer em condições normais
+
+Helper/Serviço:
+- Erros internos de parsing ou transformação de dados
+
+NUNCA em:
+- View ou Widget (nenhum log de UI)
+- Model (sem dependência de infraestrutura)
+- Build, initState, ou ciclo de vida de widget
+
+---
+
+4) Níveis de log e quando usar
+
+erro:
+  Algo quebrou e o fluxo não pode continuar normalmente.
+  Ex: falha ao salvar no Firebase, timeout de API, parse inválido de dado crítico.
+
+  logger.erro('[PerfilRepository] erro ao carregar perfil — ${e.toString()}');
+
+aviso:
+  Algo inesperado aconteceu mas o fluxo continuou com fallback.
+  Ex: campo ausente no documento, valor fora do esperado tratado com default.
+
+  logger.aviso('[PerfilRepository] campo "telefone" ausente, usando vazio como fallback');
+
+info:
+  Evento relevante de negócio para rastreabilidade em produção.
+  Usar com moderação — não logar cada passo do fluxo.
+  Ex: usuário autenticado, perfil salvo com sucesso após operação crítica.
+
+  logger.info('[AuthRepository] usuário autenticado — ${uid}');
+
+Não existe nível "debug" para código que vai para produção.
+Se precisar de log só em desenvolvimento, usar flag de ambiente explícita.
+
+---
+
+5) Padrão de mensagem
+
+Formato obrigatório:
+  [NomeClasse] ação realizada ou falha — contexto relevante
+
+Regras:
+- Sempre com o nome da classe entre colchetes no início
+- Sem emoji
+- Sem ponto de exclamação
+- Sem caixa alta desnecessária
+- Contexto relevante após o traço (ex: ID do documento, tipo do erro, valor recebido)
+- Em português, igual ao padrão do projeto
+
+Ruim:
+  logger.erro('ERRO!!!');
+  logger.erro('deu ruim no salvar');
+  logger.info('ok');
+
+Bom:
+  logger.erro('[ItemRepository] falha ao deletar item — id: $idItem, erro: ${e.toString()}');
+  logger.aviso('[PerfilController] resposta inesperada do repositório, exibindo erro genérico');
+  logger.info('[AuthRepository] sessão encerrada — uid: $uid');
+
+---
+
+6) O que nunca logar
+
+- Senhas, tokens, chaves de API
+- Dados pessoais completos (CPF, email, telefone) — se necessário, logar apenas prefixo/sufixo mascarado
+- Objetos inteiros sem filtro (risco de expor dados sensíveis)
+- Stack trace completo em produção sem sanitização
+- Dados que identificam comportamento do usuário de forma não consentida
+
+---
+
+7) Limpeza obrigatória antes de commit
+
+- Nenhum print() pode estar no código, nem comentado
+- Nenhum debugPrint() fora do wrapper do projeto
+- Nenhum log de teste ("// logger.info('testando aqui')")
+- Nenhum bloco de log temporário adicionado durante desenvolvimento
+
+Se o CI/lint do projeto tiver regra para print(), ela é a fonte de verdade.
+Este guia não substitui — complementa.
+
+---
+
+8) Checklist de logs
+
+Antes de considerar o arquivo pronto:
+- Nenhum print() ou debugPrint() solto no código?
+- Logs estão apenas em repository, controller ou helper?
+- Nível de log está correto para cada situação (erro, aviso, info)?
+- Mensagem segue o formato [Classe] ação — contexto?
+- Nenhum dado sensível sendo logado?
+- Nenhum log de teste ou temporário foi deixado?
+- Nenhum emoji nas mensagens de log?
+
+Se qualquer resposta for "não", o arquivo não está conforme o padrão.

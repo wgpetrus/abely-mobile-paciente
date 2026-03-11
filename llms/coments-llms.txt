@@ -1,0 +1,175 @@
+Guia de Comentários
+Escopo deste arquivo: APENAS regras de comentários em código Dart.
+Nenhuma regra de log, debug ou arquitetura aqui.
+
+---
+
+1) Filosofia base
+
+Comentário deve dizer POR QUE, não O QUE.
+O código já diz o que está sendo feito. O comentário existe para explicar
+a decisão, a restrição, a exceção ou o contexto que o código sozinho não transmite.
+
+Ruim:
+  // incrementa o contador
+  contador++;
+
+Bom:
+  // Firebase não aceita campo nulo nesse endpoint, fallback para 0
+  contador = valor ?? 0;
+
+Regra: se remover o comentário e o código ainda for completamente óbvio, o comentário não devia existir.
+
+---
+
+2) Quando usar /// (documentação pública)
+
+Obrigatório em:
+- Classe principal de qualquer camada (widget, controller, repository, model, helper)
+- Cada factory constructor
+- Métodos e funções públicas não triviais
+- Helpers estáticos públicos (show, open, formatar, etc.)
+- Enums e seus valores quando o nome não é autoexplicativo
+
+Padrão por tipo:
+
+Classe principal:
+  /// Gerencia o estado e fluxo da tela de perfil do usuário.
+  class PerfilController ...
+
+Classe de variação interna:
+  /// Variação de exclusão do botão de ação.
+  ///
+  /// Usado através de BotaoAcao.deletar()
+  class _BotaoAcaoDeletar ...
+
+Factory constructor:
+  /// Variação para ação destrutiva (ex: exclusão de item).
+  factory BotaoAcao.deletar(...)
+
+Helper público estático:
+  /// Exibe o sheet de confirmação de saída.
+  static Future<void> exibir(BuildContext context, ...)
+
+Método público relevante:
+  /// Valida e envia os dados do formulário.
+  /// Retorna false se houver erro de validação.
+  Future<bool> aoSubmeter()
+
+Exemplo de uso (apenas quando agrega):
+  /// Exemplo:
+  /// ```dart
+  /// BotaoAcao.deletar(onTap: removerItem)
+  /// ```
+
+---
+
+3) Quando usar // (comentário inline)
+
+Usar apenas para:
+- Explicar decisão não óbvia de negócio
+- Documentar restrição de biblioteca/API externa
+- Marcar workaround com motivo claro
+- Separar blocos lógicos dentro de métodos longos (sem exagero)
+
+Ruim:
+  // define o nome
+  nome = dados['nome'];
+
+  // tenta salvar
+  await repositorio.salvar(perfil);
+
+Bom:
+  // campo retorna null em contas antigas, normalizar antes de exibir
+  nome = dados['nome'] ?? '';
+
+  // ordem importa: salvar perfil antes de atualizar cache local
+  await repositorio.salvar(perfil);
+  await cache.atualizar(perfil);
+
+---
+
+4) Proibições absolutas
+
+- Sem emojis em nenhum tipo de comentário
+- Sem comentários de rascunho ("// tentando fazer X", "// aqui eu faço Y")
+- Sem código comentado para "deixar de backup" — para isso existe git
+- Sem comentários desatualizados que contradizem o código atual
+- Sem comentários que apenas repetem o nome do método/variável
+- Sem bloco de comentário de autoria ou data ("// criado por João em 10/01")
+- Sem TODO sem contexto ("// TODO: arrumar isso") — se tiver TODO, explicar o quê e por quê ainda não foi feito
+
+---
+
+5) Regras de tamanho e estilo
+
+- Comentário /// de classe: máximo 2 linhas de resumo
+- Comentário /// de método: máximo 3 linhas
+- Comentário // inline: máximo 1 linha; se precisar de mais, algo está errado no código
+- Primeira letra maiúscula, sem ponto final
+- Escrever em português, igual ao padrão do projeto
+- Sem abreviações que não sejam universais (ok: ID, URL, API — não ok: "cfg", "tmp", "proc")
+
+---
+
+6) Camadas e suas responsabilidades de comentário
+
+View/Widget:
+- /// na classe e factories
+- // apenas para workaround de layout não óbvio
+- Sem comentário de regra de negócio (regra de negócio não deve estar na view)
+
+Controller:
+- /// na classe e métodos públicos de fluxo
+- // para decisões de orquestração não óbvias
+- // para explicar ordem de operações quando a sequência importa
+
+Repository:
+- /// na classe e em cada método público
+- // para comportamento específico de API/Firebase (ex: limitações, quirks)
+- // para fallback com motivo explicado
+
+Model:
+- /// na classe
+- // apenas em parsings não triviais (ex: campo com formato legado)
+
+Helper:
+- /// em tudo que for público
+- // para casos de exceção ou edge case
+
+---
+
+7) Checklist de comentários
+
+Antes de considerar o arquivo pronto:
+- Todo /// está presente onde é obrigatório?
+- Nenhum comentário repete o que o código já diz?
+- Nenhum código comentado foi deixado para trás?
+- Nenhum TODO sem contexto foi adicionado?
+- Nenhum emoji foi usado?
+- Os comentários estão em português?
+- Comentários inline têm no máximo 1 linha?
+
+Se qualquer resposta for "não", o arquivo não está conforme o padrão.
+
+8) llms.txt por feature
+
+Regras obrigatórias:
+- Toda feature DEVE ter um arquivo `z_llms.txt` na raiz da sua pasta
+- O nome deve ser `z_llms.txt` (com prefixo `z_`) para organização visual dos arquivos
+- ÚNICA pessoa que cria/edita llms é o DESENVOLVEDOR
+- A IA NUNCA deve criar arquivos llms.txt por conta própria
+- A IA pode sugerir conteúdo, mas a criação é exclusiva do dev
+
+Conteúdo a cobrir:
+- Objetivo: descrever a feature de forma técnica e enxuta para que modelos de IA entendam o contexto sem precisar ler o código
+- Escrito em português, sem enrolação
+- Deve conter: o que a feature faz, quais são seus fluxos principais, quais dependências externas ela tem (repositórios, serviços, outras features), e qualquer restrição ou decisão de arquitetura relevante
+- Não é documentação para humano — é contexto para IA, então sem texto decorativo, sem introdução, direto ao ponto
+- Deve ser atualizado sempre que a feature mudar de forma relevante (novo fluxo, nova dependência, mudança de responsabilidade)
+- Proibido: descrições vagas ("gerencia o perfil"), listas de arquivos que o modelo já consegue ver, repetir o que os llms.txt globais já cobrem
+
+Exemplo de nomenclatura:
+- `lib/features/inner_features/perfil/z_llms.txt`
+- `lib/features/core_features/auth/z_llms.txt`
+- `lib/core/widgets/z_llms.txt`

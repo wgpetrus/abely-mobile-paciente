@@ -1,0 +1,83 @@
+Widgets padrão do projeto (fonte operacional para IA)
+
+Escopo:
+- Descrever quais widgets padrão existem em `lib/core/widgets`.
+- Mostrar como usar cada um e suas variações públicas.
+- Servir de catálogo obrigatório para uso de IA.
+
+Regra de manutenção (obrigatória):
+- Sempre que um novo widget (ou grupo de widgets) for criado em `lib/core/widgets`, este arquivo DEVE ser atualizado no mesmo PR/alteração.
+- Se não atualizar este arquivo, a alteração de widget está incompleta.
+
+Regra de nomenclatura:
+- Todo widget em `core/widgets` deve seguir o padrão `AbelyNomeDoWidget`
+- Exemplos: `AbelyDialog`, `AbelyButton`, `AbelyField`, `AbelySelector`
+- A primeira letra após "Abely" deve ser maiúscula (PascalCase)
+
+Widgets padrão de estrutura (scaffold):
+- Widgets que compõem a estrutura base de telas (appbar, container, title, loading)
+- Devem ficar em `core/widgets/scaffold/`
+- Exemplos: `AbelyAppBar`, `AbelyContainer`, `AbelyTitle`, `AbelyLoading`
+
+---
+
+## INSTRUÇÕES PARA CRIAÇÃO DE WIDGETS
+
+Quando criar widgets em `lib/core/widgets`:
+
+1. Nomenclatura obrigatória: `AbelyNomeDoWidget` (PascalCase após "Abely")
+
+2. Organização por pastas:
+   - `scaffold/` - estrutura base (appbar, container, loading, etc)
+   - `buttons/` - botões e ações
+   - `inputs/` - campos de entrada e formulários
+   - `dialogs/` - dialogs, sheets e snackbars
+   - `cards/` - cards e containers de conteúdo
+   - `lists/` - listas e tiles
+   - `navigation/` - navegação (bottom nav, drawer, tabs)
+   - `media/` - imagens e avatares
+   - `spacing/` - espaçamentos e divisores
+   - Outras pastas conforme necessário
+
+3. Estrutura de documentação (quando criar widget):
+   - Arquivo base
+   - Descrição breve e direta
+   - Parâmetros (obrigatórios e opcionais)
+   - Variações (factories, se houver)
+   - Métodos estáticos (se houver)
+   - Exemplo de uso básico
+
+4. Regra de simplicidade:
+   - Antes de criar, perguntar: versão simples ou com factories?
+   - Versão simples = apenas parâmetros essenciais
+   - Factories apenas se houver variações REAIS e NECESSÁRIAS
+   - Widgets de features específicas devem ser ainda mais simples
+
+5. Manutenção:
+   - Sempre atualizar este arquivo quando criar novo widget em `core/widgets`
+   - Manter consistência visual e de comportamento
+   - Preferir API pública do arquivo base
+   - Verificar se widget equivalente já existe antes de criar novo
+
+---
+
+-> Regra de simplicidade para widgets novos:
+
+Antes de criar um widget novo:
+1. PERGUNTAR ao usuário: "Devo criar com factories/customizações ou versão simples?"
+2. Versão simples = apenas parâmetros essenciais (sem factories, sem customização excessiva)
+3. Só adicionar factories se houver variações REAIS e NECESSÁRIAS
+4. Widget específico de feature (não core) deve ser ainda mais simples
+
+Checklist de simplicidade:
+- Precisa de factory? Se sim, quantas variações reais existem?
+- Todos os parâmetros são essenciais ou são "nice to have"?
+- Está criando em core/widgets ou em feature? Feature = mais simples ainda.
+
+---
+
+-> Observações importantes:
+- Preferir sempre a API pública do arquivo base do grupo.
+- Se o grupo possui variações, usar apenas as factories/helpers públicos.
+- Não instanciar classes internas de `*_types` direto fora do grupo, exceto quando o próprio arquivo base exigir composição interna.
+- Antes de criar widget novo, verificar se já existe equivalente no catálogo acima.
