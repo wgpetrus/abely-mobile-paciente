@@ -9,6 +9,12 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  get: ^4.6.6
+  font_awesome_flutter: ^10.7.0
+  mask_text_input_formatter: ^2.9.0
+  wolt_modal_sheet: ^0.9.2
+  intl: ^0.19.0
+  flutter_dotenv: ^5.1.0
 
 dev_dependencies:
   flutter_test:
@@ -17,3 +23,55 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  
+  assets:
+    - .env
+  
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: lib/assets/font/Poppins-Thin.ttf
+          weight: 100
+        - asset: lib/assets/font/Poppins-ThinItalic.ttf
+          weight: 100
+          style: italic
+        - asset: lib/assets/font/Poppins-ExtraLight.ttf
+          weight: 200
+        - asset: lib/assets/font/Poppins-ExtraLightItalic.ttf
+          weight: 200
+          style: italic
+        - asset: lib/assets/font/Poppins-Light.ttf
+          weight: 300
+        - asset: lib/assets/font/Poppins-LightItalic.ttf
+          weight: 300
+          style: italic
+        - asset: lib/assets/font/Poppins-Regular.ttf
+          weight: 400
+        - asset: lib/assets/font/Poppins-Italic.ttf
+          weight: 400
+          style: italic
+        - asset: lib/assets/font/Poppins-Medium.ttf
+          weight: 500
+        - asset: lib/assets/font/Poppins-MediumItalic.ttf
+          weight: 500
+          style: italic
+        - asset: lib/assets/font/Poppins-SemiBold.ttf
+          weight: 600
+        - asset: lib/assets/font/Poppins-SemiBoldItalic.ttf
+          weight: 600
+          style: italic
+        - asset: lib/assets/font/Poppins-Bold.ttf
+          weight: 700
+        - asset: lib/assets/font/Poppins-BoldItalic.ttf
+          weight: 700
+          style: italic
+        - asset: lib/assets/font/Poppins-ExtraBold.ttf
+          weight: 800
+        - asset: lib/assets/font/Poppins-ExtraBoldItalic.ttf
+          weight: 800
+          style: italic
+        - asset: lib/assets/font/Poppins-Black.ttf
+          weight: 900
+        - asset: lib/assets/font/Poppins-BlackItalic.ttf
+          weight: 900
+          style: italic

@@ -1,0 +1,130 @@
+Sistema de Widgets Abely
+
+Objetivo:
+Fornecer componentes reutilizáveis padronizados para construção de interfaces no aplicativo Abely.
+Todos os widgets seguem Material Design 3, usam tema centralizado e mantêm consistência visual.
+
+Organização:
+Os widgets estão organizados em 9 categorias por funcionalidade:
+
+1. scaffold/ - Componentes estruturais de tela
+2. buttons/ - Botões e ações
+3. inputs/ - Campos de entrada e formulários
+4. dialogs/ - Modais, sheets e snackbars
+5. cards/ - Cards e containers de conteúdo
+6. lists/ - Listas e estados vazios
+7. navigation/ - Navegação (bottom nav, tabs, chips)
+8. media/ - Imagens, avatares e upload
+9. Raiz - Utilitários (badge, rating)
+
+Nomenclatura:
+- Todos os widgets seguem o padrão AbelyNomeDoWidget
+- Primeira letra após "Abely" é maiúscula (PascalCase)
+- Exemplos: AbelyButton, AbelyTextField, AbelyCard
+
+Padrão de Variações:
+Muitos widgets usam factory constructors para variações comuns:
+- AbelyButton.primary(), AbelyButton.secondary(), AbelyButton.text()
+- AbelyAvatar.small(), AbelyAvatar.medium(), AbelyAvatar.large()
+- AbelyDialog.confirm(), AbelyDialog.alert(), AbelyDialog.success()
+
+Integração com Tema:
+- Cores: Get.theme.colorScheme (primary, secondary, surface, etc)
+- Cores semânticas: Get.theme.semanticColors (success, error, warning, info)
+- Tipografia: Get.textTheme (bodyLarge, titleMedium, etc)
+- Nunca usar cores hardcoded (Colors.red, Color(0x...))
+
+Regras de Design:
+- borderRadius: sempre 12px
+- Espaçamento: usar apenas 12px, 6px ou 3px
+- Padding padrão: 12px
+- Margin padrão: 12px
+- Não usar InkWell (usar GestureDetector)
+- Usar theme colors para tudo
+
+Lista de Componentes (37 total):
+
+Scaffold (7):
+- AbelyAppBar - Barra superior com variações (simple, withSearch, withActions)
+- AbelyContainer - Container padronizado com tema
+- AbelyLoading - Indicador de carregamento (default, fullScreen, inline)
+- AbelyTitle - Título de seção
+- AbelySpacer - Espaçamento vertical (small 8px, medium 16px, large 24px, xlarge 32px)
+- AbelyDivider - Divisor visual
+- AbelyProgressIndicator - Indicador de progresso por etapas (círculos numerados conectados, ocupa largura total)
+
+Buttons (3):
+- AbelyButton - Botão principal (primary, secondary, text, icon)
+- AbelyIconButton - Botão de ícone (primary, secondary, outlined)
+- AbelyFloatingButton - Botão flutuante (FAB)
+
+Inputs (8):
+- AbelyTextField - Campo de texto com variações (email, password, phone, cpf, cep, date)
+- AbelyDropdown - Seletor dropdown
+- AbelyCheckbox - Checkbox
+- AbelyRadio - Radio button
+- AbelySwitch - Switch toggle
+- AbelySearchBar - Barra de busca
+- AbelyCalendar - Seletor de data
+- AbelyTimeSlot - Slot de horário selecionável
+
+Dialogs (3):
+- AbelyDialog - Dialog modal (confirm, alert, success, error)
+- AbelyBottomSheet - Bottom sheet (simple, list, form, multiPage)
+- AbelySnackbar - Snackbar de feedback (success, error, info, warning)
+
+Cards (6):
+- AbelyCard - Card genérico
+- AbelyDoctorCard - Card de médico para grid
+- AbelyAppointmentCard - Card de agendamento
+- AbelyNextAppointmentCard - Card de próxima consulta
+- AbelyShortcutCard - Card de atalho
+- AbelyBannerCard - Card de banner promocional
+
+Lists (2):
+- AbelyListTile - Item de lista
+- AbelyEmptyState - Estado vazio com mensagem e ação
+
+Navigation (3):
+- AbelyBottomNav - Navegação inferior (5 itens)
+- AbelyTabBar - Barra de abas
+- AbelyChip - Chip de filtro
+
+Media (3):
+- AbelyAvatar - Avatar circular (small 32px, medium 48px, large 64px, xlarge 96px)
+- AbelyImage - Imagem com loading e erro
+- AbelyUploadBox - Caixa de upload com progresso
+
+Outros (2):
+- AbelyBadge - Badge de status (success, error, warning, info)
+- AbelyRating - Exibição de avaliação com estrelas
+
+Helpers Relacionados:
+- SnackbarService (lib/core/helpers/snackbar_service.dart) - Serviço centralizado para snackbars
+- Logger (lib/core/helpers/logger.dart) - Serviço de logs
+
+Dependências:
+- get: ^4.6.6 (state management e navegação)
+- font_awesome_flutter (ícones)
+- mask_text_input_formatter (máscaras de input)
+- wolt_modal_sheet (bottom sheets multi-página)
+
+Uso:
+Todos os widgets são importados diretamente de seus arquivos em lib/core/widgets/.
+Exemplo: import 'package:abely/core/widgets/buttons/button_widget.dart';
+
+Documentação:
+Cada widget tem documentação /// com:
+- Descrição breve
+- Parâmetros
+- Variações (se houver)
+- Exemplo de uso
+
+Manutenção:
+Ao adicionar novo widget em core/widgets:
+1. Seguir nomenclatura AbelyNomeDoWidget
+2. Usar tema centralizado (nunca hardcode)
+3. Aplicar borderRadius 12px e espaçamento 12/6/3
+4. Documentar com /// e exemplo
+5. Atualizar este arquivo z_llms.txt
+6. Atualizar .kiro/steering/llms/widgets.md

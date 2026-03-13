@@ -159,3 +159,4 @@ lcov.info
 *.pid
 *.seed
 *.lock
+docs/

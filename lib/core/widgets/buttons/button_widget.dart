@@ -1,0 +1,198 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+/// Botão padronizado do aplicativo.
+///
+/// Variações:
+/// - AbelyButton.primary(): Botão preenchido primário
+/// - AbelyButton.secondary(): Botão com borda secundário
+/// - AbelyButton.text(): Botão apenas texto
+/// - AbelyButton.icon(): Botão com ícone e texto
+///
+/// Exemplo:
+/// ```dart
+/// AbelyButton.primary(
+///   text: 'Salvar',
+///   onPressed: () => controller.salvar(),
+/// )
+/// ```
+class AbelyButton extends StatelessWidget {
+  final String? text;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+  final bool isDisabled;
+  final IconData? icon;
+  final bool fullWidth;
+  final ButtonStyle? style;
+
+  const AbelyButton({
+    super.key,
+    this.text,
+    this.onPressed,
+    this.isLoading = false,
+    this.isDisabled = false,
+    this.icon,
+    this.fullWidth = false,
+    this.style,
+  });
+
+  /// Variação para botão primário preenchido.
+  factory AbelyButton.primary({
+    required String text,
+    VoidCallback? onPressed,
+    bool isLoading = false,
+    bool isDisabled = false,
+    bool fullWidth = false,
+  }) {
+    return AbelyButton(
+      text: text,
+      onPressed: onPressed,
+      isLoading: isLoading,
+      isDisabled: isDisabled,
+      fullWidth: fullWidth,
+      style: FilledButton.styleFrom(
+        backgroundColor: Get.theme.colorScheme.primary,
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
+
+  /// Variação para botão secundário com borda.
+  factory AbelyButton.secondary({
+    required String text,
+    VoidCallback? onPressed,
+    bool isLoading = false,
+    bool isDisabled = false,
+    bool fullWidth = false,
+  }) {
+    return AbelyButton(
+      text: text,
+      onPressed: onPressed,
+      isLoading: isLoading,
+      isDisabled: isDisabled,
+      fullWidth: fullWidth,
+      style: OutlinedButton.styleFrom(
+        foregroundColor: Get.theme.colorScheme.primary,
+        side: BorderSide(color: Get.theme.colorScheme.primary),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
+
+  /// Variação para botão apenas texto.
+  factory AbelyButton.text({
+    required String text,
+    VoidCallback? onPressed,
+    bool isLoading = false,
+    bool isDisabled = false,
+    bool fullWidth = false,
+  }) {
+    return AbelyButton(
+      text: text,
+      onPressed: onPressed,
+      isLoading: isLoading,
+      isDisabled: isDisabled,
+      fullWidth: fullWidth,
+      style: TextButton.styleFrom(
+        foregroundColor: Get.theme.colorScheme.primary,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
+
+  /// Variação para botão com ícone e texto.
+  factory AbelyButton.icon({
+    required String text,
+    required IconData icon,
+    VoidCallback? onPressed,
+    bool isLoading = false,
+    bool isDisabled = false,
+    bool fullWidth = false,
+  }) {
+    return AbelyButton(
+      text: text,
+      icon: icon,
+      onPressed: onPressed,
+      isLoading: isLoading,
+      isDisabled: isDisabled,
+      fullWidth: fullWidth,
+      style: FilledButton.styleFrom(
+        backgroundColor: Get.theme.colorScheme.primary,
+        foregroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isButtonDisabled = isDisabled || isLoading || onPressed == null;
+
+    Widget buttonChild;
+    if (isLoading) {
+      buttonChild = SizedBox(
+        height: 20,
+        width: 20,
+        child: CircularProgressIndicator(
+          strokeWidth: 2,
+          valueColor: AlwaysStoppedAnimation<Color>(
+            style?.foregroundColor?.resolve({}) ?? Colors.white,
+          ),
+        ),
+      );
+    } else if (icon != null && text != null) {
+      buttonChild = Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 20),
+          const SizedBox(width: 8),
+          Text(text!),
+        ],
+      );
+    } else {
+      buttonChild = Text(text ?? '');
+    }
+
+    final button = _buildButton(buttonChild, isButtonDisabled);
+
+    if (fullWidth) {
+      return SizedBox(
+        width: double.infinity,
+        child: button,
+      );
+    }
+
+    return button;
+  }
+
+  Widget _buildButton(Widget child, bool isButtonDisabled) {
+    if (style?.backgroundColor != null) {
+      return FilledButton(
+        onPressed: isButtonDisabled ? null : onPressed,
+        style: style,
+        child: child,
+      );
+    } else if (style?.side != null) {
+      return OutlinedButton(
+        onPressed: isButtonDisabled ? null : onPressed,
+        style: style,
+        child: child,
+      );
+    } else {
+      return TextButton(
+        onPressed: isButtonDisabled ? null : onPressed,
+        style: style,
+        child: child,
+      );
+    }
+  }
+}

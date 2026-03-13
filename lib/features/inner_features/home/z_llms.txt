@@ -1,0 +1,35 @@
+Feature principal do aplicativo Abely - interface home com navegação por abas.
+
+Objetivo:
+Fornecer a interface principal do app após autenticação, com navegação por 5 abas e acesso a todas as funcionalidades do paciente.
+
+Fluxos principais:
+1. Home - estrutura principal com bottom navigation (5 abas)
+2. Início - próxima consulta, atalhos, banners, médicos recomendados
+3. Profissionais - busca e filtro de médicos por especialidade
+4. Agendamentos - consultas (próximas, histórico, canceladas)
+5. Favoritos - médicos favoritados pelo usuário
+6. Perfil - dados do usuário e configurações
+7. Detail Pages - telas secundárias (perfil médico, agendamento, edição, etc.)
+
+Dependências externas:
+- Mock data em lib/core/mocks/ (médicos, consultas, usuário, banners)
+- Futura integração com repositories e Firebase
+
+Restrições e decisões de arquitetura:
+- Bottom navigation com 5 abas fixas
+- Estado das abas mantido durante navegação para detail pages
+- Detail pages navegadas com Get.to() (podem voltar)
+- Controllers por aba/fluxo, não um controller único
+- Binding para registrar múltiplos controllers (HomeBinding)
+- Dados carregados de mock data centralizado
+- Validação apenas no onSubmit em formulários
+- Navegação direta sem rotas nomeadas
+
+Estrutura:
+- home_view.dart - estrutura principal com bottom nav
+- tabs/ - implementação de cada aba (inicio, profissionais, agendamentos, favoritos, perfil)
+- pages/ - telas de detalhes e funcionalidades secundárias
+- home_binding.dart - registro de controllers das abas
+
+Estado atual: Implementado com dados mockados, navegação funcional, pronto para integração com repositories.

@@ -1,0 +1,35 @@
+Feature de perfil do usuário no aplicativo Abely.
+
+Objetivo:
+Gerenciar dados pessoais do usuário através de setup inicial (3 etapas) e edição posterior.
+
+Fluxos principais:
+1. Setup - configuração inicial do perfil em 3 etapas obrigatórias:
+   - Etapa 1: Informações pessoais (nome, CPF, nascimento, telefone, gênero, endereço)
+   - Etapa 2: Documentos (upload frente/verso documento)
+   - Etapa 3: Anamnese (6 perguntas de saúde com PageView)
+2. Edição - modificação de dados já cadastrados (mesmo layout do setup)
+
+Dependências externas:
+- Mock data para armazenar dados do usuário
+- DefaultFormatters para máscaras de CPF, telefone, CEP, data
+- Futura integração com PerfilRepository e Firebase Storage
+
+Restrições e decisões de arquitetura:
+- Setup é obrigatório após registro, bloqueia acesso ao app
+- Anamnese usa PageView com 6 páginas (uma pergunta por página)
+- Progress indicator mostra etapa atual (1/6, 2/6, etc.)
+- Validação apenas no onSubmit, campos não validam durante digitação
+- Upload de documentos é opcional (pode pular)
+- Dados salvos em mock data no controller
+- Navegação: setup → home após conclusão
+- Edição acessível via aba Perfil no home
+
+Estrutura:
+- setup/ - fluxo de configuração inicial
+  - setup_view.dart - estrutura principal com PageView
+  - setup_controller.dart - gerencia estado das 3 etapas
+  - pages/ - implementação de cada etapa
+- Edição integrada nas pages do home (editprofile, editdocuments, editanamnesis)
+
+Estado atual: Setup implementado com dados mockados, edição funcional, pronto para integração com repository.

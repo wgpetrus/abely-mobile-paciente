@@ -81,3 +81,1046 @@ Checklist de simplicidade:
 - Se o grupo possui variações, usar apenas as factories/helpers públicos.
 - Não instanciar classes internas de `*_types` direto fora do grupo, exceto quando o próprio arquivo base exigir composição interna.
 - Antes de criar widget novo, verificar se já existe equivalente no catálogo acima.
+
+---
+
+## CATÁLOGO DE WIDGETS (37 componentes)
+
+### 1. SCAFFOLD COMPONENTS (7 componentes)
+Localização: `lib/core/widgets/scaffold/`
+
+#### 1.1 AbelyAppBar
+**Arquivo:** `scaffold/appbar_widget.dart`
+**Descrição:** Barra de navegação superior padronizada com Material Design 3
+
+**Parâmetros principais:**
+- `title` (String?) - Título da barra
+- `showBackButton` (bool) - Exibir botão voltar
+- `actions` (List<Widget>?) - Ações no lado direito
+- `onBack` (VoidCallback?) - Callback do botão voltar
+- `searchField` (Widget?) - Campo de busca customizado
+
+**Variações:**
+- `AbelyAppBar.simple()` - AppBar básica com título
+- `AbelyAppBar.withSearch()` - AppBar com campo de busca
+- `AbelyAppBar.withActions()` - AppBar com botões de ação
+
+**Exemplo:**
+```dart
+AbelyAppBar.simple(
+  title: 'Meu Perfil',
+  showBackButton: true,
+)
+```
+
+#### 1.2 AbelyContainer
+**Arquivo:** `scaffold/container_widget.dart`
+**Descrição:** Container padronizado com tema e configurações visuais
+
+**Parâmetros principais:**
+- `child` (Widget) - Conteúdo do container
+- `padding` (EdgeInsets?) - Espaçamento interno
+- `color` (Color?) - Cor de fundo
+- `borderRadius` (double?) - Raio da borda (padrão 12px)
+- `hasShadow` (bool) - Aplicar sombra
+- `border` (Border?) - Borda customizada
+
+**Exemplo:**
+```dart
+AbelyContainer(
+  padding: EdgeInsets.all(12),
+  hasShadow: true,
+  child: Text('Conteúdo'),
+)
+```
+
+#### 1.3 AbelyLoading
+**Arquivo:** `scaffold/loading_widget.dart`
+**Descrição:** Indicador de carregamento padronizado
+
+**Parâmetros principais:**
+- `size` (double?) - Tamanho do indicador
+- `color` (Color?) - Cor do indicador
+
+**Variações:**
+- `AbelyLoading.default()` - Indicador inline padrão
+- `AbelyLoading.fullScreen()` - Indicador em tela cheia
+- `AbelyLoading.inline()` - Indicador pequeno inline
+
+**Exemplo:**
+```dart
+AbelyLoading.fullScreen()
+```
+
+#### 1.4 AbelyTitle
+**Arquivo:** `scaffold/title_widget.dart`
+**Descrição:** Título padronizado para seções
+
+**Parâmetros principais:**
+- `text` (String) - Texto do título
+- `subtitle` (String?) - Subtítulo opcional
+- `alignment` (TextAlign) - Alinhamento do texto
+- `style` (TextStyle?) - Estilo customizado
+
+**Exemplo:**
+```dart
+AbelyTitle(
+  text: 'Informações Pessoais',
+  subtitle: 'Preencha seus dados',
+)
+```
+
+#### 1.5 AbelySpacer
+**Arquivo:** `scaffold/spacer_widget.dart`
+**Descrição:** Espaçamento vertical padronizado
+
+**Parâmetros principais:**
+- `height` (double) - Altura do espaçamento
+
+**Variações:**
+- `AbelySpacer.small()` - 8px
+- `AbelySpacer.medium()` - 16px
+- `AbelySpacer.large()` - 24px
+- `AbelySpacer.xlarge()` - 32px
+
+**Exemplo:**
+```dart
+AbelySpacer.medium()
+```
+
+#### 1.6 AbelyDivider
+**Arquivo:** `scaffold/divider_widget.dart`
+**Descrição:** Divisor visual padronizado
+
+**Parâmetros principais:**
+- `thickness` (double?) - Espessura do divisor
+- `color` (Color?) - Cor do divisor
+- `isVertical` (bool) - Orientação vertical
+
+**Exemplo:**
+```dart
+AbelyDivider()
+```
+
+#### 1.7 AbelyProgressIndicator
+**Arquivo:** `scaffold/progress_widget.dart`
+**Descrição:** Indicador de progresso por etapas com círculos numerados conectados por linhas
+
+**Comportamento:**
+- Ocupa toda a largura disponível
+- Distribui os passos uniformemente usando `MainAxisAlignment.spaceBetween`
+- Usa Stack para desenhar linhas de fundo e progresso
+- Círculos fixos de 32px de diâmetro
+- Altura fixa de 32px
+
+**Parâmetros principais:**
+- `currentStep` (int) - Etapa atual (1-based)
+- `totalSteps` (int) - Total de etapas
+- `activeColor` (Color?) - Cor da etapa ativa (padrão: primary)
+- `inactiveColor` (Color?) - Cor das etapas inativas (padrão: grey.shade300)
+
+**Exemplo:**
+```dart
+AbelyProgressIndicator(
+  currentStep: 2,
+  totalSteps: 6,
+)
+```
+
+---
+
+### 2. BUTTON COMPONENTS (3 componentes)
+Localização: `lib/core/widgets/buttons/`
+
+#### 2.1 AbelyButton
+**Arquivo:** `buttons/button_widget.dart`
+**Descrição:** Botão principal padronizado com variações
+
+**Parâmetros principais:**
+- `text` (String?) - Texto do botão
+- `onPressed` (VoidCallback?) - Ação ao pressionar
+- `isLoading` (bool) - Estado de carregamento
+- `isDisabled` (bool) - Estado desabilitado
+- `icon` (IconData?) - Ícone opcional
+- `fullWidth` (bool) - Ocupar largura total
+
+**Variações:**
+- `AbelyButton.primary()` - Botão preenchido primário (FilledButton)
+- `AbelyButton.secondary()` - Botão com borda secundário (OutlinedButton)
+- `AbelyButton.text()` - Botão apenas texto
+- `AbelyButton.icon()` - Botão com ícone e texto
+
+**Exemplo:**
+```dart
+AbelyButton.primary(
+  text: 'Salvar',
+  onPressed: () => salvar(),
+  isLoading: carregando,
+)
+```
+
+#### 2.2 AbelyIconButton
+**Arquivo:** `buttons/iconbutton_widget.dart`
+**Descrição:** Botão de ícone padronizado
+
+**Parâmetros principais:**
+- `icon` (IconData) - Ícone do botão
+- `onPressed` (VoidCallback?) - Ação ao pressionar
+- `size` (double?) - Tamanho do ícone
+
+**Variações:**
+- `AbelyIconButton.primary()` - Ícone com fundo primário
+- `AbelyIconButton.secondary()` - Ícone com fundo secundário
+- `AbelyIconButton.outlined()` - Ícone com borda
+
+**Exemplo:**
+```dart
+AbelyIconButton.primary(
+  icon: FontAwesomeIcons.heart,
+  onPressed: () => favoritar(),
+)
+```
+
+#### 2.3 AbelyFloatingButton
+**Arquivo:** `buttons/floating_widget.dart`
+**Descrição:** Botão flutuante de ação (FAB)
+
+**Parâmetros principais:**
+- `icon` (IconData) - Ícone do botão
+- `label` (String?) - Texto opcional
+- `onPressed` (VoidCallback) - Ação ao pressionar
+
+**Exemplo:**
+```dart
+AbelyFloatingButton(
+  icon: FontAwesomeIcons.plus,
+  label: 'Adicionar',
+  onPressed: () => adicionar(),
+)
+```
+
+---
+
+### 3. INPUT COMPONENTS (8 componentes)
+Localização: `lib/core/widgets/inputs/`
+
+#### 3.1 AbelyTextField
+**Arquivo:** `inputs/textfield_widget.dart`
+**Descrição:** Campo de texto padronizado com variações e máscaras
+
+**Parâmetros principais:**
+- `label` (String?) - Rótulo do campo
+- `hint` (String?) - Texto de dica
+- `controller` (TextEditingController?) - Controlador do campo
+- `validator` (String? Function(String?)?) - Função de validação
+- `onChanged` (void Function(String)?) - Callback de mudança
+- `isRequired` (bool) - Campo obrigatório
+- `maxLines` (int?) - Número máximo de linhas
+- `keyboardType` (TextInputType?) - Tipo de teclado
+- `inputFormatters` (List<TextInputFormatter>?) - Formatadores
+- `obscureText` (bool) - Ocultar texto (senha)
+
+**Variações:**
+- `AbelyTextField.email()` - Campo para email
+- `AbelyTextField.password()` - Campo para senha
+- `AbelyTextField.phone()` - Campo para telefone com máscara (##) #####-####
+- `AbelyTextField.cpf()` - Campo para CPF com máscara ###.###.###-##
+- `AbelyTextField.cep()` - Campo para CEP com máscara #####-###
+- `AbelyTextField.date()` - Campo para data com máscara ##/##/####
+
+**Exemplo:**
+```dart
+AbelyTextField.phone(
+  label: 'Telefone',
+  controller: telefoneController,
+)
+```
+
+#### 3.2 AbelyDropdown
+**Arquivo:** `inputs/dropdown_widget.dart`
+**Descrição:** Seletor dropdown padronizado
+
+**Parâmetros principais:**
+- `label` (String?) - Rótulo do campo
+- `items` (List<DropdownMenuItem<T>>) - Itens do dropdown
+- `value` (T?) - Valor selecionado
+- `onChanged` (void Function(T?)?) - Callback de mudança
+- `validator` (String? Function(T?)?) - Função de validação
+
+**Exemplo:**
+```dart
+AbelyDropdown<String>(
+  label: 'Gênero',
+  items: [
+    DropdownMenuItem(value: 'M', child: Text('Masculino')),
+    DropdownMenuItem(value: 'F', child: Text('Feminino')),
+  ],
+  value: generoSelecionado,
+  onChanged: (valor) => setState(() => generoSelecionado = valor),
+)
+```
+
+#### 3.3 AbelyCheckbox
+**Arquivo:** `inputs/checkbox_widget.dart`
+**Descrição:** Checkbox padronizado
+
+**Parâmetros principais:**
+- `label` (String) - Texto do checkbox
+- `value` (bool) - Estado marcado/desmarcado
+- `onChanged` (void Function(bool?)) - Callback de mudança
+
+**Exemplo:**
+```dart
+AbelyCheckbox(
+  label: 'Aceito os termos',
+  value: aceitouTermos,
+  onChanged: (valor) => setState(() => aceitouTermos = valor ?? false),
+)
+```
+
+#### 3.4 AbelyRadio
+**Arquivo:** `inputs/radio_widget.dart`
+**Descrição:** Radio button padronizado
+
+**Parâmetros principais:**
+- `label` (String) - Texto do radio
+- `value` (T) - Valor desta opção
+- `groupValue` (T?) - Valor selecionado do grupo
+- `onChanged` (void Function(T?)) - Callback de mudança
+
+**Exemplo:**
+```dart
+AbelyRadio<String>(
+  label: 'Sim',
+  value: 'sim',
+  groupValue: respostaSelecionada,
+  onChanged: (valor) => setState(() => respostaSelecionada = valor),
+)
+```
+
+#### 3.5 AbelySwitch
+**Arquivo:** `inputs/switch_widget.dart`
+**Descrição:** Switch toggle padronizado
+
+**Parâmetros principais:**
+- `label` (String) - Texto do switch
+- `value` (bool) - Estado ligado/desligado
+- `onChanged` (void Function(bool)) - Callback de mudança
+
+**Exemplo:**
+```dart
+AbelySwitch(
+  label: 'Notificações Push',
+  value: notificacoesAtivas,
+  onChanged: (valor) => setState(() => notificacoesAtivas = valor),
+)
+```
+
+#### 3.6 AbelySearchBar
+**Arquivo:** `inputs/searchbar_widget.dart`
+**Descrição:** Barra de busca padronizada
+
+**Parâmetros principais:**
+- `hint` (String?) - Texto de dica
+- `controller` (TextEditingController?) - Controlador do campo
+- `onChanged` (void Function(String)?) - Callback de mudança
+- `onSubmit` (void Function(String)?) - Callback de submissão
+
+**Exemplo:**
+```dart
+AbelySearchBar(
+  hint: 'Buscar médicos',
+  controller: buscaController,
+  onChanged: (texto) => filtrarMedicos(texto),
+)
+```
+
+#### 3.7 AbelyCalendar
+**Arquivo:** `inputs/calendar_widget.dart`
+**Descrição:** Seletor de data padronizado
+
+**Parâmetros principais:**
+- `selectedDate` (DateTime?) - Data selecionada
+- `availableDates` (List<DateTime>?) - Datas disponíveis
+- `onDateSelected` (void Function(DateTime)) - Callback de seleção
+
+**Exemplo:**
+```dart
+AbelyCalendar(
+  selectedDate: dataSelecionada,
+  availableDates: datasDisponiveis,
+  onDateSelected: (data) => setState(() => dataSelecionada = data),
+)
+```
+
+#### 3.8 AbelyTimeSlot
+**Arquivo:** `inputs/timeslot_widget.dart`
+**Descrição:** Slot de horário selecionável
+
+**Parâmetros principais:**
+- `time` (String) - Horário (ex: "14:00")
+- `isSelected` (bool) - Estado selecionado
+- `isAvailable` (bool) - Estado disponível
+- `onTap` (VoidCallback?) - Callback de seleção
+
+**Exemplo:**
+```dart
+AbelyTimeSlot(
+  time: '14:00',
+  isSelected: horarioSelecionado == '14:00',
+  isAvailable: true,
+  onTap: () => selecionarHorario('14:00'),
+)
+```
+
+---
+
+### 4. DIALOG COMPONENTS (3 componentes)
+Localização: `lib/core/widgets/dialogs/`
+
+#### 4.1 AbelyDialog
+**Arquivo:** `dialogs/dialog_widget.dart`
+**Descrição:** Dialog modal padronizado com variações
+
+**Parâmetros principais:**
+- `title` (String?) - Título do dialog
+- `message` (String) - Mensagem do dialog
+- `confirmText` (String?) - Texto do botão confirmar
+- `cancelText` (String?) - Texto do botão cancelar
+- `onConfirm` (VoidCallback?) - Callback de confirmação
+- `onCancel` (VoidCallback?) - Callback de cancelamento
+
+**Variações:**
+- `AbelyDialog.confirm()` - Dialog de confirmação
+- `AbelyDialog.alert()` - Dialog de alerta
+- `AbelyDialog.success()` - Dialog de sucesso
+- `AbelyDialog.error()` - Dialog de erro
+
+**Método estático:**
+- `AbelyDialog.show()` - Exibe o dialog
+
+**Exemplo:**
+```dart
+AbelyDialog.show(
+  context,
+  AbelyDialog.confirm(
+    message: 'Deseja cancelar o agendamento?',
+    onConfirm: () => cancelarAgendamento(),
+  ),
+)
+```
+
+#### 4.2 AbelyBottomSheet
+**Arquivo:** `dialogs/bottomsheet_widget.dart`
+**Descrição:** Bottom sheet padronizado com variações
+
+**Parâmetros principais:**
+- `title` (String?) - Título do sheet
+- `child` (Widget) - Conteúdo do sheet
+- `height` (double?) - Altura do sheet
+- `isDismissible` (bool) - Pode ser fechado arrastando
+
+**Variações:**
+- `AbelyBottomSheet.simple()` - Sheet simples
+- `AbelyBottomSheet.list()` - Sheet com lista
+- `AbelyBottomSheet.form()` - Sheet com formulário
+- `AbelyBottomSheet.multiPage()` - Sheet com múltiplas páginas (usa wolt_modal_sheet)
+
+**Método estático:**
+- `AbelyBottomSheet.show()` - Exibe o sheet
+
+**Exemplo:**
+```dart
+AbelyBottomSheet.show(
+  context,
+  AbelyBottomSheet.simple(
+    title: 'Filtros',
+    child: ConteudoFiltros(),
+  ),
+)
+```
+
+#### 4.3 AbelySnackbar
+**Arquivo:** `dialogs/snackbar_widget.dart`
+**Descrição:** Snackbar de feedback padronizado (usa SnackbarService internamente)
+
+**Métodos estáticos:**
+- `AbelySnackbar.success()` - Snackbar de sucesso (verde)
+- `AbelySnackbar.error()` - Snackbar de erro (vermelho)
+- `AbelySnackbar.info()` - Snackbar informativo (azul)
+- `AbelySnackbar.warning()` - Snackbar de aviso (amarelo)
+
+**Parâmetros:**
+- `message` (String) - Mensagem a exibir
+- `duration` (Duration?) - Duração da exibição
+
+**Exemplo:**
+```dart
+AbelySnackbar.success('Perfil salvo com sucesso!')
+AbelySnackbar.error('Erro ao salvar perfil')
+```
+
+**Nota:** Internamente usa `SnackbarService` de `lib/core/helpers/snackbar_service.dart`
+
+---
+
+### 5. CARD COMPONENTS (6 componentes)
+Localização: `lib/core/widgets/cards/`
+
+#### 5.1 AbelyCard
+**Arquivo:** `cards/card_widget.dart`
+**Descrição:** Card genérico padronizado
+
+**Parâmetros principais:**
+- `child` (Widget) - Conteúdo do card
+- `onTap` (VoidCallback?) - Ação ao tocar
+- `padding` (EdgeInsets?) - Espaçamento interno
+- `hasShadow` (bool) - Aplicar sombra
+
+**Exemplo:**
+```dart
+AbelyCard(
+  onTap: () => navegarParaDetalhes(),
+  hasShadow: true,
+  child: Text('Conteúdo do card'),
+)
+```
+
+#### 5.2 AbelyDoctorCard
+**Arquivo:** `cards/doctor_widget.dart`
+**Descrição:** Card de médico para exibição em grid 2 colunas
+
+**Parâmetros principais:**
+- `name` (String) - Nome do médico
+- `specialty` (String) - Especialidade
+- `imageUrl` (String?) - URL da foto
+- `rating` (double) - Avaliação (0-5)
+- `isFavorite` (bool) - Estado de favorito
+- `onTap` (VoidCallback?) - Ação ao tocar no card
+- `onFavoriteTap` (VoidCallback?) - Ação ao tocar no favorito
+
+**Exemplo:**
+```dart
+AbelyDoctorCard(
+  name: 'Dr. João Silva',
+  specialty: 'Cardiologista',
+  imageUrl: 'https://...',
+  rating: 4.5,
+  isFavorite: false,
+  onTap: () => verPerfil(),
+  onFavoriteTap: () => toggleFavorito(),
+)
+```
+
+#### 5.3 AbelyAppointmentCard
+**Arquivo:** `cards/appointment_widget.dart`
+**Descrição:** Card de agendamento com informações e ações
+
+**Parâmetros principais:**
+- `doctorName` (String) - Nome do médico
+- `doctorSpecialty` (String) - Especialidade
+- `doctorImageUrl` (String?) - URL da foto
+- `date` (DateTime) - Data do agendamento
+- `time` (String) - Horário
+- `status` (String) - Status (agendado, concluído, cancelado)
+- `onTap` (VoidCallback?) - Ação ao tocar no card
+- `onCancelTap` (VoidCallback?) - Ação de cancelar
+- `onRescheduleTap` (VoidCallback?) - Ação de reagendar
+
+**Exemplo:**
+```dart
+AbelyAppointmentCard(
+  doctorName: 'Dr. João Silva',
+  doctorSpecialty: 'Cardiologista',
+  date: DateTime(2026, 3, 15),
+  time: '14:00',
+  status: 'agendado',
+  onTap: () => verDetalhes(),
+  onCancelTap: () => cancelar(),
+  onRescheduleTap: () => reagendar(),
+)
+```
+
+#### 5.4 AbelyNextAppointmentCard
+**Arquivo:** `cards/nextappointment_widget.dart`
+**Descrição:** Card de próxima consulta para tela inicial
+
+**Parâmetros principais:**
+- `doctorName` (String) - Nome do médico
+- `doctorSpecialty` (String) - Especialidade
+- `doctorImageUrl` (String?) - URL da foto
+- `date` (DateTime) - Data do agendamento
+- `time` (String) - Horário
+- `onTap` (VoidCallback?) - Ação ao tocar
+
+**Exemplo:**
+```dart
+AbelyNextAppointmentCard(
+  doctorName: 'Dr. João Silva',
+  doctorSpecialty: 'Cardiologista',
+  date: DateTime(2026, 3, 15),
+  time: '14:00',
+  onTap: () => verDetalhes(),
+)
+```
+
+#### 5.5 AbelyShortcutCard
+**Arquivo:** `cards/shortcut_widget.dart`
+**Descrição:** Card de atalho para ações rápidas
+
+**Parâmetros principais:**
+- `icon` (IconData) - Ícone do atalho
+- `label` (String) - Texto do atalho
+- `onTap` (VoidCallback) - Ação ao tocar
+
+**Exemplo:**
+```dart
+AbelyShortcutCard(
+  icon: FontAwesomeIcons.calendar,
+  label: 'Agendar Consulta',
+  onTap: () => agendar(),
+)
+```
+
+#### 5.6 AbelyBannerCard
+**Arquivo:** `cards/banner_widget.dart`
+**Descrição:** Card de banner promocional com suporte a carousel
+
+**Parâmetros principais:**
+- `imageUrl` (String?) - URL da imagem
+- `title` (String?) - Título do banner
+- `subtitle` (String?) - Subtítulo
+- `onTap` (VoidCallback?) - Ação ao tocar
+
+**Exemplo:**
+```dart
+AbelyBannerCard(
+  imageUrl: 'https://...',
+  title: 'Promoção',
+  subtitle: 'Consultas com desconto',
+  onTap: () => verPromocao(),
+)
+```
+
+---
+
+### 6. LIST COMPONENTS (2 componentes)
+Localização: `lib/core/widgets/lists/`
+
+#### 6.1 AbelyListTile
+**Arquivo:** `lists/listtile_widget.dart`
+**Descrição:** Item de lista padronizado
+
+**Parâmetros principais:**
+- `title` (String) - Título do item
+- `subtitle` (String?) - Subtítulo opcional
+- `leading` (Widget?) - Widget à esquerda
+- `trailing` (Widget?) - Widget à direita
+- `onTap` (VoidCallback?) - Ação ao tocar
+
+**Exemplo:**
+```dart
+AbelyListTile(
+  title: 'Meus Dados',
+  subtitle: 'Editar informações pessoais',
+  leading: Icon(FontAwesomeIcons.user),
+  trailing: Icon(FontAwesomeIcons.chevronRight),
+  onTap: () => editarDados(),
+)
+```
+
+#### 6.2 AbelyEmptyState
+**Arquivo:** `lists/emptystate_widget.dart`
+**Descrição:** Estado vazio com mensagem e ação opcional
+
+**Parâmetros principais:**
+- `icon` (IconData) - Ícone do estado vazio
+- `message` (String) - Mensagem a exibir
+- `actionText` (String?) - Texto do botão de ação
+- `onActionTap` (VoidCallback?) - Ação do botão
+
+**Exemplo:**
+```dart
+AbelyEmptyState(
+  icon: FontAwesomeIcons.heart,
+  message: 'Nenhum favorito ainda',
+  actionText: 'Explorar médicos',
+  onActionTap: () => navegarParaProfissionais(),
+)
+```
+
+---
+
+### 7. NAVIGATION COMPONENTS (3 componentes)
+Localização: `lib/core/widgets/navigation/`
+
+#### 7.1 AbelyBottomNav
+**Arquivo:** `navigation/bottomnav_widget.dart`
+**Descrição:** Navegação inferior padronizada com 5 itens
+
+**Parâmetros principais:**
+- `currentIndex` (int) - Índice do item selecionado
+- `items` (List<NavigationItem>) - Lista de itens de navegação
+- `onTap` (void Function(int)) - Callback de seleção
+
+**Classe auxiliar:**
+- `NavigationItem` - Define ícone e label de cada item
+
+**Exemplo:**
+```dart
+AbelyBottomNav(
+  currentIndex: indiceAtual,
+  items: [
+    NavigationItem(icon: FontAwesomeIcons.house, label: 'Início'),
+    NavigationItem(icon: FontAwesomeIcons.userDoctor, label: 'Profissionais'),
+    NavigationItem(icon: FontAwesomeIcons.calendar, label: 'Agendamentos'),
+    NavigationItem(icon: FontAwesomeIcons.heart, label: 'Favoritos'),
+    NavigationItem(icon: FontAwesomeIcons.user, label: 'Perfil'),
+  ],
+  onTap: (indice) => mudarTab(indice),
+)
+```
+
+#### 7.2 AbelyTabBar
+**Arquivo:** `navigation/tabbar_widget.dart`
+**Descrição:** Barra de abas padronizada
+
+**Parâmetros principais:**
+- `tabs` (List<String>) - Lista de títulos das abas
+- `currentIndex` (int) - Índice da aba selecionada
+- `onTap` (void Function(int)) - Callback de seleção
+
+**Exemplo:**
+```dart
+AbelyTabBar(
+  tabs: ['Próximos', 'Histórico', 'Cancelados'],
+  currentIndex: abaAtual,
+  onTap: (indice) => mudarAba(indice),
+)
+```
+
+#### 7.3 AbelyChip
+**Arquivo:** `navigation/chip_widget.dart`
+**Descrição:** Chip de filtro padronizado
+
+**Parâmetros principais:**
+- `label` (String) - Texto do chip
+- `isSelected` (bool) - Estado selecionado
+- `onTap` (VoidCallback?) - Ação ao tocar
+- `icon` (IconData?) - Ícone opcional
+
+**Exemplo:**
+```dart
+AbelyChip(
+  label: 'Cardiologista',
+  isSelected: filtroSelecionado == 'Cardiologista',
+  onTap: () => aplicarFiltro('Cardiologista'),
+)
+```
+
+---
+
+### 8. MEDIA COMPONENTS (3 componentes)
+Localização: `lib/core/widgets/media/`
+
+#### 8.1 AbelyAvatar
+**Arquivo:** `media/avatar_widget.dart`
+**Descrição:** Avatar circular padronizado com variações de tamanho
+
+**Parâmetros principais:**
+- `imageUrl` (String?) - URL da imagem
+- `name` (String?) - Nome para gerar iniciais (se sem imagem)
+- `size` (double) - Tamanho do avatar
+- `hasBorder` (bool) - Aplicar borda
+
+**Variações:**
+- `AbelyAvatar.small()` - 32px
+- `AbelyAvatar.medium()` - 48px
+- `AbelyAvatar.large()` - 64px
+- `AbelyAvatar.xlarge()` - 96px
+
+**Comportamento:**
+- Se `imageUrl` for null, exibe iniciais do `name` (primeira letra do primeiro e último nome)
+
+**Exemplo:**
+```dart
+AbelyAvatar.large(
+  imageUrl: 'https://...',
+  name: 'João Silva',
+  hasBorder: true,
+)
+```
+
+#### 8.2 AbelyImage
+**Arquivo:** `media/image_widget.dart`
+**Descrição:** Imagem padronizada com loading e tratamento de erro
+
+**Parâmetros principais:**
+- `imageUrl` (String) - URL da imagem
+- `width` (double?) - Largura
+- `height` (double?) - Altura
+- `fit` (BoxFit?) - Ajuste da imagem
+- `borderRadius` (double?) - Raio da borda (padrão 12px)
+
+**Comportamento:**
+- Exibe loading indicator enquanto carrega
+- Exibe placeholder de erro se falhar
+
+**Exemplo:**
+```dart
+AbelyImage(
+  imageUrl: 'https://...',
+  width: 200,
+  height: 150,
+  fit: BoxFit.cover,
+)
+```
+
+#### 8.3 AbelyUploadBox
+**Arquivo:** `media/uploadbox_widget.dart`
+**Descrição:** Caixa de upload de imagem/documento com progresso
+
+**Parâmetros principais:**
+- `imageUrl` (String?) - URL da imagem já carregada
+- `onTap` (VoidCallback) - Ação ao tocar (abrir seletor)
+- `isUploading` (bool) - Estado de upload em progresso
+- `progress` (double?) - Progresso do upload (0.0 a 1.0)
+- `icon` (IconData?) - Ícone customizado
+
+**Comportamento:**
+- Se `imageUrl` não for null, exibe a imagem
+- Se `isUploading` for true, exibe indicador de progresso
+- Caso contrário, exibe ícone de upload
+
+**Exemplo:**
+```dart
+AbelyUploadBox(
+  imageUrl: documentoUrl,
+  onTap: () => selecionarDocumento(),
+  isUploading: fazendoUpload,
+  progress: progressoUpload,
+)
+```
+
+---
+
+### 9. OTHER COMPONENTS (2 componentes)
+Localização: `lib/core/widgets/` (raiz)
+
+#### 9.1 AbelyBadge
+**Arquivo:** `badge_widget.dart`
+**Descrição:** Badge de status com variações de cor
+
+**Parâmetros principais:**
+- `text` (String) - Texto do badge
+- `icon` (IconData?) - Ícone opcional
+
+**Variações:**
+- `AbelyBadge.success()` - Badge verde (sucesso)
+- `AbelyBadge.error()` - Badge vermelho (erro)
+- `AbelyBadge.warning()` - Badge amarelo (aviso)
+- `AbelyBadge.info()` - Badge azul (informação)
+
+**Exemplo:**
+```dart
+AbelyBadge.success(
+  text: 'Confirmado',
+  icon: FontAwesomeIcons.check,
+)
+```
+
+#### 9.2 AbelyRating
+**Arquivo:** `rating_widget.dart`
+**Descrição:** Exibição de avaliação com estrelas
+
+**Parâmetros principais:**
+- `rating` (double) - Avaliação de 0 a 5
+- `size` (double?) - Tamanho das estrelas
+- `showNumber` (bool) - Exibir número ao lado das estrelas
+
+**Comportamento:**
+- Exibe estrelas preenchidas/vazias baseado no rating
+- Se `showNumber` for true, exibe o valor numérico
+
+**Exemplo:**
+```dart
+AbelyRating(
+  rating: 4.5,
+  showNumber: true,
+)
+```
+
+---
+
+## HELPERS RELACIONADOS
+
+### SnackbarService
+**Arquivo:** `lib/core/helpers/snackbar_service.dart`
+**Descrição:** Serviço centralizado para exibição de snackbars
+
+**Métodos:**
+- `SnackbarService.success(String message, {Duration? duration})`
+- `SnackbarService.error(String message, {Duration? duration})`
+- `SnackbarService.info(String message, {Duration? duration})`
+- `SnackbarService.warning(String message, {Duration? duration})`
+
+**Uso:** AbelySnackbar usa este serviço internamente
+
+### Logger
+**Arquivo:** `lib/core/helpers/logger.dart`
+**Descrição:** Serviço de logs padronizado
+
+**Métodos:**
+- `Logger.erro(String message)` - Log de erro
+- `Logger.aviso(String message)` - Log de aviso
+- `Logger.info(String message)` - Log informativo
+
+**Formato:** `[ClassName] action — context`
+
+---
+
+## REGRAS DE DESIGN E INTEGRAÇÃO
+
+### Cores e Tema
+- **NUNCA** usar cores hardcoded (`Colors.red`, `Color(0x...)`)
+- **SEMPRE** usar `Get.theme.colorScheme` para cores principais
+- **SEMPRE** usar `Get.theme.semanticColors` para cores semânticas
+- Cores disponíveis:
+  - Primary: `#003C42`
+  - Secondary: `#00AED1`
+  - Background: `#EDEDED`
+  - Semantic: success (verde), error (vermelho), warning (laranja), info (azul)
+
+### Tipografia
+- **SEMPRE** usar `Get.textTheme` para estilos de texto
+- Estilos disponíveis: `bodyLarge`, `bodyMedium`, `titleLarge`, `titleMedium`, etc.
+
+### Espaçamento
+- **APENAS** usar valores: 12px, 6px ou 3px
+- Usar `AbelySpacer` para espaçamento vertical
+- Padding padrão: 12px
+- Margin padrão: 12px
+
+### Bordas
+- **SEMPRE** usar borderRadius de 12px
+- Aplicar em todos os containers, cards, buttons, inputs
+
+### Interação
+- **NUNCA** usar `InkWell`
+- **SEMPRE** usar `GestureDetector` para interações de toque
+- Manter feedback visual com Container e decoration
+
+---
+
+## DEPENDÊNCIAS
+
+Packages utilizados pelos widgets:
+
+```yaml
+dependencies:
+  get: ^4.6.6                      # State management e navegação
+  font_awesome_flutter: latest     # Ícones
+  mask_text_input_formatter: latest # Máscaras de input
+  wolt_modal_sheet: latest         # Bottom sheets multi-página
+```
+
+---
+
+## IMPORTAÇÃO
+
+Todos os widgets são importados diretamente de seus arquivos:
+
+```dart
+// Scaffold
+import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
+import 'package:abely/core/widgets/scaffold/container_widget.dart';
+
+// Buttons
+import 'package:abely/core/widgets/buttons/button_widget.dart';
+
+// Inputs
+import 'package:abely/core/widgets/inputs/textfield_widget.dart';
+
+// Dialogs
+import 'package:abely/core/widgets/dialogs/dialog_widget.dart';
+
+// Cards
+import 'package:abely/core/widgets/cards/card_widget.dart';
+
+// Lists
+import 'package:abely/core/widgets/lists/listtile_widget.dart';
+
+// Navigation
+import 'package:abely/core/widgets/navigation/bottomnav_widget.dart';
+
+// Media
+import 'package:abely/core/widgets/media/avatar_widget.dart';
+
+// Outros
+import 'package:abely/core/widgets/badge_widget.dart';
+import 'package:abely/core/widgets/rating_widget.dart';
+
+// Helpers
+import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/helpers/logger.dart';
+```
+
+---
+
+## RESUMO POR CATEGORIA
+
+| Categoria | Quantidade | Localização |
+|-----------|------------|-------------|
+| Scaffold | 7 | `lib/core/widgets/scaffold/` |
+| Buttons | 3 | `lib/core/widgets/buttons/` |
+| Inputs | 8 | `lib/core/widgets/inputs/` |
+| Dialogs | 3 | `lib/core/widgets/dialogs/` |
+| Cards | 6 | `lib/core/widgets/cards/` |
+| Lists | 2 | `lib/core/widgets/lists/` |
+| Navigation | 3 | `lib/core/widgets/navigation/` |
+| Media | 3 | `lib/core/widgets/media/` |
+| Outros | 2 | `lib/core/widgets/` (raiz) |
+| **TOTAL** | **37** | |
+
+---
+
+## CHECKLIST DE MANUTENÇÃO
+
+Ao adicionar novo widget em `core/widgets`:
+
+- [ ] Seguir nomenclatura `AbelyNomeDoWidget`
+- [ ] Usar tema centralizado (nunca hardcode cores)
+- [ ] Aplicar borderRadius 12px
+- [ ] Usar espaçamento 12/6/3
+- [ ] Documentar com `///` e exemplo
+- [ ] Atualizar este arquivo `widgets.md`
+- [ ] Atualizar `lib/core/widgets/z_llms.txt`
+- [ ] Verificar se widget equivalente já existe
+
+---
+
+## OBSERVAÇÕES FINAIS
+
+### Preferências de Uso
+- Preferir sempre a API pública do arquivo base do grupo
+- Se o grupo possui variações, usar apenas as factories/helpers públicos
+- Não instanciar classes internas de `*_types` direto fora do grupo
+- Antes de criar widget novo, verificar se já existe equivalente neste catálogo
+
+### Regra de Simplicidade
+Antes de criar um widget novo:
+1. PERGUNTAR ao usuário: "Devo criar com factories/customizações ou versão simples?"
+2. Versão simples = apenas parâmetros essenciais (sem factories, sem customização excessiva)
+3. Só adicionar factories se houver variações REAIS e NECESSÁRIAS
+4. Widget específico de feature (não core) deve ser ainda mais simples
+
+### Checklist de Simplicidade
+- Precisa de factory? Se sim, quantas variações reais existem?
+- Todos os parâmetros são essenciais ou são "nice to have"?
+- Está criando em core/widgets ou em feature? Feature = mais simples ainda.
+
+---
+
+**Última atualização:** 11/03/2026
+**Total de componentes documentados:** 37
+**Status:** Completo ✓

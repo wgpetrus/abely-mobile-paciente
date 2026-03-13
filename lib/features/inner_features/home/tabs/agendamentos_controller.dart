@@ -1,0 +1,111 @@
+import 'package:abely/core/mocks/mock_data.dart';
+import 'package:abely/features/inner_features/home/pages/reschedule_view.dart';
+import 'package:abely/features/inner_features/home/pages/appointmentdetails_view.dart';
+import 'package:abely/features/inner_features/home/pages/consultationdetails_view.dart';
+import 'package:abely/features/inner_features/home/pages/cancelappointment_view.dart';
+import 'package:get/get.dart';
+
+/// Gerencia o estado e fluxo da aba Agendamentos.
+class AgendamentosController extends GetxController {
+  final carregando = true.obs;
+  final abaAtual = 0.obs;
+  final agendamentosExibidos = <Map<String, dynamic>>[].obs;
+
+  final abas = ['Próximos', 'Histórico', 'Cancelados'];
+
+  @override
+  void onInit() {
+    super.onInit();
+    carregarAgendamentos();
+  }
+
+  /// Carrega agendamentos do mock data.
+  Future<void> carregarAgendamentos() async {
+    carregando.value = true;
+
+    await Future.delayed(const Duration(milliseconds: 500));
+
+    _filtrarPorAba();
+
+    carregando.value = false;
+  }
+
+  /// Muda aba e filtra agendamentos.
+  void mudarAba(int indice) {
+    abaAtual.value = indice;
+    _filtrarPorAba();
+  }
+
+  /// Filtra agendamentos por aba selecionada.
+  void _filtrarPorAba() {
+    switch (abaAtual.value) {
+      case 0: // Próximos
+        agendamentosExibidos.value =
+            MockData.getAgendamentosByStatus('agendado');
+        break;
+      case 1: // Histórico
+        agendamentosExibidos.value =
+            MockData.getAgendamentosByStatus('concluido');
+        break;
+      case 2: // Cancelados
+        agendamentosExibidos.value =
+            MockData.getAgendamentosByStatus('cancelado');
+        break;
+    }
+  }
+
+  /// Cancela agendamento.
+  Future<void> cancelarAgendamento(String agendamentoId) async {
+    final agendamento = MockData.getAgendamentoById(agendamentoId);
+    if (agendamento != null) {
+      agendamento['status'] = 'cancelado';
+      agendamento['motivoCancelamento'] = 'Cancelado pelo paciente';
+      agendamento['canceladoPor'] = 'Paciente';
+      agendamento['dataCancelamento'] = DateTime.now();
+
+      _filtrarPorAba();
+    }
+  }
+
+  /// Navega para reagendamento.
+  void navegarParaReagendar(String agendamentoId) {
+    Get.to(
+      () => const RescheduleView(),
+      arguments: agendamentoId,
+    );
+  }
+
+  /// Navega para detalhes do agendamento ou consulta baseado no status.
+  void navegarParaDetalhes(String agendamentoId) {
+    final agendamento = MockData.getAgendamentoById(agendamentoId);
+    if (agendamento == null) return;
+
+    // Rota para tela apropriada baseada no status
+    if (agendamento['status'] == 'concluido') {
+      // Consulta realizada - mostra histórico com prescrições
+      Get.to(
+        () => const ConsultationDetailsView(),
+        arguments: agendamentoId,
+      );
+    } else {
+      // Agendamento futuro ou cancelado - mostra detalhes do agendamento
+      Get.to(
+        () => const AppointmentDetailsView(),
+        arguments: agendamentoId,
+      );
+    }
+  }
+
+  /// Navega para cancelamento do agendamento.
+  void navegarParaCancelar(String agendamentoId) {
+    Get.to(
+      () => const CancelAppointmentView(),
+      arguments: agendamentoId,
+    );
+  }
+
+  /// Retorna médico do agendamento.
+  Map<String, dynamic>? getMedicoDoAgendamento(String medicoId) {
+    return MockData.getMedicoById(medicoId);
+  }
+}

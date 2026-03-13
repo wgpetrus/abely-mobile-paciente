@@ -1,0 +1,147 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
+import 'package:abely/core/widgets/scaffold/title_widget.dart';
+import 'package:abely/core/widgets/scaffold/container_widget.dart';
+import 'package:abely/core/widgets/lists/listtile_widget.dart';
+import 'package:abely/core/widgets/scaffold/divider_widget.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
+import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+
+/// Tela sobre o aplicativo.
+class AboutView extends StatelessWidget {
+  const AboutView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AbelyAppBar.simple(
+        title: 'Sobre',
+        showBackButton: true,
+      ),
+      body: ListView(
+        padding: EdgeInsets.all(12),
+        children: [
+          Center(
+            child: Icon(
+              FontAwesomeIcons.heartPulse,
+              size: 80,
+              color: Get.theme.colorScheme.primary,
+            ),
+          ),
+          
+          AbelySpacer.medium(),
+          
+          AbelyTitle(
+            text: 'Abely',
+            subtitle: 'Versão 1.0.0',
+            alignment: TextAlign.center,
+          ),
+          
+          AbelySpacer.medium(),
+          
+          AbelyContainer(
+            padding: EdgeInsets.all(12),
+            child: Text(
+              'Abely é um aplicativo mobile para pacientes de clínicas, '
+              'permitindo agendamento de consultas, acompanhamento de histórico '
+              'e comunicação com profissionais de saúde.',
+              textAlign: TextAlign.center,
+              style: Get.textTheme.bodyMedium,
+            ),
+          ),
+          
+          AbelySpacer.large(),
+          AbelyDivider(),
+          AbelySpacer.medium(),
+          
+          AbelyTitle(
+            text: 'Informações Legais',
+          ),
+          AbelySpacer.small(),
+          
+          AbelyListTile(
+            title: 'Termos de Uso',
+            subtitle: 'Leia os termos de uso do aplicativo',
+            leading: Icon(
+              FontAwesomeIcons.fileContract,
+              color: Get.theme.colorScheme.primary,
+            ),
+            trailing: Icon(
+              FontAwesomeIcons.chevronRight,
+              size: 16,
+            ),
+            onTap: () => _abrirTermosDeUso(),
+          ),
+          
+          AbelySpacer.small(),
+          
+          AbelyListTile(
+            title: 'Política de Privacidade',
+            subtitle: 'Saiba como protegemos seus dados',
+            leading: Icon(
+              FontAwesomeIcons.shieldHalved,
+              color: Get.theme.colorScheme.primary,
+            ),
+            trailing: Icon(
+              FontAwesomeIcons.chevronRight,
+              size: 16,
+            ),
+            onTap: () => _abrirPoliticaPrivacidade(),
+          ),
+          
+          AbelySpacer.medium(),
+          AbelyDivider(),
+          AbelySpacer.medium(),
+          
+          AbelyTitle(
+            text: 'Suporte',
+          ),
+          AbelySpacer.small(),
+          
+          AbelyListTile(
+            title: 'Contato',
+            subtitle: 'Entre em contato conosco',
+            leading: Icon(
+              FontAwesomeIcons.envelope,
+              color: Get.theme.colorScheme.primary,
+            ),
+            trailing: Icon(
+              FontAwesomeIcons.chevronRight,
+              size: 16,
+            ),
+            onTap: () => _abrirContato(),
+          ),
+          
+          AbelySpacer.large(),
+          
+          Center(
+            child: Text(
+              '© 2026 Abely. Todos os direitos reservados.',
+              style: Get.textTheme.bodySmall?.copyWith(
+                color: Colors.grey,
+              ),
+              textAlign: TextAlign.center,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// Abre termos de uso (futuro).
+  void _abrirTermosDeUso() {
+    SnackbarService.info('Termos de uso em breve');
+  }
+
+  /// Abre política de privacidade (futuro).
+  void _abrirPoliticaPrivacidade() {
+    SnackbarService.info('Política de privacidade em breve');
+  }
+
+  /// Abre contato (futuro).
+  void _abrirContato() {
+    SnackbarService.info('Contato em breve');
+  }
+}

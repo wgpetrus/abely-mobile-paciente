@@ -1,0 +1,117 @@
+import 'package:abely/core/widgets/cards/appointment_widget.dart';
+import 'package:abely/core/widgets/lists/emptystate_widget.dart';
+import 'package:abely/core/widgets/navigation/tabbar_widget.dart';
+import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
+import 'package:abely/core/widgets/scaffold/loading_widget.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
+import 'package:abely/features/inner_features/home/tabs/agendamentos_controller.dart';
+import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:get/get.dart';
+
+/// Aba Agendamentos da tela principal.
+class AgendamentosTab extends StatelessWidget {
+  const AgendamentosTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<AgendamentosController>();
+
+    return Obx(
+      () {
+        if (controller.carregando.value) {
+          return AbelyLoading.fullScreen();
+        }
+
+        return Column(
+          children: [
+            AbelyAppBar.simple(
+              title: 'Agendamentos',
+              showBackButton: false,
+            ),
+
+            AbelySpacer.medium(),
+
+            // barra de abas
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: AbelyTabBar(
+                tabs: controller.abas,
+                currentIndex: controller.abaAtual.value,
+                onTap: controller.mudarAba,
+              ),
+            ),
+
+            AbelySpacer.medium(),
+
+            // lista de agendamentos
+            Expanded(
+              child: controller.agendamentosExibidos.isEmpty
+                  ? _buildEmptyState()
+                  : ListView.separated(
+                      padding: const EdgeInsets.all(12),
+                      itemCount: controller.agendamentosExibidos.length,
+                      separatorBuilder: (context, index) =>
+                          AbelySpacer.medium(),
+                      itemBuilder: (context, index) {
+                        final agendamento =
+                            controller.agendamentosExibidos[index];
+                        final medico = controller
+                            .getMedicoDoAgendamento(agendamento['medicoId']);
+
+                        if (medico == null) return const SizedBox.shrink();
+
+                        return AbelyAppointmentCard(
+                          doctorName: medico['nome'],
+                          doctorSpecialty: medico['especialidade'],
+                          doctorImageUrl: medico['imagemUrl'],
+                          date: agendamento['data'],
+                          time: agendamento['horario'],
+                          status: agendamento['status'],
+                          onTap: () => controller
+                              .navegarParaDetalhes(agendamento['id']),
+                          onCancelTap: agendamento['status'] == 'agendado'
+                              ? () => controller.navegarParaCancelar(agendamento['id'])
+                              : null,
+                          onRescheduleTap: agendamento['status'] == 'agendado'
+                              ? () => controller
+                                  .navegarParaReagendar(agendamento['id'])
+                              : null,
+                        );
+                      },
+                    ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Constrói estado vazio contextual por aba.
+  Widget _buildEmptyState() {
+    final controller = Get.find<AgendamentosController>();
+    switch (controller.abaAtual.value) {
+      case 0: // Próximos
+        return AbelyEmptyState(
+          icon: FontAwesomeIcons.calendarCheck,
+          message: 'Nenhum agendamento próximo',
+          actionText: 'Agendar consulta',
+          onActionTap: () {
+            // navegar para agendamento (futura implementação)
+          },
+        );
+      case 1: // Histórico
+        return AbelyEmptyState(
+          icon: FontAwesomeIcons.clockRotateLeft,
+          message: 'Nenhuma consulta realizada ainda',
+        );
+      case 2: // Cancelados
+        return AbelyEmptyState(
+          icon: FontAwesomeIcons.ban,
+          message: 'Nenhum agendamento cancelado',
+        );
+      default:
+        return const SizedBox.shrink();
+    }
+  }
+}
