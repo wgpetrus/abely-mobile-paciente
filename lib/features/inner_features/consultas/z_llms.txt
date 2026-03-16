@@ -1,0 +1,19 @@
+Feature: Consultas
+
+Objetivo:
+Gerenciar informações de consultas realizadas, incluindo detalhes e receitas médicas.
+
+Fluxos principais:
+- Visualizar detalhes de consulta realizada
+- Acessar receitas médicas emitidas pelo profissional
+- Consultar histórico de consultas
+
+Dependências:
+- Nenhum repository próprio ainda (dados mockados)
+- Navegação via tabs de home (agendamentos_tab - histórico)
+- Widgets core para UI (AbelyCard, AbelyListTile, etc)
+
+Restrições:
+- Fase MVP: dados mockados, sem integração com backend
+- Foco em UI e navegação funcional
+- Lógica de negócio será implementada posteriormente

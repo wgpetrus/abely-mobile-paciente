@@ -1,0 +1,19 @@
+Feature: Clínica
+
+Objetivo:
+Fornecer informações sobre a clínica, incluindo localização e contatos de emergência.
+
+Fluxos principais:
+- Visualizar mapa com localização da clínica
+- Acessar informações de contato de emergência
+- Obter direções para a clínica
+
+Dependências:
+- Nenhum repository próprio ainda (dados mockados)
+- Futura integração com Google Maps ou similar
+- Widgets core para UI (AbelyCard, AbelyButton, etc)
+
+Restrições:
+- Fase MVP: dados mockados, sem integração com mapas
+- Foco em UI e navegação funcional
+- Integração com serviços de mapas será implementada posteriormente

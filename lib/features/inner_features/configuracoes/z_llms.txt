@@ -1,0 +1,19 @@
+Feature: Configurações
+
+Objetivo:
+Gerenciar configurações do aplicativo, notificações e páginas legais/informativas.
+
+Fluxos principais:
+- Ajustar configurações do aplicativo
+- Gerenciar preferências de notificações
+- Acessar páginas legais (sobre, política de privacidade, termos de uso)
+
+Dependências:
+- Nenhum repository próprio ainda (dados mockados)
+- Navegação via tabs de home (perfil_tab)
+- Widgets core para UI (AbelySwitch, AbelyListTile, etc)
+
+Restrições:
+- Fase MVP: dados mockados, sem persistência de configurações
+- Foco em UI e navegação funcional
+- Lógica de persistência será implementada posteriormente

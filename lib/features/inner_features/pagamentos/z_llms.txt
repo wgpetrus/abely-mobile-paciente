@@ -1,0 +1,20 @@
+Feature: Pagamentos
+
+Objetivo:
+Gerenciar pagamentos de consultas, histórico de transações e confirmações.
+
+Fluxos principais:
+- Realizar pagamento de consulta
+- Visualizar detalhes de pagamento específico
+- Consultar histórico de pagamentos
+- Exibir confirmação de pagamento bem-sucedido
+
+Dependências:
+- Nenhum repository próprio ainda (dados mockados)
+- Futura integração com gateway de pagamento
+- Widgets core para UI (AbelyButton, AbelyCard, etc)
+
+Restrições:
+- Fase MVP: dados mockados, sem integração com backend
+- Foco em UI e navegação funcional
+- Lógica de negócio e integração com gateway será implementada posteriormente

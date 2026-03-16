@@ -7,6 +7,7 @@ import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
+import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
 import 'package:abely/features/inner_features/home/tabs/inicio_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -28,9 +29,10 @@ class InicioTab extends StatelessWidget {
 
         return Column(
           children: [
-            AbelyAppBar.simple(
+            AbelyAppBar.withActions(
               title: 'Início',
               showBackButton: false,
+              actions: [_buildNotificationIcon()],
             ),
             Expanded(
               child: SingleChildScrollView(
@@ -40,7 +42,6 @@ class InicioTab extends StatelessWidget {
                   children: [
                     AbelySpacer.medium(),
                     
-                    // próximo agendamento
               if (controller.proximoAgendamento.value != null &&
                   controller.medicoProximoAgendamento.value != null)
                 _buildProximoAgendamento(),
@@ -48,17 +49,14 @@ class InicioTab extends StatelessWidget {
               if (controller.proximoAgendamento.value != null)
                 AbelySpacer.large(),
 
-              // atalhos
               _buildAtalhos(),
 
               AbelySpacer.large(),
 
-              // banners
               if (controller.banners.isNotEmpty) _buildBanners(),
 
               if (controller.banners.isNotEmpty) AbelySpacer.large(),
 
-                    // médicos recomendados
                     _buildMedicosRecomendados(),
 
                     AbelySpacer.large(),
@@ -178,6 +176,47 @@ class InicioTab extends StatelessWidget {
             );
           },
         ),
+      ],
+    );
+  }
+
+  /// Constrói ícone de notificações com badge de contagem.
+  Widget _buildNotificationIcon() {
+    final contagemNaoLidas = MockData.getContagemNotificacoesNaoLidas();
+    
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        IconButton(
+          icon: const Icon(FontAwesomeIcons.bell),
+          color: Colors.white,
+          onPressed: () => Get.to(() => const NotificationsView()),
+        ),
+        if (contagemNaoLidas > 0)
+          Positioned(
+            right: 0,
+            top: 0,
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.error,
+                shape: BoxShape.circle,
+              ),
+              constraints: const BoxConstraints(
+                minWidth: 18,
+                minHeight: 18,
+              ),
+              child: Text(
+                contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
+                style: Get.textTheme.bodySmall?.copyWith(
+                  color: Colors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
       ],
     );
   }

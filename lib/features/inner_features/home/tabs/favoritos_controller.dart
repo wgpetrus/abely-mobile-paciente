@@ -1,6 +1,6 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/home/pages/doctorprofile_view.dart';
-import 'package:abely/features/inner_features/home/pages/scheduleappointment_view.dart';
+import 'package:abely/features/inner_features/medicos/profile/doctorprofile_view.dart';
+import 'package:abely/features/inner_features/agendamentos/schedule/scheduleappointment_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Favoritos.

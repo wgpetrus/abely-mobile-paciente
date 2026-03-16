@@ -26,6 +26,7 @@ flutter:
   
   assets:
     - .env
+    - lib/assets/images/onboarding/
   
   fonts:
     - family: Poppins

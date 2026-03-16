@@ -89,7 +89,14 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
               onPressed: onBack ?? () => Get.back(),
             )
           : null,
-      actions: actions,
+      actions: actions != null
+          ? [
+              ...actions!,
+              const SizedBox(width: 12),
+            ]
+          : null,
+      leadingWidth: showBackButton ? 56 : null,
+      titleSpacing: showBackButton ? 0 : 12,
       backgroundColor: Get.theme.colorScheme.primary,
       foregroundColor: Colors.white,
       elevation: 0,

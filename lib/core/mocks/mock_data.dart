@@ -737,6 +737,366 @@ class MockData {
     },
   ];
 
+  /// Lista de pagamentos mockados com diferentes status e formas de pagamento.
+  ///
+  /// TODO: Adicionar status de reembolso antes de integrar gateway de pagamento
+  static final List<Map<String, dynamic>> pagamentos = [
+    // Pagamentos realizados (pago)
+    {
+      'id': 'pag1',
+      'agendamentoId': '6',
+      'pacienteId': 'user123',
+      'medicoId': '3',
+      'valor': 480.0,
+      'status': 'pago',
+      'formaPagamento': 'Cartão de crédito',
+      'dataPagamento': DateTime(2026, 2, 10, 8, 0),
+      'numeroTransacao': 'TRX20260210080001',
+      'taxas': 0.0,
+      'descontos': 0.0,
+      'valorTotal': 480.0,
+    },
+    {
+      'id': 'pag2',
+      'agendamentoId': '7',
+      'pacienteId': 'user123',
+      'medicoId': '9',
+      'valor': 400.0,
+      'status': 'pago',
+      'formaPagamento': 'Pix',
+      'dataPagamento': DateTime(2026, 2, 15, 10, 0),
+      'numeroTransacao': 'PIX20260215100001',
+      'taxas': 0.0,
+      'descontos': 40.0,
+      'valorTotal': 360.0,
+    },
+    {
+      'id': 'pag3',
+      'agendamentoId': '8',
+      'pacienteId': 'user123',
+      'medicoId': '11',
+      'valor': 350.0,
+      'status': 'pago',
+      'formaPagamento': 'Cartão de débito',
+      'dataPagamento': DateTime(2026, 2, 20, 13, 0),
+      'numeroTransacao': 'TRX20260220130001',
+      'taxas': 0.0,
+      'descontos': 0.0,
+      'valorTotal': 350.0,
+    },
+    {
+      'id': 'pag4',
+      'agendamentoId': '9',
+      'pacienteId': 'user123',
+      'medicoId': '16',
+      'valor': 280.0,
+      'status': 'pago',
+      'formaPagamento': 'Pagar na clínica',
+      'dataPagamento': DateTime(2026, 2, 25, 15, 0),
+      'numeroTransacao': 'CLI20260225150001',
+      'taxas': 0.0,
+      'descontos': 0.0,
+      'valorTotal': 280.0,
+    },
+    {
+      'id': 'pag5',
+      'agendamentoId': '10',
+      'pacienteId': 'user123',
+      'medicoId': '18',
+      'valor': 420.0,
+      'status': 'pago',
+      'formaPagamento': 'Boleto',
+      'dataPagamento': DateTime(2026, 1, 30, 9, 0),
+      'numeroTransacao': 'BOL20260130090001',
+      'taxas': 2.5,
+      'descontos': 0.0,
+      'valorTotal': 422.5,
+    },
+    // Pagamentos pendentes
+    {
+      'id': 'pag6',
+      'agendamentoId': '1',
+      'pacienteId': 'user123',
+      'medicoId': '1',
+      'valor': 450.0,
+      'status': 'pendente',
+      'formaPagamento': 'Cartão de crédito',
+      'dataPagamento': null,
+      'numeroTransacao': null,
+      'taxas': 0.0,
+      'descontos': 0.0,
+      'valorTotal': 450.0,
+    },
+    {
+      'id': 'pag7',
+      'agendamentoId': '2',
+      'pacienteId': 'user123',
+      'medicoId': '7',
+      'valor': 320.0,
+      'status': 'pendente',
+      'formaPagamento': 'Pix',
+      'dataPagamento': null,
+      'numeroTransacao': null,
+      'taxas': 0.0,
+      'descontos': 0.0,
+      'valorTotal': 320.0,
+    },
+    {
+      'id': 'pag8',
+      'agendamentoId': '3',
+      'pacienteId': 'user123',
+      'medicoId': '13',
+      'valor': 220.0,
+      'status': 'pendente',
+      'formaPagamento': 'Cartão de débito',
+      'dataPagamento': null,
+      'numeroTransacao': null,
+      'taxas': 0.0,
+      'descontos': 0.0,
+      'valorTotal': 220.0,
+    },
+    // Pagamentos cancelados
+    {
+      'id': 'pag9',
+      'agendamentoId': '11',
+      'pacienteId': 'user123',
+      'medicoId': '17',
+      'valor': 200.0,
+      'status': 'cancelado',
+      'formaPagamento': 'Pix',
+      'dataPagamento': null,
+      'numeroTransacao': null,
+      'taxas': 0.0,
+      'descontos': 0.0,
+      'valorTotal': 200.0,
+    },
+    {
+      'id': 'pag10',
+      'agendamentoId': '12',
+      'pacienteId': 'user123',
+      'medicoId': '6',
+      'valor': 420.0,
+      'status': 'cancelado',
+      'formaPagamento': 'Cartão de crédito',
+      'dataPagamento': null,
+      'numeroTransacao': null,
+      'taxas': 0.0,
+      'descontos': 0.0,
+      'valorTotal': 420.0,
+    },
+  ];
+
+  /// Lista de receitas médicas mockadas com diferentes status.
+  static final List<Map<String, dynamic>> receitas = [
+    // Receitas ativas (dentro da validade de 30 dias)
+    {
+      'id': 'rec1',
+      'agendamentoId': '6',
+      'medicoId': '3',
+      'medicoNome': 'Dr. Paulo Henrique Costa',
+      'medicoCRM': 'CRM 67890/SP',
+      'pacienteId': 'user123',
+      'dataEmissao': DateTime(2026, 2, 10),
+      'validade': DateTime(2026, 3, 12), // 30 dias após emissão
+      'status': 'ativa',
+      'medicamentos': [
+        {
+          'nome': 'Ibuprofeno',
+          'dosagem': '600mg',
+          'frequencia': '8 em 8 horas',
+          'duracao': '7 dias',
+        },
+        {
+          'nome': 'Omeprazol',
+          'dosagem': '20mg',
+          'frequencia': '1x ao dia (em jejum)',
+          'duracao': '14 dias',
+        },
+      ],
+      'observacoes': 'Tomar com alimentos. Evitar atividades físicas intensas durante o tratamento.',
+    },
+    {
+      'id': 'rec2',
+      'agendamentoId': '8',
+      'medicoId': '11',
+      'medicoNome': 'Dr. Carlos Eduardo Santos',
+      'medicoCRM': 'CRM 45678/SP',
+      'pacienteId': 'user123',
+      'dataEmissao': DateTime(2026, 2, 20),
+      'validade': DateTime(2026, 3, 22), // 30 dias após emissão
+      'status': 'ativa',
+      'medicamentos': [
+        {
+          'nome': 'Sertralina',
+          'dosagem': '50mg',
+          'frequencia': '1x ao dia (pela manhã)',
+          'duracao': '30 dias',
+        },
+        {
+          'nome': 'Clonazepam',
+          'dosagem': '0,5mg',
+          'frequencia': '1x ao dia (à noite)',
+          'duracao': '30 dias',
+        },
+      ],
+      'observacoes': 'Não interromper o tratamento sem orientação médica. Evitar consumo de álcool.',
+    },
+    {
+      'id': 'rec3',
+      'agendamentoId': '9',
+      'medicoId': '16',
+      'medicoNome': 'Dra. Gabriela Costa',
+      'medicoCRM': 'CRN 12345/SP',
+      'pacienteId': 'user123',
+      'dataEmissao': DateTime(2026, 2, 25),
+      'validade': DateTime(2026, 3, 27), // 30 dias após emissão
+      'status': 'ativa',
+      'medicamentos': [
+        {
+          'nome': 'Polivitamínico',
+          'dosagem': '1 cápsula',
+          'frequencia': '1x ao dia (após café da manhã)',
+          'duracao': '90 dias',
+        },
+        {
+          'nome': 'Ômega 3',
+          'dosagem': '1000mg',
+          'frequencia': '1x ao dia (após almoço)',
+          'duracao': '90 dias',
+        },
+        {
+          'nome': 'Vitamina D',
+          'dosagem': '2000 UI',
+          'frequencia': '1x ao dia',
+          'duracao': '90 dias',
+        },
+      ],
+      'observacoes': 'Suplementação nutricional conforme plano alimentar. Tomar com refeições.',
+    },
+    {
+      'id': 'rec4',
+      'agendamentoId': '7',
+      'medicoId': '9',
+      'medicoNome': 'Dra. Beatriz Lima',
+      'medicoCRM': 'CRM 23456/SP',
+      'pacienteId': 'user123',
+      'dataEmissao': DateTime(2026, 2, 15),
+      'validade': DateTime(2026, 3, 17), // 30 dias após emissão
+      'status': 'ativa',
+      'medicamentos': [
+        {
+          'nome': 'Ácido Fólico',
+          'dosagem': '5mg',
+          'frequencia': '1x ao dia',
+          'duracao': '30 dias',
+        },
+      ],
+      'observacoes': 'Suplementação preventiva. Retornar em 30 dias para reavaliação.',
+    },
+    // Receitas vencidas (mais de 30 dias após emissão)
+    {
+      'id': 'rec5',
+      'agendamentoId': '10',
+      'medicoId': '18',
+      'medicoNome': 'Dr. Thiago Barbosa',
+      'medicoCRM': 'CRM 78901/SP',
+      'pacienteId': 'user123',
+      'dataEmissao': DateTime(2026, 1, 5),
+      'validade': DateTime(2026, 2, 4), // 30 dias após emissão
+      'status': 'vencida',
+      'medicamentos': [
+        {
+          'nome': 'Colírio Lubrificante',
+          'dosagem': '1 gota',
+          'frequencia': '4x ao dia',
+          'duracao': '30 dias',
+        },
+      ],
+      'observacoes': 'Aplicar nos dois olhos. Não usar lentes de contato durante o tratamento.',
+    },
+    {
+      'id': 'rec6',
+      'agendamentoId': null,
+      'medicoId': '1',
+      'medicoNome': 'Dr. Ricardo Mendes',
+      'medicoCRM': 'CRM 45678/SP',
+      'pacienteId': 'user123',
+      'dataEmissao': DateTime(2025, 12, 10),
+      'validade': DateTime(2026, 1, 9), // 30 dias após emissão
+      'status': 'vencida',
+      'medicamentos': [
+        {
+          'nome': 'Losartana',
+          'dosagem': '50mg',
+          'frequencia': '1x ao dia (pela manhã)',
+          'duracao': '90 dias',
+        },
+        {
+          'nome': 'Hidroclorotiazida',
+          'dosagem': '25mg',
+          'frequencia': '1x ao dia (pela manhã)',
+          'duracao': '90 dias',
+        },
+        {
+          'nome': 'Sinvastatina',
+          'dosagem': '20mg',
+          'frequencia': '1x ao dia (à noite)',
+          'duracao': '90 dias',
+        },
+      ],
+      'observacoes': 'Medicação de uso contínuo para controle de hipertensão e colesterol. Manter dieta com baixo teor de sódio.',
+    },
+  ];
+
+  /// Informações completas da clínica.
+  static final Map<String, dynamic> clinicaInfo = {
+    'nome': 'Clínica Abely',
+    'endereco': {
+      'rua': 'Av. Paulista',
+      'numero': '1000',
+      'complemento': 'Conjunto 501',
+      'bairro': 'Bela Vista',
+      'cidade': 'São Paulo',
+      'uf': 'SP',
+      'cep': '01310-100',
+    },
+    'telefone': '(11) 3456-7890',
+    'whatsapp': '(11) 98765-4321',
+    'horarioFuncionamento': {
+      'segunda': '08:00 - 18:00',
+      'terca': '08:00 - 18:00',
+      'quarta': '08:00 - 18:00',
+      'quinta': '08:00 - 18:00',
+      'sexta': '08:00 - 18:00',
+      'sabado': '08:00 - 12:00',
+      'domingo': 'Fechado',
+    },
+    'contatos': [
+      {
+        'tipo': 'Recepção',
+        'telefone': '(11) 3456-7890',
+        'horario': 'Seg-Sex: 08:00-18:00 | Sáb: 08:00-12:00',
+        'icone': 'phone',
+      },
+      {
+        'tipo': 'Plantão 24h',
+        'telefone': '(11) 3456-7899',
+        'horario': '24 horas',
+        'icone': 'phone',
+      },
+      {
+        'tipo': 'WhatsApp',
+        'telefone': '(11) 98765-4321',
+        'horario': 'Seg-Sex: 08:00-18:00',
+        'icone': 'whatsapp',
+      },
+    ],
+    'coordenadas': {
+      'latitude': -23.561684,
+      'longitude': -46.655981,
+    },
+  };
+
   /// Datas disponíveis para agendamento (próximos 30 dias).
   static List<DateTime> get datasDisponiveis {
     final hoje = DateTime.now();
@@ -944,5 +1304,77 @@ class MockData {
     } catch (e) {
       return null;
     }
+  }
+
+  /// Retorna pagamentos filtrados por status.
+  static List<Map<String, dynamic>> getPagamentosByStatus(String status) {
+    if (status == 'Todos') return pagamentos;
+    return pagamentos
+        .where((pagamento) => pagamento['status'] == status.toLowerCase())
+        .toList();
+  }
+
+  /// Retorna pagamento por ID.
+  static Map<String, dynamic>? getPagamentoById(String id) {
+    try {
+      return pagamentos.firstWhere((pagamento) => pagamento['id'] == id);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Retorna pagamentos do paciente ordenados por data (mais recentes primeiro).
+  static List<Map<String, dynamic>> getPagamentosByPaciente(String pacienteId) {
+    final lista = pagamentos
+        .where((pagamento) => pagamento['pacienteId'] == pacienteId)
+        .toList();
+    lista.sort((a, b) {
+      final dataA = a['dataPagamento'] as DateTime?;
+      final dataB = b['dataPagamento'] as DateTime?;
+      if (dataA == null && dataB == null) return 0;
+      if (dataA == null) return 1;
+      if (dataB == null) return -1;
+      return dataB.compareTo(dataA);
+    });
+    return lista;
+  }
+
+  /// Retorna receitas filtradas por status.
+  static List<Map<String, dynamic>> getReceitasByStatus(String status) {
+    if (status == 'Todas') return receitas;
+    return receitas
+        .where((receita) => receita['status'] == status.toLowerCase())
+        .toList();
+  }
+
+  /// Retorna receita por ID.
+  static Map<String, dynamic>? getReceitaById(String id) {
+    try {
+      return receitas.firstWhere((receita) => receita['id'] == id);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /// Retorna receitas ativas (não vencidas).
+  static List<Map<String, dynamic>> getReceitasAtivas() {
+    return receitas.where((receita) => receita['status'] == 'ativa').toList();
+  }
+
+  /// Retorna receitas vencidas.
+  static List<Map<String, dynamic>> getReceitasVencidas() {
+    return receitas
+        .where((receita) => receita['status'] == 'vencida')
+        .toList();
+  }
+
+  /// Retorna informações completas da clínica.
+  static Map<String, dynamic> getClinicaInfo() {
+    return clinicaInfo;
+  }
+
+  /// Retorna lista de contatos de emergência da clínica.
+  static List<Map<String, dynamic>> getContatosEmergencia() {
+    return clinicaInfo['contatos'] as List<Map<String, dynamic>>;
   }
 }

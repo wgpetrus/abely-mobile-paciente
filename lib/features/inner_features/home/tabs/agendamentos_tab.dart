@@ -1,9 +1,11 @@
+import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/core/widgets/cards/appointment_widget.dart';
 import 'package:abely/core/widgets/lists/emptystate_widget.dart';
 import 'package:abely/core/widgets/navigation/tabbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
+import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
 import 'package:abely/features/inner_features/home/tabs/agendamentos_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -25,9 +27,10 @@ class AgendamentosTab extends StatelessWidget {
 
         return Column(
           children: [
-            AbelyAppBar.simple(
+            AbelyAppBar.withActions(
               title: 'Agendamentos',
               showBackButton: false,
+              actions: [_buildNotificationIcon()],
             ),
 
             AbelySpacer.medium(),
@@ -113,5 +116,46 @@ class AgendamentosTab extends StatelessWidget {
       default:
         return const SizedBox.shrink();
     }
+  }
+
+  /// Constrói ícone de notificações com badge de contagem.
+  Widget _buildNotificationIcon() {
+    final contagemNaoLidas = MockData.getContagemNotificacoesNaoLidas();
+    
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        IconButton(
+          icon: const Icon(FontAwesomeIcons.bell),
+          color: Colors.white,
+          onPressed: () => Get.to(() => const NotificationsView()),
+        ),
+        if (contagemNaoLidas > 0)
+          Positioned(
+            right: 0,
+            top: 0,
+            child: Container(
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.error,
+                shape: BoxShape.circle,
+              ),
+              constraints: const BoxConstraints(
+                minWidth: 18,
+                minHeight: 18,
+              ),
+              child: Text(
+                contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
+                style: Get.textTheme.bodySmall?.copyWith(
+                  color: Colors.white,
+                  fontSize: 10,
+                  fontWeight: FontWeight.bold,
+                ),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+      ],
+    );
   }
 }

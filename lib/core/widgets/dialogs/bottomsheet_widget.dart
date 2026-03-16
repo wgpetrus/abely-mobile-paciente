@@ -1,101 +1,103 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
-import 'package:abely/app_theme.dart';
 
-/// Bottom sheet padronizado do aplicativo.
+/// Bottom sheet padronizado usando Wolt Modal Sheet.
 ///
-/// Fornece variações para diferentes tipos de bottom sheets:
+/// Todas as variações usam Wolt Modal Sheet para melhor UX e animações.
+///
+/// Variações disponíveis:
 /// - simple: Sheet simples com conteúdo customizado
 /// - list: Sheet com lista de itens
 /// - form: Sheet com formulário
-/// - multiPage: Sheet com múltiplas páginas usando wolt_modal_sheet
+/// - multiPage: Sheet com múltiplas páginas
 ///
 /// Exemplo:
 /// ```dart
-/// await AbelyBottomSheet.show(
-///   context,
-///   AbelyBottomSheet.simple(
-///     title: 'Opções',
-///     child: YourContent(),
-///   ),
+/// await AbelyBottomSheet.simple(
+///   context: context,
+///   title: 'Opções',
+///   child: YourContent(),
 /// );
 /// ```
-class AbelyBottomSheet extends StatelessWidget {
-  final String? title;
-  final Widget child;
-  final double? height;
-  final bool isDismissible;
-
-  const AbelyBottomSheet({
-    super.key,
-    this.title,
-    required this.child,
-    this.height,
-    this.isDismissible = true,
-  });
-
+class AbelyBottomSheet {
   /// Variação para bottom sheet simples.
   ///
-  /// Exibe conteúdo customizado com título opcional.
-  factory AbelyBottomSheet.simple({
+  /// Exibe conteúdo customizado com título opcional e header padronizado.
+  static Future<T?> simple<T>({
+    required BuildContext context,
     String? title,
     required Widget child,
-    double? height,
     bool isDismissible = true,
+    double? height,
   }) {
-    return AbelyBottomSheet(
-      title: title,
-      child: child,
-      height: height,
-      isDismissible: isDismissible,
+    return WoltModalSheet.show<T>(
+      context: context,
+      pageListBuilder: (context) => [
+        _buildSimplePage(
+          context: context,
+          title: title,
+          child: child,
+          height: height,
+        ),
+      ],
+      modalTypeBuilder: (context) => WoltModalType.bottomSheet(),
+      barrierDismissible: isDismissible,
+      enableDrag: isDismissible,
     );
   }
 
   /// Variação para bottom sheet com lista.
   ///
-  /// Exibe lista de itens clicáveis.
-  factory AbelyBottomSheet.list({
+  /// Exibe lista de itens clicáveis com separadores.
+  static Future<T?> list<T>({
+    required BuildContext context,
     String? title,
     required List<Widget> items,
     bool isDismissible = true,
   }) {
-    return AbelyBottomSheet(
-      title: title,
-      child: ListView.separated(
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemCount: items.length,
-        separatorBuilder: (context, index) => const Divider(height: 1),
-        itemBuilder: (context, index) => items[index],
-      ),
-      isDismissible: isDismissible,
+    return WoltModalSheet.show<T>(
+      context: context,
+      pageListBuilder: (context) => [
+        _buildListPage(
+          context: context,
+          title: title,
+          items: items,
+        ),
+      ],
+      modalTypeBuilder: (context) => WoltModalType.bottomSheet(),
+      barrierDismissible: isDismissible,
+      enableDrag: isDismissible,
     );
   }
 
   /// Variação para bottom sheet com formulário.
   ///
-  /// Exibe formulário com padding adequado.
-  factory AbelyBottomSheet.form({
+  /// Exibe formulário com padding adequado e scroll automático.
+  static Future<T?> form<T>({
+    required BuildContext context,
     String? title,
     required Widget form,
     bool isDismissible = true,
   }) {
-    return AbelyBottomSheet(
-      title: title,
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: form,
+    return WoltModalSheet.show<T>(
+      context: context,
+      pageListBuilder: (context) => [
+        _buildFormPage(
+          context: context,
+          title: title,
+          form: form,
         ),
-      ),
-      isDismissible: isDismissible,
+      ],
+      modalTypeBuilder: (context) => WoltModalType.bottomSheet(),
+      barrierDismissible: isDismissible,
+      enableDrag: isDismissible,
     );
   }
 
   /// Variação para bottom sheet com múltiplas páginas.
   ///
-  /// Usa wolt_modal_sheet para navegação entre páginas.
+  /// Usa navegação entre páginas do Wolt Modal Sheet.
   static Future<T?> multiPage<T>({
     required BuildContext context,
     required List<WoltModalSheetPage> pages,
@@ -110,70 +112,96 @@ class AbelyBottomSheet extends StatelessWidget {
     );
   }
 
-  /// Exibe o bottom sheet.
-  ///
-  /// Retorna o valor passado ao fechar o sheet.
-  static Future<T?> show<T>(BuildContext context, AbelyBottomSheet sheet) {
-    return showModalBottomSheet<T>(
-      context: context,
-      isDismissible: sheet.isDismissible,
-      enableDrag: sheet.isDismissible,
-      isScrollControlled: true,
-      backgroundColor: Get.theme.semanticColors.transparent,
-      builder: (context) => sheet,
+  /// Constrói página simples do Wolt Modal Sheet.
+  static WoltModalSheetPage _buildSimplePage({
+    required BuildContext context,
+    String? title,
+    required Widget child,
+    double? height,
+  }) {
+    return WoltModalSheetPage(
+      hasSabGradient: false,
+      topBarTitle: title != null
+          ? Text(
+              title,
+              style: Get.textTheme.titleLarge,
+            )
+          : null,
+      isTopBarLayerAlwaysVisible: title != null,
+      trailingNavBarWidget: title != null
+          ? IconButton(
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.of(context).pop(),
+            )
+          : null,
+      child: Container(
+        height: height,
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+        child: child,
+      ),
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      height: height,
-      decoration: BoxDecoration(
-        color: Get.theme.scaffoldBackgroundColor,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(12),
-          topRight: Radius.circular(12),
+  /// Constrói página de lista do Wolt Modal Sheet.
+  static WoltModalSheetPage _buildListPage({
+    required BuildContext context,
+    String? title,
+    required List<Widget> items,
+  }) {
+    return WoltModalSheetPage(
+      hasSabGradient: false,
+      topBarTitle: title != null
+          ? Text(
+              title,
+              style: Get.textTheme.titleLarge,
+            )
+          : null,
+      isTopBarLayerAlwaysVisible: title != null,
+      trailingNavBarWidget: title != null
+          ? IconButton(
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.of(context).pop(),
+            )
+          : null,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+        child: ListView.separated(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: items.length,
+          separatorBuilder: (context, index) => const Divider(height: 1),
+          itemBuilder: (context, index) => items[index],
         ),
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (isDismissible)
-            Container(
-              margin: const EdgeInsets.only(top: 12),
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: Get.theme.semanticColors.greyLight,
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          if (title != null)
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      title!,
-                      style: Get.textTheme.headlineSmall,
-                    ),
-                  ),
-                  if (isDismissible)
-                    IconButton(
-                      icon: const Icon(Icons.close),
-                      onPressed: () => Navigator.of(context).pop(),
-                      padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
-                    ),
-                ],
-              ),
-            ),
-          if (title != null) const Divider(height: 1),
-          Flexible(
-            child: child,
-          ),
-        ],
+    );
+  }
+
+  /// Constrói página de formulário do Wolt Modal Sheet.
+  static WoltModalSheetPage _buildFormPage({
+    required BuildContext context,
+    String? title,
+    required Widget form,
+  }) {
+    return WoltModalSheetPage(
+      hasSabGradient: false,
+      topBarTitle: title != null
+          ? Text(
+              title,
+              style: Get.textTheme.titleLarge,
+            )
+          : null,
+      isTopBarLayerAlwaysVisible: title != null,
+      trailingNavBarWidget: title != null
+          ? IconButton(
+              icon: const Icon(Icons.close),
+              onPressed: () => Navigator.of(context).pop(),
+            )
+          : null,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+        child: SingleChildScrollView(
+          child: form,
+        ),
       ),
     );
   }

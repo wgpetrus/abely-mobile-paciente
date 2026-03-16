@@ -1,23 +1,21 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/home/pages/searchdoctors_view.dart';
-import 'package:abely/features/inner_features/home/pages/doctorprofile_view.dart';
+import 'package:abely/features/inner_features/medicos/search/searchdoctors_view.dart';
+import 'package:abely/features/inner_features/medicos/profile/doctorprofile_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Profissionais.
 class ProfissionaisController extends GetxController {
   final carregando = true.obs;
   final medicosExibidos = <Map<String, dynamic>>[].obs;
-  final filtroSelecionado = 'Todos'.obs;
   final textoBusca = ''.obs;
 
-  final filtrosDisponiveis = <String>[
-    'Todos',
-    'Fisioterapeuta',
-    'Psiquiatra',
-    'Psicóloga',
-    'Psicólogo',
-    'Pediatra',
-  ];
+  // Estado dos filtros avançados
+  final especialidadeSelecionada = 'Todos'.obs;
+  final avaliacaoMinima = 0.0.obs;
+  final faixaPrecoMin = 0.0.obs;
+  final faixaPrecoMax = 10000.0.obs;
+  final diaSemana = Rx<String?>(null);
+  final periodo = Rx<String?>(null);
 
   @override
   void onInit() {
@@ -36,41 +34,115 @@ class ProfissionaisController extends GetxController {
     carregando.value = false;
   }
 
-  /// Aplica filtro de especialidade.
-  void aplicarFiltro(String especialidade) {
-    filtroSelecionado.value = especialidade;
-    _filtrarMedicos();
+  /// Seleciona especialidade para filtro.
+  void selecionarEspecialidade(String especialidade) {
+    especialidadeSelecionada.value = especialidade;
   }
 
-  /// Filtra médicos por especialidade e busca.
-  void _filtrarMedicos() {
-    var medicos = MockData.medicos;
+  /// Seleciona avaliação mínima para filtro.
+  void selecionarAvaliacaoMinima(double avaliacao) {
+    avaliacaoMinima.value = avaliacao;
+  }
+
+  /// Seleciona faixa de preço para filtro.
+  void selecionarFaixaPreco(double min, double max) {
+    faixaPrecoMin.value = min;
+    faixaPrecoMax.value = max;
+  }
+
+  /// Seleciona dia da semana para filtro.
+  void selecionarDiaSemana(String? dia) {
+    diaSemana.value = dia;
+  }
+
+  /// Seleciona período para filtro.
+  void selecionarPeriodo(String? periodoSelecionado) {
+    periodo.value = periodoSelecionado;
+  }
+
+  /// Aplica filtros selecionados à lista de médicos.
+  Future<void> aplicarFiltros() async {
+    carregando.value = true;
+
+    await Future.delayed(const Duration(milliseconds: 500));
+
+    var resultado = List<Map<String, dynamic>>.from(MockData.medicos);
 
     // filtro por especialidade
-    if (filtroSelecionado.value != 'Todos') {
-      medicos = medicos
-          .where((medico) =>
-              medico['especialidade'] == filtroSelecionado.value)
-          .toList();
+    if (especialidadeSelecionada.value != 'Todos') {
+      resultado = resultado.where((medico) {
+        return medico['especialidade'] == especialidadeSelecionada.value;
+      }).toList();
+    }
+
+    // filtro por avaliação mínima
+    if (avaliacaoMinima.value > 0) {
+      resultado = resultado.where((medico) {
+        return medico['avaliacao'] >= avaliacaoMinima.value;
+      }).toList();
+    }
+
+    // filtro por faixa de preço
+    resultado = resultado.where((medico) {
+      final preco = medico['precoConsulta'] as double;
+      return preco >= faixaPrecoMin.value && preco <= faixaPrecoMax.value;
+    }).toList();
+
+    // filtro por disponibilidade de período
+    if (periodo.value != null) {
+      resultado = resultado.where((medico) {
+        final horarios = medico['horariosDisponiveis'] as List<dynamic>;
+        return _verificarDisponibilidadePeriodo(horarios, periodo.value!);
+      }).toList();
     }
 
     // filtro por busca
     if (textoBusca.value.isNotEmpty) {
       final query = textoBusca.value.toLowerCase();
-      medicos = medicos
+      resultado = resultado
           .where((medico) =>
               medico['nome'].toString().toLowerCase().contains(query) ||
               medico['especialidade'].toString().toLowerCase().contains(query))
           .toList();
     }
 
-    medicosExibidos.value = medicos;
+    medicosExibidos.value = resultado;
+    carregando.value = false;
+  }
+
+  /// Verifica se há horários disponíveis no período selecionado.
+  bool _verificarDisponibilidadePeriodo(
+      List<dynamic> horarios, String periodoSelecionado) {
+    for (final horario in horarios) {
+      final hora = int.parse(horario.toString().split(':')[0]);
+
+      if (periodoSelecionado == 'Manhã' && hora >= 8 && hora < 12) {
+        return true;
+      } else if (periodoSelecionado == 'Tarde' && hora >= 12 && hora < 18) {
+        return true;
+      } else if (periodoSelecionado == 'Noite' && hora >= 18 && hora < 22) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Limpa todos os filtros e restaura valores padrão.
+  void limparFiltros() {
+    especialidadeSelecionada.value = 'Todos';
+    avaliacaoMinima.value = 0.0;
+    faixaPrecoMin.value = 0.0;
+    faixaPrecoMax.value = 10000.0;
+    diaSemana.value = null;
+    periodo.value = null;
+    textoBusca.value = '';
+    medicosExibidos.value = MockData.medicos;
   }
 
   /// Atualiza busca.
   void atualizarBusca(String query) {
     textoBusca.value = query;
-    _filtrarMedicos();
+    aplicarFiltros();
   }
 
   /// Toggle favorito do médico.

@@ -1,8 +1,8 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/home/pages/reschedule_view.dart';
-import 'package:abely/features/inner_features/home/pages/appointmentdetails_view.dart';
-import 'package:abely/features/inner_features/home/pages/consultationdetails_view.dart';
-import 'package:abely/features/inner_features/home/pages/cancelappointment_view.dart';
+import 'package:abely/features/inner_features/agendamentos/reschedule/rescheduleappointment_view.dart';
+import 'package:abely/features/inner_features/agendamentos/details/appointmentdetails_view.dart';
+import 'package:abely/features/inner_features/consultas/details/consultationdetails_view.dart';
+import 'package:abely/features/inner_features/agendamentos/cancel/cancelappointment_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Agendamentos.

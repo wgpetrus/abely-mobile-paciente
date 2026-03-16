@@ -512,33 +512,80 @@ AbelyDialog.show(
 
 #### 4.2 AbelyBottomSheet
 **Arquivo:** `dialogs/bottomsheet_widget.dart`
-**Descrição:** Bottom sheet padronizado com variações
+**Descrição:** Bottom sheet padronizado usando Wolt Modal Sheet
 
-**Parâmetros principais:**
-- `title` (String?) - Título do sheet
-- `child` (Widget) - Conteúdo do sheet
-- `height` (double?) - Altura do sheet
-- `isDismissible` (bool) - Pode ser fechado arrastando
+**IMPORTANTE:** Todas as variações agora usam Wolt Modal Sheet como base para melhor UX, animações suaves e header padronizado.
 
 **Variações:**
-- `AbelyBottomSheet.simple()` - Sheet simples
-- `AbelyBottomSheet.list()` - Sheet com lista
+- `AbelyBottomSheet.simple()` - Sheet simples com conteúdo customizado
+- `AbelyBottomSheet.list()` - Sheet com lista de itens
 - `AbelyBottomSheet.form()` - Sheet com formulário
-- `AbelyBottomSheet.multiPage()` - Sheet com múltiplas páginas (usa wolt_modal_sheet)
+- `AbelyBottomSheet.multiPage()` - Sheet com múltiplas páginas
 
-**Método estático:**
-- `AbelyBottomSheet.show()` - Exibe o sheet
+**Parâmetros comuns:**
+- `context` (BuildContext) - Contexto obrigatório
+- `title` (String?) - Título opcional (exibe header com botão fechar)
+- `isDismissible` (bool) - Pode ser fechado arrastando (padrão: true)
 
-**Exemplo:**
+**Exemplo simple:**
 ```dart
-AbelyBottomSheet.show(
-  context,
-  AbelyBottomSheet.simple(
-    title: 'Filtros',
-    child: ConteudoFiltros(),
-  ),
-)
+await AbelyBottomSheet.simple(
+  context: context,
+  title: 'Opções',
+  child: ConteudoCustomizado(),
+  height: 300, // opcional
+);
 ```
+
+**Exemplo list:**
+```dart
+await AbelyBottomSheet.list(
+  context: context,
+  title: 'Selecione uma opção',
+  items: [
+    ListTile(title: Text('Opção 1'), onTap: () {}),
+    ListTile(title: Text('Opção 2'), onTap: () {}),
+  ],
+);
+```
+
+**Exemplo form:**
+```dart
+await AbelyBottomSheet.form(
+  context: context,
+  title: 'Preencha o formulário',
+  form: Column(
+    children: [
+      AbelyTextField(label: 'Nome'),
+      AbelyTextField(label: 'Email'),
+    ],
+  ),
+);
+```
+
+**Exemplo multiPage:**
+```dart
+await AbelyBottomSheet.multiPage(
+  context: context,
+  pages: [
+    WoltModalSheetPage(
+      topBarTitle: Text('Página 1'),
+      child: ConteudoPagina1(),
+    ),
+    WoltModalSheetPage(
+      topBarTitle: Text('Página 2'),
+      child: ConteudoPagina2(),
+    ),
+  ],
+);
+```
+
+**Melhorias visuais:**
+- Header fixo com título e botão fechar
+- Animações suaves de abertura/fechamento
+- Drag-to-dismiss nativo
+- Padding padronizado (12px lateral, 24px inferior)
+- Suporte a múltiplas páginas com navegação
 
 #### 4.3 AbelySnackbar
 **Arquivo:** `dialogs/snackbar_widget.dart`

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
-import 'package:abely/core/widgets/media/image_widget.dart';
 import 'package:abely/features/core_features/auth/onboarding/onboarding_controller.dart';
 
 /// Tela de onboarding com 3 páginas introdutórias.
@@ -46,17 +45,17 @@ class OnboardingView extends StatelessWidget {
                 onPageChanged: controller.mudarPagina,
                 children: [
                   _buildPage(
-                    image: 'https://via.placeholder.com/300x200/003C42/FFFFFF?text=Bem-vindo',
+                    imagePath: 'lib/assets/images/onboarding/onb-1.png',
                     title: 'Bem-vindo ao Abely',
                     subtitle: 'Sua saúde em suas mãos. Agende consultas de forma rápida e prática.',
                   ),
                   _buildPage(
-                    image: 'https://via.placeholder.com/300x200/00AED1/FFFFFF?text=Médicos',
+                    imagePath: 'lib/assets/images/onboarding/onb-2.png',
                     title: 'Encontre Profissionais',
                     subtitle: 'Acesse uma rede de médicos qualificados e especializados.',
                   ),
                   _buildPage(
-                    image: 'https://via.placeholder.com/300x200/003C42/FFFFFF?text=Histórico',
+                    imagePath: 'lib/assets/images/onboarding/onb-3.png',
                     title: 'Acompanhe seu Histórico',
                     subtitle: 'Mantenha todas suas consultas e informações organizadas.',
                   ),
@@ -100,7 +99,7 @@ class OnboardingView extends StatelessWidget {
   }
 
   Widget _buildPage({
-    required String image,
+    required String imagePath,
     required String title,
     required String subtitle,
   }) {
@@ -110,11 +109,14 @@ class OnboardingView extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           // Imagem
-          AbelyImage(
-            imageUrl: image,
-            width: 300,
-            height: 200,
-            borderRadius: 12,
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              imagePath,
+              width: 300,
+              height: 300,
+              fit: BoxFit.cover,
+            ),
           ),
 
           AbelySpacer.xlarge(),

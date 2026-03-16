@@ -1,0 +1,19 @@
+Feature: Médicos
+
+Objetivo:
+Permitir busca e visualização de perfis de médicos disponíveis na plataforma.
+
+Fluxos principais:
+- Buscar médicos por nome, especialidade ou filtros
+- Visualizar perfil completo do médico (especialidade, avaliação, horários, etc)
+- Favoritar médico (integração com feature favoritos)
+
+Dependências:
+- Nenhum repository próprio ainda (dados mockados)
+- Navegação via tabs de home (profissionais_tab)
+- Widgets core para UI (AbelyDoctorCard, AbelySearchBar, AbelyRating, etc)
+
+Restrições:
+- Fase MVP: dados mockados, sem integração com backend
+- Foco em UI e navegação funcional
+- Lógica de negócio será implementada posteriormente

@@ -68,13 +68,14 @@ class AbelyIconButton extends StatelessWidget {
     required IconData icon,
     VoidCallback? onPressed,
     double? size,
+    Color? foregroundColor,
   }) {
     return AbelyIconButton(
       icon: icon,
       onPressed: onPressed,
       size: size,
-      foregroundColor: Get.theme.colorScheme.primary,
-      border: BorderSide(color: Get.theme.colorScheme.primary),
+      foregroundColor: foregroundColor ?? Get.theme.colorScheme.primary,
+      border: BorderSide(color: foregroundColor ?? Get.theme.colorScheme.primary),
     );
   }
 

@@ -1,11 +1,11 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/home/pages/editprofile_binding.dart';
-import 'package:abely/features/inner_features/home/pages/editprofile_view.dart';
-import 'package:abely/features/inner_features/home/pages/editdocuments_view.dart';
-import 'package:abely/features/inner_features/home/pages/editanamnesis_view.dart';
-import 'package:abely/features/inner_features/home/pages/notifications_view.dart';
-import 'package:abely/features/inner_features/home/pages/settings_view.dart';
-import 'package:abely/features/inner_features/home/pages/about_view.dart';
+import 'package:abely/features/inner_features/perfil/edit/editprofile_binding.dart';
+import 'package:abely/features/inner_features/perfil/edit/editprofile_view.dart';
+import 'package:abely/features/inner_features/perfil/edit/editdocuments_view.dart';
+import 'package:abely/features/inner_features/perfil/edit/editanamnesis_view.dart';
+import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
+import 'package:abely/features/inner_features/configuracoes/settings_view.dart';
+import 'package:abely/features/inner_features/configuracoes/legal/about_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Perfil.

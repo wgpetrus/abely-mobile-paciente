@@ -1,0 +1,21 @@
+Feature: Agendamentos
+
+Objetivo:
+Gerenciar todo o ciclo de vida de agendamentos de consultas médicas, desde a criação até avaliação pós-consulta.
+
+Fluxos principais:
+- Visualizar detalhes de agendamento existente
+- Agendar nova consulta (seleção de data, horário e confirmação)
+- Reagendar consulta existente (seleção de nova data, horário e confirmação)
+- Cancelar agendamento
+- Avaliar consulta realizada e exibir confirmação de avaliação
+
+Dependências:
+- Nenhum repository próprio ainda (dados mockados)
+- Navegação via tabs de home (agendamentos_tab)
+- Widgets core para UI (AbelyButton, AbelyCalendar, AbelyTimeSlot, etc)
+
+Restrições:
+- Fase MVP: dados mockados, sem integração com backend
+- Foco em UI e navegação funcional
+- Lógica de negócio será implementada posteriormente

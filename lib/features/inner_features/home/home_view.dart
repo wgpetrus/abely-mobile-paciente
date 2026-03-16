@@ -21,6 +21,14 @@ class HomeView extends StatelessWidget {
     
     final controller = Get.find<HomeController>();
 
+    // Verifica se há índice inicial nos argumentos
+    if (Get.arguments != null && Get.arguments is Map<String, dynamic>) {
+      final args = Get.arguments as Map<String, dynamic>;
+      if (args.containsKey('indiceInicial')) {
+        controller.mudarAba(args['indiceInicial'] as int);
+      }
+    }
+
     return Obx(
       () => Scaffold(
         body: IndexedStack(
