@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
@@ -132,8 +133,8 @@ class AppointmentRatingView extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
                       color: preenchida
-                          ? Colors.amber.withOpacity(0.1)
-                          : Colors.transparent,
+                          ? Get.theme.semanticColors.amber.withValues(alpha: 0.1)
+                          : Get.theme.semanticColors.transparent,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
@@ -142,8 +143,8 @@ class AppointmentRatingView extends StatelessWidget {
                           : FontAwesomeIcons.star,
                       size: 36,
                       color: preenchida
-                          ? Colors.amber
-                          : Get.theme.colorScheme.onSurface.withOpacity(0.2),
+                          ? Get.theme.semanticColors.amber
+                          : Get.theme.colorScheme.onSurface.withValues(alpha: 0.2),
                     ),
                   ),
                 );
@@ -244,8 +245,8 @@ class AppointmentRatingView extends StatelessWidget {
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   decoration: BoxDecoration(
                     color: preenchida
-                        ? Colors.amber.withOpacity(0.1)
-                        : Colors.transparent,
+                        ? Get.theme.semanticColors.amber.withValues(alpha: 0.1)
+                        : Get.theme.semanticColors.transparent,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Icon(
@@ -254,8 +255,8 @@ class AppointmentRatingView extends StatelessWidget {
                         : FontAwesomeIcons.star,
                     size: 18,
                     color: preenchida
-                        ? Colors.amber
-                        : Get.theme.colorScheme.onSurface.withOpacity(0.2),
+                        ? Get.theme.semanticColors.amber
+                        : Get.theme.colorScheme.onSurface.withValues(alpha: 0.2),
                   ),
                 ),
               );

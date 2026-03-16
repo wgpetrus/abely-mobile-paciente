@@ -38,11 +38,11 @@ class AbelyDropdown<T> extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DropdownButtonFormField<T>(
-      value: value,
+      initialValue: value,
       items: items,
       onChanged: onChanged,
       validator: validator,
-      style: Get.textTheme.bodyLarge,
+      style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
       decoration: InputDecoration(
         labelText: isRequired && label != null ? '$label *' : label,
         hintText: hint,
@@ -52,7 +52,8 @@ class AbelyDropdown<T> extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.outline,
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
+            width: 1.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
@@ -66,6 +67,7 @@ class AbelyDropdown<T> extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.error,
+            width: 1.5,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
@@ -77,9 +79,14 @@ class AbelyDropdown<T> extends StatelessWidget {
         ),
         filled: true,
         fillColor: Get.theme.colorScheme.surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
       ),
       dropdownColor: Get.theme.colorScheme.surface,
       borderRadius: BorderRadius.circular(12),
+      icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 24),
     );
   }
 }

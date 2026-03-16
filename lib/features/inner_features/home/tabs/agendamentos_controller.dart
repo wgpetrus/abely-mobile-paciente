@@ -69,9 +69,15 @@ class AgendamentosController extends GetxController {
 
   /// Navega para reagendamento.
   void navegarParaReagendar(String agendamentoId) {
+    final agendamento = MockData.getAgendamentoById(agendamentoId);
+    if (agendamento == null) return;
+
     Get.to(
       () => const RescheduleView(),
-      arguments: agendamentoId,
+      arguments: {
+        'agendamentoId': agendamentoId,
+        'medicoId': agendamento['medicoId'],
+      },
     );
   }
 

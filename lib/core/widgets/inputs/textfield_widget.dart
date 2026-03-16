@@ -71,7 +71,7 @@ class AbelyTextField extends StatefulWidget {
       validator: validator,
       onChanged: onChanged,
       keyboardType: TextInputType.emailAddress,
-      prefixIcon: const Icon(Icons.email_outlined),
+      prefixIcon: const Icon(Icons.email_rounded, size: 20),
     );
   }
 
@@ -100,7 +100,7 @@ class AbelyTextField extends StatefulWidget {
       onChanged: onChanged,
       keyboardType: TextInputType.phone,
       inputFormatters: [DefaultFormatters.phone],
-      prefixIcon: const Icon(Icons.phone_outlined),
+      prefixIcon: const Icon(Icons.phone_rounded, size: 20),
     );
   }
 
@@ -120,7 +120,7 @@ class AbelyTextField extends StatefulWidget {
       onChanged: onChanged,
       keyboardType: TextInputType.number,
       inputFormatters: [DefaultFormatters.cpf],
-      prefixIcon: const Icon(Icons.badge_outlined),
+      prefixIcon: const Icon(Icons.badge_rounded, size: 20),
     );
   }
 
@@ -140,7 +140,7 @@ class AbelyTextField extends StatefulWidget {
       onChanged: onChanged,
       keyboardType: TextInputType.number,
       inputFormatters: [DefaultFormatters.cep],
-      prefixIcon: const Icon(Icons.location_on_outlined),
+      prefixIcon: const Icon(Icons.location_on_rounded, size: 20),
     );
   }
 
@@ -160,7 +160,7 @@ class AbelyTextField extends StatefulWidget {
       onChanged: onChanged,
       keyboardType: TextInputType.datetime,
       inputFormatters: [DefaultFormatters.date],
-      prefixIcon: const Icon(Icons.calendar_today_outlined),
+      prefixIcon: const Icon(Icons.calendar_today_rounded, size: 20),
     );
   }
 
@@ -179,7 +179,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
       keyboardType: widget.keyboardType,
       inputFormatters: widget.inputFormatters,
       obscureText: widget.obscureText,
-      style: Get.textTheme.bodyLarge,
+      style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
       decoration: InputDecoration(
         labelText: widget.isRequired && widget.label != null
             ? '${widget.label} *'
@@ -193,7 +193,8 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.outline,
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
+            width: 1.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
@@ -207,6 +208,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.error,
+            width: 1.5,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
@@ -218,6 +220,10 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
         ),
         filled: true,
         fillColor: Get.theme.colorScheme.surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
       ),
     );
   }
@@ -225,7 +231,7 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
 
 /// Campo de senha com toggle de visibilidade.
 class _AbelyPasswordFieldWrapper extends AbelyTextField {
-  const _AbelyPasswordFieldWrapper({
+  _AbelyPasswordFieldWrapper({
     super.label = 'Senha',
     super.hint,
     super.controller,
@@ -234,7 +240,7 @@ class _AbelyPasswordFieldWrapper extends AbelyTextField {
   }) : super(
           obscureText: true,
           keyboardType: TextInputType.visiblePassword,
-          prefixIcon: const Icon(Icons.lock_outlined),
+          prefixIcon: const Icon(Icons.lock_rounded, size: 20),
         );
 
   @override
@@ -252,16 +258,17 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
       onChanged: widget.onChanged,
       obscureText: _obscureText,
       keyboardType: TextInputType.visiblePassword,
-      style: Get.textTheme.bodyLarge,
+      style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
       decoration: InputDecoration(
         labelText: widget.isRequired && widget.label != null
             ? '${widget.label} *'
             : widget.label,
         hintText: widget.hint,
-        prefixIcon: const Icon(Icons.lock_outlined),
+        prefixIcon: const Icon(Icons.lock_rounded, size: 20),
         suffixIcon: IconButton(
           icon: Icon(
-            _obscureText ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+            _obscureText ? Icons.visibility_rounded : Icons.visibility_off_rounded,
+            size: 20,
           ),
           onPressed: () {
             setState(() {
@@ -275,7 +282,8 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.outline,
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
+            width: 1.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
@@ -289,6 +297,7 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.error,
+            width: 1.5,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
@@ -299,7 +308,11 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
           ),
         ),
         filled: true,
-        fillColor: Colors.white,
+        fillColor: Get.theme.colorScheme.surface,
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 16,
+        ),
       ),
     );
   }

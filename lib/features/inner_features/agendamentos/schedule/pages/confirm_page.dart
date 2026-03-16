@@ -48,7 +48,7 @@ class ConfirmPage extends StatelessWidget {
                 child: Obx(() => AbelyButton.primary(
                       text: controller.agendamentoId.value.isNotEmpty
                           ? 'Confirmar Reagendamento'
-                          : 'Confirmar e Pagar',
+                          : 'Confirmar',
                       onPressed: () => _confirmarAgendamento(context, controller),
                       isLoading: controller.carregando.value,
                     )),

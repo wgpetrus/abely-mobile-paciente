@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Botão padronizado do aplicativo.
 ///
@@ -52,7 +53,12 @@ class AbelyButton extends StatelessWidget {
       fullWidth: fullWidth,
       style: FilledButton.styleFrom(
         backgroundColor: Get.theme.colorScheme.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: Get.theme.semanticColors.white,
+        disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
+        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
+        minimumSize: const Size(0, 52),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -76,7 +82,13 @@ class AbelyButton extends StatelessWidget {
       fullWidth: fullWidth,
       style: OutlinedButton.styleFrom(
         foregroundColor: Get.theme.colorScheme.primary,
-        side: BorderSide(color: Get.theme.colorScheme.primary),
+        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
+        minimumSize: const Size(0, 52),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        side: BorderSide(
+          color: Get.theme.colorScheme.primary,
+          width: 2,
+        ),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -100,6 +112,9 @@ class AbelyButton extends StatelessWidget {
       fullWidth: fullWidth,
       style: TextButton.styleFrom(
         foregroundColor: Get.theme.colorScheme.primary,
+        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
+        minimumSize: const Size(0, 52),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -125,7 +140,12 @@ class AbelyButton extends StatelessWidget {
       fullWidth: fullWidth,
       style: FilledButton.styleFrom(
         backgroundColor: Get.theme.colorScheme.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: Get.theme.semanticColors.white,
+        disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
+        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
+        minimumSize: const Size(0, 52),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+        elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),
@@ -140,26 +160,41 @@ class AbelyButton extends StatelessWidget {
     Widget buttonChild;
     if (isLoading) {
       buttonChild = SizedBox(
-        height: 20,
-        width: 20,
+        height: 24,
+        width: 24,
         child: CircularProgressIndicator(
-          strokeWidth: 2,
+          strokeWidth: 2.5,
           valueColor: AlwaysStoppedAnimation<Color>(
-            style?.foregroundColor?.resolve({}) ?? Colors.white,
+            style?.foregroundColor?.resolve({}) ?? Get.theme.semanticColors.white,
           ),
         ),
       );
     } else if (icon != null && text != null) {
       buttonChild = Row(
         mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(icon, size: 20),
           const SizedBox(width: 8),
-          Text(text!),
+          Text(
+            text!,
+            style: const TextStyle(
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
+              letterSpacing: 0.5,
+            ),
+          ),
         ],
       );
     } else {
-      buttonChild = Text(text ?? '');
+      buttonChild = Text(
+        text ?? '',
+        style: const TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w600,
+          letterSpacing: 0.5,
+        ),
+      );
     }
 
     final button = _buildButton(buttonChild, isButtonDisabled);

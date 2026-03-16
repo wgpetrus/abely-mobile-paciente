@@ -32,23 +32,25 @@ class AbelyTimeSlot extends StatelessWidget {
       onTap: isAvailable ? onTap : null,
       child: Container(
         padding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 12,
+          horizontal: 16,
+          vertical: 14,
         ),
         decoration: BoxDecoration(
           color: _getBackgroundColor(),
           border: Border.all(
             color: _getBorderColor(),
-            width: isSelected ? 2 : 1,
+            width: isSelected ? 2 : 1.5,
           ),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Center(
           child: Text(
             time,
-            style: Get.textTheme.bodyLarge?.copyWith(
+            style: Get.textTheme.bodyMedium?.copyWith(
+              fontSize: 15,
               color: _getTextColor(),
-              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+              fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+              letterSpacing: 0.2,
             ),
           ),
         ),
@@ -58,7 +60,7 @@ class AbelyTimeSlot extends StatelessWidget {
 
   Color _getBackgroundColor() {
     if (!isAvailable) {
-      return Get.theme.colorScheme.surfaceContainerHighest.withOpacity(0.3);
+      return Get.theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3);
     }
     if (isSelected) {
       return Get.theme.colorScheme.primaryContainer;
@@ -68,7 +70,7 @@ class AbelyTimeSlot extends StatelessWidget {
 
   Color _getBorderColor() {
     if (!isAvailable) {
-      return Get.theme.colorScheme.outline.withOpacity(0.3);
+      return Get.theme.colorScheme.outline.withValues(alpha: 0.3);
     }
     if (isSelected) {
       return Get.theme.colorScheme.primary;
@@ -78,7 +80,7 @@ class AbelyTimeSlot extends StatelessWidget {
 
   Color _getTextColor() {
     if (!isAvailable) {
-      return Get.theme.colorScheme.onSurface.withOpacity(0.3);
+      return Get.theme.colorScheme.onSurface.withValues(alpha: 0.3);
     }
     if (isSelected) {
       return Get.theme.colorScheme.onPrimaryContainer;

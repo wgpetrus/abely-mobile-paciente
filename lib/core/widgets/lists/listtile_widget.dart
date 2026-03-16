@@ -23,23 +23,47 @@ class AbelyListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListTile(
-      title: Text(
-        title,
-        style: Get.textTheme.bodyLarge,
-      ),
-      subtitle: subtitle != null
-          ? Text(
-              subtitle!,
-              style: Get.textTheme.bodyMedium?.copyWith(
-                color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
-              ),
-            )
-          : null,
-      leading: leading,
-      trailing: trailing,
+    return GestureDetector(
       onTap: onTap,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+            children: [
+              if (leading != null) ...[
+                leading!,
+                const SizedBox(width: 16),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: Get.textTheme.bodyLarge?.copyWith(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        subtitle!,
+                        style: Get.textTheme.bodyMedium?.copyWith(
+                          fontSize: 14,
+                          color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+              if (trailing != null) ...[
+                const SizedBox(width: 12),
+                trailing!,
+              ],
+            ],
+        ),
+      ),
     );
   }
 }

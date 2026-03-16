@@ -31,7 +31,7 @@ class AbelyImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(borderRadius ?? 12),
+      borderRadius: BorderRadius.circular(borderRadius ?? 16),
       child: Image.network(
         imageUrl,
         width: width,
@@ -43,14 +43,19 @@ class AbelyImage extends StatelessWidget {
           return Container(
             width: width,
             height: height,
-            color: Get.theme.colorScheme.surface,
+            color: Get.theme.colorScheme.surfaceContainerHighest,
             child: Center(
-              child: CircularProgressIndicator(
-                value: loadingProgress.expectedTotalBytes != null
-                    ? loadingProgress.cumulativeBytesLoaded /
-                        loadingProgress.expectedTotalBytes!
-                    : null,
-                color: Get.theme.colorScheme.primary,
+              child: SizedBox(
+                width: 32,
+                height: 32,
+                child: CircularProgressIndicator(
+                  value: loadingProgress.expectedTotalBytes != null
+                      ? loadingProgress.cumulativeBytesLoaded /
+                          loadingProgress.expectedTotalBytes!
+                      : null,
+                  color: Get.theme.colorScheme.primary,
+                  strokeWidth: 3,
+                ),
               ),
             ),
           );
@@ -59,22 +64,26 @@ class AbelyImage extends StatelessWidget {
           return Container(
             width: width,
             height: height,
-            color: Get.theme.colorScheme.surface,
+            color: Get.theme.colorScheme.surfaceContainerHighest,
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  Icons.broken_image_outlined,
-                  size: 48,
-                  color: Get.theme.colorScheme.onSurface.withOpacity(0.3),
+                  Icons.broken_image_rounded,
+                  size: 40,
+                  color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.3),
                 ),
-                const SizedBox(height: 8),
-                Text(
-                  'Erro ao carregar imagem',
-                  style: Get.textTheme.bodySmall?.copyWith(
-                    color: Get.theme.colorScheme.onSurface.withOpacity(0.5),
+                const SizedBox(height: 12),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Text(
+                    'Erro ao carregar imagem',
+                    style: Get.textTheme.bodySmall?.copyWith(
+                      fontSize: 13,
+                      color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                  textAlign: TextAlign.center,
                 ),
               ],
             ),

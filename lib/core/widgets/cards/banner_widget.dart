@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 import '../media/image_widget.dart';
 
 /// Card de banner promocional.
@@ -32,9 +33,10 @@ class AbelyBannerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 2,
+      elevation: 6,
+      shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
       ),
       color: Get.theme.colorScheme.surface,
       clipBehavior: Clip.antiAlias,
@@ -45,20 +47,16 @@ class AbelyBannerCard extends StatelessWidget {
             // imagem de fundo
             if (imageUrl != null)
               Positioned.fill(
-                child: AbelyImage(
-                  imageUrl: imageUrl!,
-                  fit: BoxFit.cover,
-                  borderRadius: 0,
-                ),
+                child: _buildImage(),
               )
             else
               Positioned.fill(
                 child: Container(
                   color: Get.theme.colorScheme.primaryContainer,
                   child: Icon(
-                    Icons.image,
+                    Icons.image_rounded,
                     size: 64,
-                    color: Get.theme.colorScheme.primary.withOpacity(0.3),
+                    color: Get.theme.colorScheme.primary.withValues(alpha: 0.3),
                   ),
                 ),
               ),
@@ -72,9 +70,10 @@ class AbelyBannerCard extends StatelessWidget {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Colors.transparent,
-                        Colors.black.withOpacity(0.7),
+                        Get.theme.semanticColors.transparent,
+                        Get.theme.semanticColors.black.withValues(alpha: 0.75),
                       ],
+                      stops: const [0.4, 1.0],
                     ),
                   ),
                 ),
@@ -83,9 +82,9 @@ class AbelyBannerCard extends StatelessWidget {
             // texto sobre a imagem
             if (title != null || subtitle != null)
               Positioned(
-                left: 12,
-                right: 12,
-                bottom: 12,
+                left: 16,
+                right: 16,
+                bottom: 16,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
@@ -93,22 +92,24 @@ class AbelyBannerCard extends StatelessWidget {
                     if (title != null)
                       Text(
                         title!,
-                        style: Get.textTheme.titleMedium?.copyWith(
+                        style: Get.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: Colors.white,
+                          color: Get.theme.semanticColors.white,
+                          fontSize: 18,
                         ),
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                     if (title != null && subtitle != null)
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 4),
                     if (subtitle != null)
                       Text(
                         subtitle!,
-                        style: Get.textTheme.bodySmall?.copyWith(
-                          color: Colors.white.withOpacity(0.9),
+                        style: Get.textTheme.bodyMedium?.copyWith(
+                          color: Get.theme.semanticColors.white.withValues(alpha: 0.95),
+                          fontSize: 14,
                         ),
-                        maxLines: 1,
+                        maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                   ],
@@ -118,5 +119,16 @@ class AbelyBannerCard extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  /// Constrói imagem (suporta assets locais e URLs remotas).
+  Widget _buildImage() {
+    // TODO: Temporariamente usando imagens de onboarding
+    // Substituir por imagens reais de banners quando disponíveis
+    if (imageUrl!.startsWith('lib/assets/')) {
+      return Image.asset(imageUrl!, fit: BoxFit.cover);
+    } else {
+      return AbelyImage(imageUrl: imageUrl!, fit: BoxFit.cover, borderRadius: 0);
+    }
   }
 }

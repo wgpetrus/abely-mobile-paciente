@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 
 /// Container padronizado com configurações de tema.
 ///
@@ -38,14 +37,15 @@ class AbelyContainer extends StatelessWidget {
       padding: padding,
       decoration: BoxDecoration(
         color: color ?? Get.theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(borderRadius ?? 12),
+        borderRadius: BorderRadius.circular(borderRadius ?? 16),
         border: border,
         boxShadow: hasShadow
             ? [
                 BoxShadow(
-                  color: Get.theme.semanticColors.shadowColor,
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
+                  color: Get.theme.colorScheme.shadow.withValues(alpha: 0.15),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                  spreadRadius: 0,
                 ),
               ]
             : null,

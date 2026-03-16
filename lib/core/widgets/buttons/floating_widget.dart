@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Botão flutuante de ação.
 ///
@@ -28,12 +29,21 @@ class AbelyFloatingButton extends StatelessWidget {
     if (label != null) {
       return FloatingActionButton.extended(
         onPressed: onPressed,
-        icon: Icon(icon),
-        label: Text(label!),
+        icon: Icon(icon, size: 24),
+        label: Text(
+          label!,
+          style: const TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.5,
+          ),
+        ),
         backgroundColor: Get.theme.colorScheme.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: Get.theme.semanticColors.white,
+        elevation: 4,
+        highlightElevation: 8,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
         ),
       );
     }
@@ -41,11 +51,13 @@ class AbelyFloatingButton extends StatelessWidget {
     return FloatingActionButton(
       onPressed: onPressed,
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Colors.white,
+      foregroundColor: Get.theme.semanticColors.white,
+      elevation: 4,
+      highlightElevation: 8,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
       ),
-      child: Icon(icon),
+      child: Icon(icon, size: 24),
     );
   }
 }

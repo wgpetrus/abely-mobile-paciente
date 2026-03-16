@@ -28,7 +28,7 @@ class AbelyDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dividerColor = color ?? Get.theme.dividerColor;
+    final dividerColor = color ?? Get.theme.colorScheme.outline.withValues(alpha: 0.2);
     final dividerThickness = thickness ?? 1;
 
     if (isVertical) {

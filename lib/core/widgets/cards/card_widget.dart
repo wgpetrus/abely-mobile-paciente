@@ -29,15 +29,16 @@ class AbelyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: hasShadow ? 2 : 0,
+      elevation: hasShadow ? 6 : 0,
+      shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
       ),
       color: Get.theme.colorScheme.surface,
       child: GestureDetector(
         onTap: onTap,
         child: Padding(
-          padding: padding ?? const EdgeInsets.all(12),
+          padding: padding ?? const EdgeInsets.all(16),
           child: child,
         ),
       ),

@@ -27,28 +27,26 @@ class AbelySwitch extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => onChanged(!value),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  label,
-                  style: Get.textTheme.bodyLarge,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                label,
+                style: Get.textTheme.bodyLarge?.copyWith(
+                  fontSize: 15,
                 ),
               ),
-              const SizedBox(width: 12),
-              Switch(
-                value: value,
-                onChanged: onChanged,
-                activeColor: Get.theme.colorScheme.primary,
-              ),
-            ],
-          ),
+            ),
+            const SizedBox(width: 12),
+            Switch(
+              value: value,
+              onChanged: onChanged,
+              activeColor: Get.theme.colorScheme.primary,
+              materialTapTargetSize: MaterialTapTargetSize.padded,
+            ),
+          ],
         ),
       ),
     );

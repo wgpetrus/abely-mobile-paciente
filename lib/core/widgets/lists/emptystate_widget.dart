@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
-import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Estado vazio padronizado do aplicativo.
 ///
@@ -25,25 +24,34 @@ class AbelyEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(
-              icon,
-              size: 64,
-              color: Get.theme.colorScheme.onSurface.withOpacity(0.3),
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                color: Get.theme.colorScheme.primary.withValues(alpha: 0.08),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                icon,
+                size: 48,
+                color: Get.theme.colorScheme.primary.withValues(alpha: 0.4),
+              ),
             ),
-            AbelySpacer.medium(),
+            const SizedBox(height: 24),
             Text(
               message,
               textAlign: TextAlign.center,
               style: Get.textTheme.bodyLarge?.copyWith(
-                color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                fontSize: 15,
+                color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                height: 1.5,
               ),
             ),
             if (actionText != null && onActionTap != null) ...[
-              AbelySpacer.large(),
+              const SizedBox(height: 32),
               AbelyButton.primary(
                 text: actionText!,
                 onPressed: onActionTap,

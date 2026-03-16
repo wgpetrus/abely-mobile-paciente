@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/core/widgets/scaffold/container_widget.dart';
@@ -120,7 +121,7 @@ class AboutView extends StatelessWidget {
             child: Text(
               '© 2026 Abely. Todos os direitos reservados.',
               style: Get.textTheme.bodySmall?.copyWith(
-                color: Colors.grey,
+                color: Get.theme.semanticColors.greyMedium,
               ),
               textAlign: TextAlign.center,
             ),

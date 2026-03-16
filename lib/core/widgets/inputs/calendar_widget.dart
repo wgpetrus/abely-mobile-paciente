@@ -63,7 +63,10 @@ class AbelyCalendar extends StatelessWidget {
         return AlertDialog(
           title: Text(
             'Selecione a data',
-            style: Get.textTheme.titleLarge,
+            style: Get.textTheme.titleLarge?.copyWith(
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+            ),
           ),
           content: SizedBox(
             width: double.maxFinite,
@@ -78,16 +81,44 @@ class AbelyCalendar extends StatelessWidget {
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Cancelar'),
+              style: TextButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: Text(
+                'Cancelar',
+                style: Get.textTheme.labelLarge?.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                ),
+              ),
             ),
             FilledButton(
               onPressed: () => Navigator.of(context).pop(tempSelectedDate),
-              child: const Text('Confirmar'),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: Text(
+                'Confirmar',
+                style: Get.textTheme.labelLarge?.copyWith(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
             ),
           ],
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(16),
           ),
+          contentPadding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
+          actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         );
       },
     );

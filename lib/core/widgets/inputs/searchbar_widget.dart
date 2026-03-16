@@ -32,13 +32,13 @@ class AbelySearchBar extends StatelessWidget {
       controller: controller,
       onChanged: onChanged,
       onSubmitted: onSubmit,
-      style: Get.textTheme.bodyLarge,
+      style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
       decoration: InputDecoration(
         hintText: hint ?? 'Buscar',
-        prefixIcon: const Icon(Icons.search),
+        prefixIcon: const Icon(Icons.search_rounded, size: 22),
         suffixIcon: controller?.text.isNotEmpty ?? false
             ? IconButton(
-                icon: const Icon(Icons.clear),
+                icon: const Icon(Icons.close_rounded, size: 20),
                 onPressed: () {
                   controller?.clear();
                   onChanged?.call('');
@@ -51,7 +51,8 @@ class AbelySearchBar extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.outline,
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
+            width: 1.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
@@ -64,8 +65,8 @@ class AbelySearchBar extends StatelessWidget {
         filled: true,
         fillColor: Get.theme.colorScheme.surface,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: 12,
-          vertical: 12,
+          horizontal: 16,
+          vertical: 14,
         ),
       ),
     );

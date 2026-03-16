@@ -1,5 +1,5 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/core/widgets/cards/banner_widget.dart';
+import 'package:abely/core/widgets/cards/bannercarousel_widget.dart';
 import 'package:abely/core/widgets/cards/doctor_widget.dart';
 import 'package:abely/core/widgets/cards/nextappointment_widget.dart';
 import 'package:abely/core/widgets/cards/shortcut_widget.dart';
@@ -12,6 +12,7 @@ import 'package:abely/features/inner_features/home/tabs/inicio_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Aba Início da tela principal.
 class InicioTab extends StatelessWidget {
@@ -118,27 +119,12 @@ class InicioTab extends StatelessWidget {
 
   Widget _buildBanners() {
     final controller = Get.find<InicioController>();
-    return SizedBox(
-      height: 150,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: controller.banners.length,
-        separatorBuilder: (context, index) => const SizedBox(width: 12),
-        itemBuilder: (context, index) {
-          final banner = controller.banners[index];
-          return SizedBox(
-            width: Get.width * 0.85,
-            child: AbelyBannerCard(
-              imageUrl: banner['imagemUrl'],
-              title: banner['titulo'],
-              subtitle: banner['subtitulo'],
-              onTap: () {
-                // navegação para link do banner se existir
-              },
-            ),
-          );
-        },
-      ),
+    return AbelyBannerCarousel(
+      banners: controller.banners,
+      height: 200,
+      onBannerTap: (banner) {
+        // navegação para link do banner se existir
+      },
     );
   }
 
@@ -189,7 +175,7 @@ class InicioTab extends StatelessWidget {
       children: [
         IconButton(
           icon: const Icon(FontAwesomeIcons.bell),
-          color: Colors.white,
+          color: Get.theme.semanticColors.white,
           onPressed: () => Get.to(() => const NotificationsView()),
         ),
         if (contagemNaoLidas > 0)
@@ -209,7 +195,7 @@ class InicioTab extends StatelessWidget {
               child: Text(
                 contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
-                  color: Colors.white,
+                  color: Get.theme.semanticColors.white,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),

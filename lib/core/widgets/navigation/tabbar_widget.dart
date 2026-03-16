@@ -63,14 +63,14 @@ class AbelyTabBar extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
+        padding: const EdgeInsets.symmetric(vertical: 14),
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
               color: isSelected
                   ? Get.theme.colorScheme.primary
                   : Get.theme.semanticColors.transparent,
-              width: 2,
+              width: 3,
             ),
           ),
         ),
@@ -78,10 +78,12 @@ class AbelyTabBar extends StatelessWidget {
           label,
           textAlign: TextAlign.center,
           style: Get.textTheme.titleSmall?.copyWith(
-            fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+            fontSize: 15,
+            fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+            letterSpacing: 0.2,
             color: isSelected
                 ? Get.theme.colorScheme.primary
-                : Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                : Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
           ),
         ),
       ),

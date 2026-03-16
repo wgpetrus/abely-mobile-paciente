@@ -124,19 +124,23 @@ class AbelyBottomSheet {
       topBarTitle: title != null
           ? Text(
               title,
-              style: Get.textTheme.titleLarge,
+              style: Get.textTheme.titleLarge?.copyWith(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
             )
           : null,
       isTopBarLayerAlwaysVisible: title != null,
       trailingNavBarWidget: title != null
           ? IconButton(
-              icon: const Icon(Icons.close),
+              icon: const Icon(Icons.close_rounded, size: 24),
               onPressed: () => Navigator.of(context).pop(),
+              padding: const EdgeInsets.all(8),
             )
           : null,
       child: Container(
         height: height,
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         child: child,
       ),
     );
@@ -153,23 +157,30 @@ class AbelyBottomSheet {
       topBarTitle: title != null
           ? Text(
               title,
-              style: Get.textTheme.titleLarge,
+              style: Get.textTheme.titleLarge?.copyWith(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
             )
           : null,
       isTopBarLayerAlwaysVisible: title != null,
       trailingNavBarWidget: title != null
           ? IconButton(
-              icon: const Icon(Icons.close),
+              icon: const Icon(Icons.close_rounded, size: 24),
               onPressed: () => Navigator.of(context).pop(),
+              padding: const EdgeInsets.all(8),
             )
           : null,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         child: ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           itemCount: items.length,
-          separatorBuilder: (context, index) => const Divider(height: 1),
+          separatorBuilder: (context, index) => Divider(
+            height: 1,
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.2),
+          ),
           itemBuilder: (context, index) => items[index],
         ),
       ),
@@ -187,18 +198,22 @@ class AbelyBottomSheet {
       topBarTitle: title != null
           ? Text(
               title,
-              style: Get.textTheme.titleLarge,
+              style: Get.textTheme.titleLarge?.copyWith(
+                fontSize: 18,
+                fontWeight: FontWeight.w600,
+              ),
             )
           : null,
       isTopBarLayerAlwaysVisible: title != null,
       trailingNavBarWidget: title != null
           ? IconButton(
-              icon: const Icon(Icons.close),
+              icon: const Icon(Icons.close_rounded, size: 24),
               onPressed: () => Navigator.of(context).pop(),
+              padding: const EdgeInsets.all(8),
             )
           : null,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         child: SingleChildScrollView(
           child: form,
         ),

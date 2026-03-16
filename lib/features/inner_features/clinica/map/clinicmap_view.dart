@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
@@ -43,7 +44,7 @@ class ClinicMapView extends StatelessWidget {
                 height: 300,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Colors.grey.shade300,
+                  color: Get.theme.semanticColors.greyLight,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
@@ -52,13 +53,13 @@ class ClinicMapView extends StatelessWidget {
                     Icon(
                       FontAwesomeIcons.map,
                       size: 48,
-                      color: Colors.grey.shade600,
+                      color: Get.theme.semanticColors.greyMedium,
                     ),
                     AbelySpacer.small(),
                     Text(
                       'Mapa será implementado em breve',
                       style: Get.textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey.shade600,
+                        color: Get.theme.semanticColors.greyMedium,
                       ),
                     ),
                   ],

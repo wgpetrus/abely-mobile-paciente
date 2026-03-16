@@ -5,25 +5,35 @@ import 'package:flutter/material.dart';
 /// Define cores, tipografia e configurações visuais seguindo Material Design 3.
 class AppTheme {
   /// Cor primária do aplicativo.
-  static const Color primary = Color(0xFF003C42);
+  static const Color primary = Color(0xFF0A5F5F);
 
   /// Cor secundária do aplicativo.
-  static const Color secondary = Color(0xFF00AED1);
+  static const Color secondary = Color(0xFF0066CC);
 
   /// Cor de fundo do aplicativo.
-  static const Color background = Color(0xFFFFFFFF);
+  static const Color background = Color(0xFFF8FAFB);
 
   /// Tema claro do aplicativo.
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
       fontFamily: 'Poppins',
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: primary,
+      colorScheme: ColorScheme.light(
         primary: primary,
+        onPrimary: Colors.white,
+        primaryContainer: primary.withValues(alpha: 0.15),
+        onPrimaryContainer: primary,
         secondary: secondary,
+        onSecondary: Colors.white,
+        secondaryContainer: secondary.withValues(alpha: 0.15),
+        onSecondaryContainer: secondary,
         surface: background,
-        brightness: Brightness.light,
+        onSurface: Colors.black87,
+        surfaceContainerHighest: Colors.grey.shade200,
+        onSurfaceVariant: Colors.grey.shade600,
+        outline: Colors.grey.shade400,
+        error: const Color(0xFFEF4444),
+        onError: Colors.white,
       ),
       scaffoldBackgroundColor: background,
       textTheme: _textTheme,
@@ -197,16 +207,16 @@ extension SemanticColors on ThemeData {
 /// além de cores neutras para uso geral.
 class AppSemanticColors {
   /// Cor de sucesso (verde).
-  final Color success = const Color(0xFF4CAF50);
+  final Color success = const Color(0xFF10B981);
 
   /// Cor de erro (vermelho).
-  final Color error = const Color(0xFFF44336);
+  final Color error = const Color(0xFFEF4444);
 
   /// Cor de aviso (laranja).
-  final Color warning = const Color(0xFFFF9800);
+  final Color warning = const Color(0xFFF59E0B);
 
   /// Cor de informação (azul).
-  final Color info = const Color(0xFF2196F3);
+  final Color info = const Color(0xFF3B82F6);
 
   // Cores neutras
   /// Branco puro.
@@ -234,29 +244,29 @@ class AppSemanticColors {
   Color get overlayColor => Colors.black.withValues(alpha: 0.3);
 
   /// Âmbar para ratings.
-  final Color amber = Colors.amber.shade600;
+  final Color amber = const Color(0xFFFBBF24);
 
   /// Cor de fundo para sucesso (verde claro).
-  final Color successBackground = const Color(0xFFE8F5E9);
+  final Color successBackground = const Color(0xFFD1FAE5);
 
   /// Cor de texto para sucesso (verde escuro).
-  final Color successText = const Color(0xFF2E7D32);
+  final Color successText = const Color(0xFF065F46);
 
   /// Cor de fundo para erro (vermelho claro).
-  final Color errorBackground = const Color(0xFFFFEBEE);
+  final Color errorBackground = const Color(0xFFFEE2E2);
 
   /// Cor de texto para erro (vermelho escuro).
-  final Color errorText = const Color(0xFFC62828);
+  final Color errorText = const Color(0xFF991B1B);
 
   /// Cor de fundo para aviso (laranja claro).
-  final Color warningBackground = const Color(0xFFFFF3E0);
+  final Color warningBackground = const Color(0xFFFEF3C7);
 
   /// Cor de texto para aviso (laranja escuro).
-  final Color warningText = const Color(0xFFE65100);
+  final Color warningText = const Color(0xFF92400E);
 
   /// Cor de fundo para informação (azul claro).
-  final Color infoBackground = const Color(0xFFE3F2FD);
+  final Color infoBackground = const Color(0xFFDBEAFE);
 
   /// Cor de texto para informação (azul escuro).
-  final Color infoText = const Color(0xFF1565C0);
+  final Color infoText = const Color(0xFF1E40AF);
 }

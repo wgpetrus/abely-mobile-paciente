@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Barra de navegação superior padronizada do aplicativo.
 ///
@@ -85,24 +86,28 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: searchField ?? (title != null ? Text(title!) : null),
       leading: showBackButton
           ? IconButton(
-              icon: const Icon(Icons.arrow_back),
+              icon: const Icon(Icons.arrow_back_rounded, size: 24),
               onPressed: onBack ?? () => Get.back(),
             )
           : null,
       actions: actions != null
           ? [
               ...actions!,
-              const SizedBox(width: 12),
+              const SizedBox(width: 8),
             ]
           : null,
       leadingWidth: showBackButton ? 56 : null,
-      titleSpacing: showBackButton ? 0 : 12,
+      titleSpacing: showBackButton ? 0 : 16,
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Colors.white,
-      elevation: 0,
+      foregroundColor: Get.theme.semanticColors.white,
+      elevation: 2,
+      shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.15),
       centerTitle: true,
       titleTextStyle: Get.textTheme.headlineMedium?.copyWith(
-        color: Colors.white,
+        color: Get.theme.semanticColors.white,
+        fontSize: 18,
+        fontWeight: FontWeight.w600,
+        letterSpacing: 0.2,
       ),
     );
   }

@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/core/widgets/scaffold/divider_widget.dart';
-import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/navigation/chip_widget.dart';
 import 'package:abely/core/widgets/inputs/dropdown_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
@@ -38,25 +37,29 @@ class AbelyDoctorFilters {
       hasSabGradient: false,
       topBarTitle: Text(
         'Filtros',
-        style: Get.textTheme.titleLarge,
+        style: Get.textTheme.titleLarge?.copyWith(
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+        ),
       ),
       isTopBarLayerAlwaysVisible: true,
       trailingNavBarWidget: IconButton(
-        icon: const Icon(Icons.close),
+        icon: const Icon(Icons.close_rounded, size: 24),
         onPressed: () => Navigator.of(context).pop(),
+        padding: const EdgeInsets.all(8),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             // Especialidade
             AbelyTitle(text: 'Especialidade'),
-            AbelySpacer.small(),
+            const SizedBox(height: 12),
             Obx(() => Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     'Todos',
                     'Cardiologista',
@@ -78,16 +81,16 @@ class AbelyDoctorFilters {
                   }).toList(),
                 )),
 
-            AbelySpacer.medium(),
+            const SizedBox(height: 20),
             AbelyDivider(),
-            AbelySpacer.medium(),
+            const SizedBox(height: 20),
 
             // Avaliação mínima
             AbelyTitle(text: 'Avaliação mínima'),
-            AbelySpacer.small(),
+            const SizedBox(height: 12),
             Obx(() => Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     {'label': 'Todos', 'value': 0.0},
                     {'label': '4+', 'value': 4.0},
@@ -105,16 +108,16 @@ class AbelyDoctorFilters {
                   }).toList(),
                 )),
 
-            AbelySpacer.medium(),
+            const SizedBox(height: 20),
             AbelyDivider(),
-            AbelySpacer.medium(),
+            const SizedBox(height: 20),
 
             // Faixa de preço
             AbelyTitle(text: 'Faixa de preço'),
-            AbelySpacer.small(),
+            const SizedBox(height: 12),
             Obx(() => Wrap(
-                  spacing: 6,
-                  runSpacing: 6,
+                  spacing: 8,
+                  runSpacing: 8,
                   children: [
                     {'label': 'Todos', 'min': 0.0, 'max': 10000.0},
                     {'label': 'Até R\$ 200', 'min': 0.0, 'max': 200.0},
@@ -135,13 +138,13 @@ class AbelyDoctorFilters {
                   }).toList(),
                 )),
 
-            AbelySpacer.medium(),
+            const SizedBox(height: 20),
             AbelyDivider(),
-            AbelySpacer.medium(),
+            const SizedBox(height: 20),
 
             // Disponibilidade
             AbelyTitle(text: 'Disponibilidade'),
-            AbelySpacer.small(),
+            const SizedBox(height: 12),
 
             // Dia da semana
             Obx(() => AbelyDropdown<String>(
@@ -166,7 +169,7 @@ class AbelyDoctorFilters {
                   onChanged: controller.selecionarDiaSemana,
                 )),
 
-            AbelySpacer.small(),
+            const SizedBox(height: 12),
 
             // Período
             Obx(() => AbelyDropdown<String>(
@@ -185,7 +188,7 @@ class AbelyDoctorFilters {
                   onChanged: controller.selecionarPeriodo,
                 )),
 
-            AbelySpacer.large(),
+            const SizedBox(height: 32),
 
             // Botões de ação
             AbelyButton.primary(
@@ -197,7 +200,7 @@ class AbelyDoctorFilters {
               fullWidth: true,
             ),
 
-            AbelySpacer.small(),
+            const SizedBox(height: 12),
 
             AbelyButton.text(
               text: 'Limpar Filtros',

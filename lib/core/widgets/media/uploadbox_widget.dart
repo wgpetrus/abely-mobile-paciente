@@ -33,13 +33,14 @@ class AbelyUploadBox extends StatelessWidget {
     return GestureDetector(
       onTap: isUploading ? null : onTap,
       child: Container(
-        height: 150,
+        height: 180,
         decoration: BoxDecoration(
-          color: Get.theme.colorScheme.surface,
-          borderRadius: BorderRadius.circular(12),
+          color: Get.theme.colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: Get.theme.colorScheme.outline.withOpacity(0.3),
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.2),
             width: 2,
+            style: BorderStyle.solid,
           ),
         ),
         child: isUploading
@@ -57,20 +58,23 @@ class AbelyUploadBox extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(
-            width: 48,
-            height: 48,
+            width: 56,
+            height: 56,
             child: CircularProgressIndicator(
               value: progress,
               color: Get.theme.colorScheme.primary,
-              strokeWidth: 3,
+              strokeWidth: 4,
+              backgroundColor: Get.theme.colorScheme.primary.withValues(alpha: 0.1),
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Text(
             progress != null
                 ? '${(progress! * 100).toInt()}%'
                 : 'Enviando...',
             style: Get.textTheme.bodyMedium?.copyWith(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
               color: Get.theme.colorScheme.onSurface,
             ),
           ),
@@ -83,7 +87,7 @@ class AbelyUploadBox extends StatelessWidget {
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(16),
           child: Image.network(
             imageUrl!,
             width: double.infinity,
@@ -95,17 +99,24 @@ class AbelyUploadBox extends StatelessWidget {
           ),
         ),
         Positioned(
-          top: 8,
-          right: 8,
+          top: 12,
+          right: 12,
           child: Container(
             decoration: BoxDecoration(
-              color: Get.theme.colorScheme.surface.withOpacity(0.9),
+              color: Get.theme.colorScheme.surface,
               shape: BoxShape.circle,
+              boxShadow: [
+                BoxShadow(
+                  color: Get.theme.colorScheme.shadow.withValues(alpha: 0.2),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
             ),
-            padding: const EdgeInsets.all(8),
+            padding: const EdgeInsets.all(10),
             child: Icon(
-              Icons.edit,
-              size: 20,
+              Icons.edit_rounded,
+              size: 18,
               color: Get.theme.colorScheme.primary,
             ),
           ),
@@ -119,16 +130,25 @@ class AbelyUploadBox extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(
-            icon ?? Icons.cloud_upload_outlined,
-            size: 48,
-            color: Get.theme.colorScheme.primary.withOpacity(0.5),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Get.theme.colorScheme.primary.withValues(alpha: 0.1),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              icon ?? Icons.cloud_upload_rounded,
+              size: 40,
+              color: Get.theme.colorScheme.primary,
+            ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 16),
           Text(
             'Toque para enviar',
             style: Get.textTheme.bodyMedium?.copyWith(
-              color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+              fontSize: 15,
+              fontWeight: FontWeight.w500,
+              color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
           ),
         ],

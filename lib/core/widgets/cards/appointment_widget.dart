@@ -69,15 +69,16 @@ class AbelyAppointmentCard extends StatelessWidget {
     final dateFormatter = DateFormat('dd/MM/yyyy', 'pt_BR');
 
     return Card(
-      elevation: 2,
+      elevation: 6,
+      shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
       ),
       color: Get.theme.colorScheme.surface,
       child: GestureDetector(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -96,16 +97,18 @@ class AbelyAppointmentCard extends StatelessWidget {
                           doctorName,
                           style: Get.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.bold,
+                            fontSize: 15,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: 3),
+                        const SizedBox(height: 4),
                         Text(
                           doctorSpecialty,
                           style: Get.textTheme.bodySmall?.copyWith(
                             color:
                                 Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                            fontSize: 13,
                           ),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -113,34 +116,49 @@ class AbelyAppointmentCard extends StatelessWidget {
                       ],
                     ),
                   ),
+                  const SizedBox(width: 8),
                   _getStatusBadge(),
                 ],
               ),
-              const SizedBox(height: 12),
-              Row(
-                children: [
-                  Icon(
-                    Icons.calendar_today,
-                    size: 16,
-                    color: Get.theme.colorScheme.primary,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    dateFormatter.format(date),
-                    style: Get.textTheme.bodyMedium,
-                  ),
-                  const SizedBox(width: 12),
-                  Icon(
-                    Icons.access_time,
-                    size: 16,
-                    color: Get.theme.colorScheme.primary,
-                  ),
-                  const SizedBox(width: 6),
-                  Text(
-                    time,
-                    style: Get.textTheme.bodyMedium,
-                  ),
-                ],
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  color: Get.theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      Icons.calendar_today_rounded,
+                      size: 18,
+                      color: Get.theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      dateFormatter.format(date),
+                      style: Get.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                    const SizedBox(width: 16),
+                    Icon(
+                      Icons.access_time_rounded,
+                      size: 18,
+                      color: Get.theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 8),
+                    Text(
+                      time,
+                      style: Get.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 14,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               if (status.toLowerCase() == 'agendado' &&
                   (onCancelTap != null || onRescheduleTap != null)) ...[
@@ -151,6 +169,9 @@ class AbelyAppointmentCard extends StatelessWidget {
                     if (onRescheduleTap != null)
                       TextButton(
                         onPressed: onRescheduleTap,
+                        style: TextButton.styleFrom(
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        ),
                         child: const Text('Reagendar'),
                       ),
                     if (onCancelTap != null)
@@ -158,6 +179,7 @@ class AbelyAppointmentCard extends StatelessWidget {
                         onPressed: onCancelTap,
                         style: TextButton.styleFrom(
                           foregroundColor: Get.theme.semanticColors.error,
+                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                         ),
                         child: const Text('Cancelar'),
                       ),

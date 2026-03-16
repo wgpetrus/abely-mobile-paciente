@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:abely/core/mocks/mock_data.dart';
+import '../reschedule/rescheduleappointment_view.dart';
 
 /// Gerencia o estado e fluxo da tela de detalhes do agendamento.
 class AppointmentDetailsController extends GetxController {
@@ -34,9 +35,17 @@ class AppointmentDetailsController extends GetxController {
     carregando.value = false;
   }
 
-  /// Navega para reagendamento (callback para view).
+  /// Navega para reagendamento.
   void navegarParaReagendar() {
-    // view vai chamar Get.to() com RescheduleAppointmentView
+    if (agendamento.value == null || medico.value == null) return;
+
+    Get.to(
+      () => const RescheduleView(),
+      arguments: {
+        'agendamentoId': agendamentoId.value,
+        'medicoId': medico.value!['id'],
+      },
+    );
   }
 
   /// Navega para cancelamento (callback para view).

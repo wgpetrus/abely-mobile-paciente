@@ -84,7 +84,7 @@ Checklist de simplicidade:
 
 ---
 
-## CATÁLOGO DE WIDGETS (37 componentes)
+## CATÁLOGO DE WIDGETS (38 componentes)
 
 ### 1. SCAFFOLD COMPONENTS (7 componentes)
 Localização: `lib/core/widgets/scaffold/`
@@ -731,7 +731,7 @@ AbelyShortcutCard(
 
 #### 5.6 AbelyBannerCard
 **Arquivo:** `cards/banner_widget.dart`
-**Descrição:** Card de banner promocional com suporte a carousel
+**Descrição:** Card de banner promocional individual
 
 **Parâmetros principais:**
 - `imageUrl` (String?) - URL da imagem
@@ -746,6 +746,35 @@ AbelyBannerCard(
   title: 'Promoção',
   subtitle: 'Consultas com desconto',
   onTap: () => verPromocao(),
+)
+```
+
+#### 5.7 AbelyBannerCarousel
+**Arquivo:** `cards/bannercarousel_widget.dart`
+**Descrição:** Carrossel de banners com auto-play e indicador de página
+
+**Parâmetros principais:**
+- `banners` (List<Map<String, dynamic>>) - Lista de banners
+- `height` (double) - Altura do carrossel (padrão: 200)
+- `autoPlayDuration` (Duration) - Duração entre trocas (padrão: 5s)
+- `onBannerTap` (void Function(Map)?) - Callback ao tocar em um banner
+
+**Comportamento:**
+- Auto-play automático a cada 5 segundos (configurável)
+- Indicador de página (dots) animado
+- Transição suave entre banners
+- Gerencia PageController e Timer internamente
+
+**Exemplo:**
+```dart
+AbelyBannerCarousel(
+  banners: [
+    {'imagemUrl': 'url1', 'titulo': 'Banner 1', 'subtitulo': 'Desc 1'},
+    {'imagemUrl': 'url2', 'titulo': 'Banner 2', 'subtitulo': 'Desc 2'},
+  ],
+  height: 200,
+  autoPlayDuration: Duration(seconds: 5),
+  onBannerTap: (banner) => navegarParaBanner(banner),
 )
 ```
 
@@ -1122,12 +1151,12 @@ import 'package:abely/core/helpers/logger.dart';
 | Buttons | 3 | `lib/core/widgets/buttons/` |
 | Inputs | 8 | `lib/core/widgets/inputs/` |
 | Dialogs | 3 | `lib/core/widgets/dialogs/` |
-| Cards | 6 | `lib/core/widgets/cards/` |
+| Cards | 7 | `lib/core/widgets/cards/` |
 | Lists | 2 | `lib/core/widgets/lists/` |
 | Navigation | 3 | `lib/core/widgets/navigation/` |
 | Media | 3 | `lib/core/widgets/media/` |
 | Outros | 2 | `lib/core/widgets/` (raiz) |
-| **TOTAL** | **37** | |
+| **TOTAL** | **38** | |
 
 ---
 
@@ -1169,5 +1198,5 @@ Antes de criar um widget novo:
 ---
 
 **Última atualização:** 11/03/2026
-**Total de componentes documentados:** 37
+**Total de componentes documentados:** 38
 **Status:** Completo ✓

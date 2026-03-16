@@ -84,7 +84,7 @@ class AbelyBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(12),
@@ -95,7 +95,7 @@ class AbelyBadge extends StatelessWidget {
           if (icon != null) ...[
             Icon(
               icon,
-              size: 14,
+              size: 16,
               color: textColor,
             ),
             const SizedBox(width: 6),
@@ -103,8 +103,10 @@ class AbelyBadge extends StatelessWidget {
           Text(
             text,
             style: Get.textTheme.bodySmall?.copyWith(
+              fontSize: 13,
               color: textColor,
               fontWeight: FontWeight.w600,
+              letterSpacing: 0.2,
             ),
           ),
         ],

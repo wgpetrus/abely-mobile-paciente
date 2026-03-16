@@ -9,7 +9,7 @@ class MockData {
       'id': '1',
       'nome': 'Dr. Ricardo Mendes',
       'especialidade': 'Cardiologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/32.jpg',
       'avaliacao': 4.9,
       'bio':
           'Cardiologista intervencionista com especialização em cateterismo cardíaco e tratamento de arritmias. Atendimento focado em prevenção cardiovascular.',
@@ -24,7 +24,7 @@ class MockData {
       'id': '2',
       'nome': 'Dra. Fernanda Alves',
       'especialidade': 'Cardiologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/44.jpg',
       'avaliacao': 4.8,
       'bio':
           'Especialista em cardiologia clínica e ecocardiografia. Foco em hipertensão arterial e insuficiência cardíaca.',
@@ -40,7 +40,7 @@ class MockData {
       'id': '3',
       'nome': 'Dr. Paulo Henrique Costa',
       'especialidade': 'Ortopedista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/45.jpg',
       'avaliacao': 4.7,
       'bio':
           'Ortopedista especializado em cirurgia de joelho e medicina esportiva. Atende atletas profissionais e amadores.',
@@ -55,7 +55,7 @@ class MockData {
       'id': '4',
       'nome': 'Dra. Juliana Ribeiro',
       'especialidade': 'Ortopedista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/65.jpg',
       'avaliacao': 4.9,
       'bio':
           'Ortopedista pediátrica especializada em deformidades congênitas e escoliose. Tratamento conservador e cirúrgico.',
@@ -71,7 +71,7 @@ class MockData {
       'id': '5',
       'nome': 'Dra. Mariana Santos',
       'especialidade': 'Dermatologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/68.jpg',
       'avaliacao': 5.0,
       'bio':
           'Dermatologista clínica e estética. Especialista em tratamento de acne, melasma e procedimentos a laser.',
@@ -86,7 +86,7 @@ class MockData {
       'id': '6',
       'nome': 'Dr. André Oliveira',
       'especialidade': 'Dermatologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/52.jpg',
       'avaliacao': 4.8,
       'bio':
           'Dermatologista especializado em cirurgia dermatológica e tratamento de câncer de pele. Membro da SBD.',
@@ -102,7 +102,7 @@ class MockData {
       'id': '7',
       'nome': 'Dra. Carolina Ferreira',
       'especialidade': 'Pediatra',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/72.jpg',
       'avaliacao': 4.9,
       'bio':
           'Pediatra com foco em puericultura e desenvolvimento infantil. Atendimento humanizado para bebês, crianças e adolescentes.',
@@ -117,7 +117,7 @@ class MockData {
       'id': '8',
       'nome': 'Dr. Marcos Vieira',
       'especialidade': 'Pediatra',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/59.jpg',
       'avaliacao': 4.7,
       'bio':
           'Pediatra especializado em neonatologia e cuidados intensivos pediátricos. Atende recém-nascidos e prematuros.',
@@ -133,7 +133,7 @@ class MockData {
       'id': '9',
       'nome': 'Dra. Beatriz Lima',
       'especialidade': 'Ginecologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/79.jpg',
       'avaliacao': 4.9,
       'bio':
           'Ginecologista e obstetra especializada em gestação de alto risco e parto humanizado. Acompanhamento pré-natal completo.',
@@ -148,7 +148,7 @@ class MockData {
       'id': '10',
       'nome': 'Dra. Patrícia Rodrigues',
       'especialidade': 'Ginecologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/81.jpg',
       'avaliacao': 4.8,
       'bio':
           'Ginecologista especializada em endometriose, SOP e climatério. Atendimento focado na saúde integral da mulher.',
@@ -164,7 +164,7 @@ class MockData {
       'id': '11',
       'nome': 'Dr. Carlos Eduardo Santos',
       'especialidade': 'Psiquiatra',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/63.jpg',
       'avaliacao': 4.9,
       'bio':
           'Psiquiatra com foco em transtornos de ansiedade, depressão e transtorno bipolar. Atendimento humanizado e baseado em evidências.',
@@ -179,7 +179,7 @@ class MockData {
       'id': '12',
       'nome': 'Dra. Camila Souza',
       'especialidade': 'Psiquiatra',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/85.jpg',
       'avaliacao': 4.8,
       'bio':
           'Psiquiatra infantil especializada em TDAH, autismo e transtornos do desenvolvimento. Abordagem multidisciplinar.',
@@ -195,7 +195,7 @@ class MockData {
       'id': '13',
       'nome': 'Dra. Ana Paula Silva',
       'especialidade': 'Psicóloga',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/90.jpg',
       'avaliacao': 4.8,
       'bio':
           'Psicóloga clínica com abordagem cognitivo-comportamental. Especialista em ansiedade, depressão e desenvolvimento pessoal.',
@@ -210,7 +210,7 @@ class MockData {
       'id': '14',
       'nome': 'Dr. Roberto Almeida',
       'especialidade': 'Psicólogo',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/71.jpg',
       'avaliacao': 4.7,
       'bio':
           'Psicólogo com abordagem psicanalítica. Atende adultos e adolescentes em processo de autoconhecimento e elaboração de conflitos.',
@@ -226,7 +226,7 @@ class MockData {
       'id': '15',
       'nome': 'Dra. Luciana Martins',
       'especialidade': 'Endocrinologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/95.jpg',
       'avaliacao': 4.9,
       'bio':
           'Endocrinologista especializada em diabetes, tireoide e obesidade. Tratamento personalizado com foco em qualidade de vida.',
@@ -242,7 +242,7 @@ class MockData {
       'id': '16',
       'nome': 'Dra. Gabriela Costa',
       'especialidade': 'Nutricionista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/26.jpg',
       'avaliacao': 4.8,
       'bio':
           'Nutricionista clínica e esportiva. Especialista em emagrecimento, ganho de massa muscular e nutrição comportamental.',
@@ -258,7 +258,7 @@ class MockData {
       'id': '17',
       'nome': 'Dr. Felipe Andrade',
       'especialidade': 'Fisioterapeuta',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/75.jpg',
       'avaliacao': 4.7,
       'bio':
           'Fisioterapeuta ortopédico e esportivo. Especialista em reabilitação pós-cirúrgica e lesões musculoesqueléticas.',
@@ -274,7 +274,7 @@ class MockData {
       'id': '18',
       'nome': 'Dr. Thiago Barbosa',
       'especialidade': 'Oftalmologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/83.jpg',
       'avaliacao': 4.9,
       'bio':
           'Oftalmologista especializado em cirurgia refrativa, catarata e glaucoma. Equipamentos de última geração.',
@@ -290,7 +290,7 @@ class MockData {
       'id': '19',
       'nome': 'Dra. Renata Oliveira',
       'especialidade': 'Otorrinolaringologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/women/33.jpg',
       'avaliacao': 4.8,
       'bio':
           'Otorrinolaringologista especializada em rinoplastia, sinusite crônica e distúrbios do sono. Cirurgia minimamente invasiva.',
@@ -306,7 +306,7 @@ class MockData {
       'id': '20',
       'nome': 'Dr. Alexandre Pereira',
       'especialidade': 'Urologista',
-      'imagemUrl': null,
+      'imagemUrl': 'https://randomuser.me/api/portraits/men/88.jpg',
       'avaliacao': 4.7,
       'bio':
           'Urologista especializado em saúde do homem, cálculos renais e cirurgia robótica. Prevenção e tratamento do câncer de próstata.',
@@ -605,12 +605,14 @@ class MockData {
   };
 
   /// Lista de banners promocionais mockados.
+  /// 
+  /// TODO: Substituir imagens de onboarding por imagens reais de banners
   static final List<Map<String, dynamic>> banners = [
     {
       'id': '1',
-      'imagemUrl': null,
-      'titulo': 'Primeira Consulta com Desconto',
-      'subtitulo': 'Ganhe 20% de desconto na sua primeira consulta',
+      'imagemUrl': 'lib/assets/images/onboarding/onb-1.png',
+      'titulo': 'Bem-vindo ao Abely',
+      'subtitulo': 'Sua saúde em suas mãos. Agende consultas de forma rápida e prática.',
       'link': null,
       'tipo': 'promocao',
       'dataInicio': DateTime(2026, 3, 1),
@@ -619,9 +621,9 @@ class MockData {
     },
     {
       'id': '2',
-      'imagemUrl': null,
-      'titulo': 'Check-up Completo',
-      'subtitulo': 'Cuide da sua saúde com nosso pacote de exames',
+      'imagemUrl': 'lib/assets/images/onboarding/onb-2.png',
+      'titulo': 'Encontre Profissionais',
+      'subtitulo': 'Acesse uma rede de médicos qualificados e especializados.',
       'link': null,
       'tipo': 'servico',
       'dataInicio': DateTime(2026, 3, 1),
@@ -630,24 +632,13 @@ class MockData {
     },
     {
       'id': '3',
-      'imagemUrl': null,
-      'titulo': 'Novos Especialistas',
-      'subtitulo': 'Conheça nossos novos cardiologistas e ortopedistas',
+      'imagemUrl': 'lib/assets/images/onboarding/onb-3.png',
+      'titulo': 'Acompanhe seu Histórico',
+      'subtitulo': 'Mantenha todas suas consultas e informações organizadas.',
       'link': null,
       'tipo': 'informativo',
       'dataInicio': DateTime(2026, 3, 1),
       'dataFim': DateTime(2026, 4, 30),
-      'ativo': true,
-    },
-    {
-      'id': '4',
-      'imagemUrl': null,
-      'titulo': 'Telemedicina Disponível',
-      'subtitulo': 'Consulte online com nossos especialistas',
-      'link': null,
-      'tipo': 'servico',
-      'dataInicio': DateTime(2026, 1, 1),
-      'dataFim': DateTime(2026, 12, 31),
       'ativo': true,
     },
   ];

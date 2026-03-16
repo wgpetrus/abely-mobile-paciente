@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Botão de ícone padronizado.
 ///
@@ -44,7 +45,7 @@ class AbelyIconButton extends StatelessWidget {
       onPressed: onPressed,
       size: size,
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Colors.white,
+      foregroundColor: Get.theme.semanticColors.white,
     );
   }
 
@@ -59,7 +60,7 @@ class AbelyIconButton extends StatelessWidget {
       onPressed: onPressed,
       size: size,
       backgroundColor: Get.theme.colorScheme.secondary,
-      foregroundColor: Colors.white,
+      foregroundColor: Get.theme.semanticColors.white,
     );
   }
 
@@ -75,19 +76,27 @@ class AbelyIconButton extends StatelessWidget {
       onPressed: onPressed,
       size: size,
       foregroundColor: foregroundColor ?? Get.theme.colorScheme.primary,
-      border: BorderSide(color: foregroundColor ?? Get.theme.colorScheme.primary),
+      border: BorderSide(
+        color: foregroundColor ?? Get.theme.colorScheme.primary,
+        width: 2,
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final iconSize = size ?? 20;
+    
     if (border != null) {
       return IconButton(
         onPressed: onPressed,
-        icon: Icon(icon, size: size ?? 24),
+        icon: Icon(icon, size: iconSize),
         color: foregroundColor,
         style: IconButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          padding: const EdgeInsets.all(12),
           side: border,
+          disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -97,10 +106,14 @@ class AbelyIconButton extends StatelessWidget {
 
     return IconButton(
       onPressed: onPressed,
-      icon: Icon(icon, size: size ?? 24),
+      icon: Icon(icon, size: iconSize),
       color: foregroundColor,
       style: IconButton.styleFrom(
+        minimumSize: const Size(48, 48),
+        padding: const EdgeInsets.all(12),
         backgroundColor: backgroundColor,
+        disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
+        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
         ),

@@ -47,23 +47,25 @@ class AbelyRating extends StatelessWidget {
           }
 
           return Padding(
-            padding: EdgeInsets.only(right: index < 4 ? 3 : 0),
+            padding: EdgeInsets.only(right: index < 4 ? 4 : 0),
             child: FaIcon(
               iconData,
               size: iconSize,
               color: difference > 0
                   ? Get.theme.semanticColors.amber
-                  : Get.theme.semanticColors.greyLight,
+                  : Get.theme.colorScheme.outline.withValues(alpha: 0.3),
             ),
           );
         }),
         if (showNumber) ...[
-          const SizedBox(width: 6),
+          const SizedBox(width: 8),
           Text(
             normalizedRating.toStringAsFixed(1),
             style: Get.textTheme.bodySmall?.copyWith(
-              color: Get.theme.semanticColors.greyDark,
+              fontSize: 14,
+              color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.7),
               fontWeight: FontWeight.w600,
+              letterSpacing: 0.2,
             ),
           ),
         ],

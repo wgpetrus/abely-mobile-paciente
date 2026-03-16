@@ -39,12 +39,8 @@ class AbelyRadio<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () => onChanged(value),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(12),
-          color: Colors.transparent,
-        ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
         child: Row(
           children: [
             Radio<T>(
@@ -52,13 +48,15 @@ class AbelyRadio<T> extends StatelessWidget {
               groupValue: groupValue,
               onChanged: onChanged,
               activeColor: Get.theme.colorScheme.primary,
-              materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              materialTapTargetSize: MaterialTapTargetSize.padded,
             ),
-            const SizedBox(width: 6),
+            const SizedBox(width: 8),
             Expanded(
               child: Text(
                 label,
-                style: Get.textTheme.bodyMedium,
+                style: Get.textTheme.bodyLarge?.copyWith(
+                  fontSize: 15,
+                ),
               ),
             ),
           ],

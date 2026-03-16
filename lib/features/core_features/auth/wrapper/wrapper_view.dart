@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'wrapper_controller.dart';
 
 /// Tela de wrapper (checkpoint inicial do aplicativo).
@@ -37,15 +38,12 @@ class WrapperView extends StatelessWidget {
         ),
       ),
       bottomNavigationBar: SafeArea(
-        child: Container(
-          height: Get.height * 0.075,
-          alignment: Alignment.center,
-          child: SizedBox(
-            width: Get.height * 0.075,
+        child: Padding(
+          padding: const EdgeInsets.only(bottom: 48),
+          child: Container(
             height: Get.height * 0.075,
-            child: CircularProgressIndicator(
-              color: Get.theme.colorScheme.primary,
-            ),
+            alignment: Alignment.center,
+            child: AbelyLoading.defaultLoading(),
           ),
         ),
       ),

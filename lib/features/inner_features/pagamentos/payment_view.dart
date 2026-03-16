@@ -253,7 +253,7 @@ class PaymentView extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    AbelyIconButton.primary(
+                    AbelyIconButton.outlined(
                       icon: FontAwesomeIcons.copy,
                       onPressed: () {
                         SnackbarService.success('Código Pix copiado!');

@@ -103,7 +103,7 @@ class AbelyAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final avatar = CircleAvatar(
       radius: size / 2,
-      backgroundColor: Get.theme.colorScheme.primary.withOpacity(0.1),
+      backgroundColor: Get.theme.colorScheme.primary.withValues(alpha: 0.12),
       backgroundImage: imageUrl != null && imageUrl!.isNotEmpty
           ? NetworkImage(imageUrl!)
           : null,
@@ -112,8 +112,9 @@ class AbelyAvatar extends StatelessWidget {
               _obterIniciais(name),
               style: Get.textTheme.titleMedium?.copyWith(
                 color: Get.theme.colorScheme.primary,
-                fontSize: size * 0.4,
-                fontWeight: FontWeight.bold,
+                fontSize: size * 0.38,
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.5,
               ),
             )
           : null,
@@ -126,7 +127,7 @@ class AbelyAvatar extends StatelessWidget {
         shape: BoxShape.circle,
         border: Border.all(
           color: Get.theme.colorScheme.primary,
-          width: 2,
+          width: 2.5,
         ),
       ),
       child: avatar,

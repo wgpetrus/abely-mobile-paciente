@@ -72,8 +72,7 @@ class PersonalInfoPage extends StatelessWidget {
                 AbelySpacer.medium(),
                 
                 Obx(() => AbelyDropdown<String>(
-                  label: 'Gênero',
-                  isRequired: true,
+                  label: 'Gênero (opcional)',
                   items: const [
                     DropdownMenuItem(
                       value: 'Masculino',
@@ -94,12 +93,6 @@ class PersonalInfoPage extends StatelessWidget {
                   ],
                   value: controller.generoSelecionado.value,
                   onChanged: (valor) => controller.generoSelecionado.value = valor,
-                  validator: (valor) {
-                    if (valor == null) {
-                      return 'Selecione o gênero';
-                    }
-                    return null;
-                  },
                 )),
                 
                 AbelySpacer.xlarge(),

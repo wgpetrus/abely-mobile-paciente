@@ -13,6 +13,7 @@ import 'package:abely/features/inner_features/home/tabs/profissionais_controller
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Aba Profissionais da tela principal.
 class ProfissionaisTab extends StatelessWidget {
@@ -124,7 +125,7 @@ class ProfissionaisTab extends StatelessWidget {
       children: [
         IconButton(
           icon: const Icon(FontAwesomeIcons.bell),
-          color: Colors.white,
+          color: Get.theme.semanticColors.white,
           onPressed: () => Get.to(() => const NotificationsView()),
         ),
         if (contagemNaoLidas > 0)
@@ -144,7 +145,7 @@ class ProfissionaisTab extends StatelessWidget {
               child: Text(
                 contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
-                  color: Colors.white,
+                  color: Get.theme.semanticColors.white,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),

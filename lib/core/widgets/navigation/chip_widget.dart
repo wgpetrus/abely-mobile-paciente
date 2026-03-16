@@ -48,31 +48,37 @@ class AbelyChip extends StatelessWidget {
       avatar: icon != null
           ? Icon(
               icon,
-              size: 18,
+              size: 16,
               color: isSelected
                   ? Get.theme.colorScheme.onPrimary
-                  : Get.theme.colorScheme.onSurface,
+                  : Get.theme.colorScheme.onSurface.withValues(alpha: 0.7),
             )
           : null,
       backgroundColor: Get.theme.colorScheme.surface,
       selectedColor: Get.theme.colorScheme.primary,
       checkmarkColor: Get.theme.colorScheme.onPrimary,
       labelStyle: Get.textTheme.bodyMedium?.copyWith(
+        fontSize: 14,
         color: isSelected
             ? Get.theme.colorScheme.onPrimary
             : Get.theme.colorScheme.onSurface,
-        fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
+        fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+        letterSpacing: 0.2,
       ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(
           color: isSelected
               ? Get.theme.colorScheme.primary
-              : Get.theme.dividerColor,
-          width: 1,
+              : Get.theme.colorScheme.outline.withValues(alpha: 0.3),
+          width: isSelected ? 1.5 : 1,
         ),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      elevation: isSelected ? 2 : 0,
+      shadowColor: isSelected 
+          ? Get.theme.colorScheme.primary.withValues(alpha: 0.3)
+          : null,
     );
   }
 }

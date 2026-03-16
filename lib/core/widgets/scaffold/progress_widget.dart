@@ -31,12 +31,12 @@ class AbelyProgressIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorActive = activeColor ?? Get.theme.colorScheme.primary;
-    final colorInactive = inactiveColor ?? Get.theme.semanticColors.greyLight;
+    final colorInactive = inactiveColor ?? Get.theme.colorScheme.outline.withValues(alpha: 0.3);
 
     return LayoutBuilder(
       builder: (context, constraints) {
         final availableWidth = constraints.maxWidth;
-        final circleSize = 32.0;
+        final circleSize = 36.0;
         
         // Calcula a largura da linha de progresso
         // A linha vai do centro do primeiro círculo até o centro do círculo atual
@@ -52,10 +52,13 @@ class AbelyProgressIndicator extends StatelessWidget {
               Positioned(
                 left: circleSize / 2,
                 right: circleSize / 2,
-                top: (circleSize / 2) - 1,
+                top: (circleSize / 2) - 1.5,
                 child: Container(
-                  height: 2,
-                  color: colorInactive,
+                  height: 3,
+                  decoration: BoxDecoration(
+                    color: colorInactive,
+                    borderRadius: BorderRadius.circular(1.5),
+                  ),
                 ),
               ),
               
@@ -63,11 +66,14 @@ class AbelyProgressIndicator extends StatelessWidget {
               if (currentStep > 1)
                 Positioned(
                   left: circleSize / 2,
-                  top: (circleSize / 2) - 1,
+                  top: (circleSize / 2) - 1.5,
                   child: Container(
                     width: progressWidth,
-                    height: 2,
-                    color: colorActive,
+                    height: 3,
+                    decoration: BoxDecoration(
+                      color: colorActive,
+                      borderRadius: BorderRadius.circular(1.5),
+                    ),
                   ),
                 ),
               
@@ -82,15 +88,28 @@ class AbelyProgressIndicator extends StatelessWidget {
                     width: circleSize,
                     height: circleSize,
                     decoration: BoxDecoration(
-                      color: isActive ? colorActive : colorInactive,
+                      color: isActive ? colorActive : Get.theme.semanticColors.white,
                       shape: BoxShape.circle,
+                      border: Border.all(
+                        color: isActive ? colorActive : colorInactive,
+                        width: 2.5,
+                      ),
+                      boxShadow: isActive ? [
+                        BoxShadow(
+                          color: colorActive.withValues(alpha: 0.3),
+                          blurRadius: 8,
+                          offset: const Offset(0, 2),
+                        ),
+                      ] : null,
                     ),
                     child: Center(
                       child: Text(
                         '$stepNumber',
                         style: Get.textTheme.labelMedium?.copyWith(
-                          color: Get.theme.semanticColors.white,
+                          fontSize: 14,
+                          color: isActive ? Get.theme.semanticColors.white : colorInactive,
                           fontWeight: FontWeight.w600,
+                          letterSpacing: 0.2,
                         ),
                       ),
                     ),

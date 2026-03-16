@@ -52,18 +52,22 @@ class AbelyBottomNav extends StatelessWidget {
       selectedIndex: currentIndex,
       onDestinationSelected: onTap,
       backgroundColor: Get.theme.colorScheme.surface,
-      indicatorColor: Get.theme.colorScheme.primary.withOpacity(0.12),
+      indicatorColor: Get.theme.colorScheme.primary.withValues(alpha: 0.15),
       labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
+      elevation: 8,
+      shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.1),
+      height: 64,
       destinations: items
           .map(
             (item) => NavigationDestination(
               icon: FaIcon(
                 item.icon,
-                size: 20,
+                size: 22,
+                color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
               selectedIcon: FaIcon(
                 item.icon,
-                size: 20,
+                size: 22,
                 color: Get.theme.colorScheme.primary,
               ),
               label: item.label,

@@ -19,6 +19,7 @@ import 'package:abely/features/inner_features/home/tabs/perfil_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Aba Perfil da tela principal.
 class PerfilTab extends StatelessWidget {
@@ -238,7 +239,7 @@ class PerfilTab extends StatelessWidget {
       children: [
         IconButton(
           icon: const Icon(FontAwesomeIcons.bell),
-          color: Colors.white,
+          color: Get.theme.semanticColors.white,
           onPressed: () => Get.to(() => const NotificationsView()),
         ),
         if (contagemNaoLidas > 0)
@@ -258,7 +259,7 @@ class PerfilTab extends StatelessWidget {
               child: Text(
                 contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
-                  color: Colors.white,
+                  color: Get.theme.semanticColors.white,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),

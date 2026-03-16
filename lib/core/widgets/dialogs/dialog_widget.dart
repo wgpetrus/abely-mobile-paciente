@@ -134,23 +134,34 @@ class AbelyDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(16),
       ),
+      contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+      actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       title: icon != null
           ? Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  icon,
-                  size: 48,
-                  color: iconColor ?? Get.theme.colors.primary,
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: (iconColor ?? Get.theme.colorScheme.primary).withValues(alpha: 0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    icon,
+                    size: 32,
+                    color: iconColor ?? Get.theme.colorScheme.primary,
+                  ),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 16),
                 if (title != null)
                   Text(
                     title!,
-                    style: Get.textTheme.headlineSmall?.copyWith(
-                      color: titleColor ?? Get.theme.colors.primary,
+                    style: Get.textTheme.titleLarge?.copyWith(
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                      color: titleColor ?? Get.theme.colorScheme.onSurface,
                     ),
                     textAlign: TextAlign.center,
                   ),
@@ -159,14 +170,19 @@ class AbelyDialog extends StatelessWidget {
           : title != null
               ? Text(
                   title!,
-                  style: Get.textTheme.headlineSmall?.copyWith(
-                    color: titleColor ?? Get.theme.colors.primary,
+                  style: Get.textTheme.titleLarge?.copyWith(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: titleColor ?? Get.theme.colorScheme.onSurface,
                   ),
                 )
               : null,
       content: Text(
         message,
-        style: Get.textTheme.bodyMedium,
+        style: Get.textTheme.bodyMedium?.copyWith(
+          fontSize: 15,
+          height: 1.5,
+        ),
         textAlign: TextAlign.center,
       ),
       actions: [
@@ -178,10 +194,18 @@ class AbelyDialog extends StatelessWidget {
               }
               Navigator.of(context).pop(false);
             },
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+            ),
             child: Text(
               cancelText!,
               style: Get.textTheme.labelLarge?.copyWith(
-                color: Get.theme.semanticColors.greyMedium,
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+                color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
             ),
           ),
@@ -194,12 +218,20 @@ class AbelyDialog extends StatelessWidget {
               Navigator.of(context).pop(true);
             },
             style: FilledButton.styleFrom(
-              backgroundColor: Get.theme.colors.primary,
+              backgroundColor: iconColor ?? Get.theme.colorScheme.primary,
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: Text(confirmText!),
+            child: Text(
+              confirmText!,
+              style: Get.textTheme.labelLarge?.copyWith(
+                fontSize: 15,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
           ),
       ],
     );

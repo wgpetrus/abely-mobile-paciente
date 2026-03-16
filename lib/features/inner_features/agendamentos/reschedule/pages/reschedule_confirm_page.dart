@@ -51,7 +51,7 @@ class RescheduleConfirmPage extends StatelessWidget {
               SizedBox(width: 12),
               Expanded(
                 child: Obx(() => AbelyButton.primary(
-                      text: 'Confirmar Reagendamento',
+                      text: 'Confirmar',
                       onPressed: () => _confirmarReagendamento(context, controller),
                       isLoading: controller.carregando.value,
                     )),

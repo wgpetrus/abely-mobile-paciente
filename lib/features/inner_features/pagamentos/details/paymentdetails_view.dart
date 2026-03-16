@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/container_widget.dart';
@@ -90,17 +91,17 @@ class PaymentDetailsView extends StatelessWidget {
         break;
       case 'pendente':
         statusIcon = FontAwesomeIcons.clock;
-        statusColor = Colors.orange;
+        statusColor = Get.theme.semanticColors.warning;
         badge = AbelyBadge.warning(text: 'Pendente');
         break;
       case 'cancelado':
         statusIcon = FontAwesomeIcons.circleXmark;
-        statusColor = Colors.red;
+        statusColor = Get.theme.semanticColors.error;
         badge = AbelyBadge.error(text: 'Cancelado');
         break;
       default:
         statusIcon = FontAwesomeIcons.circle;
-        statusColor = Colors.grey;
+        statusColor = Get.theme.semanticColors.greyMedium;
         badge = AbelyBadge.info(text: status);
     }
 
@@ -138,7 +139,7 @@ class PaymentDetailsView extends StatelessWidget {
             Text(
               'Valor Total',
               style: Get.textTheme.bodySmall?.copyWith(
-                color: Colors.grey[600],
+                color: Get.theme.semanticColors.greyMedium,
                 letterSpacing: 0.5,
               ),
             ),
@@ -197,7 +198,7 @@ class PaymentDetailsView extends StatelessWidget {
                     Text(
                       medico['especialidade'] as String,
                       style: Get.textTheme.bodyMedium?.copyWith(
-                        color: Colors.grey[600],
+                        color: Get.theme.semanticColors.greyMedium,
                       ),
                     ),
                     if (agendamento != null) ...[
@@ -311,7 +312,7 @@ class PaymentDetailsView extends StatelessWidget {
           style: Get.textTheme.bodyMedium?.copyWith(
             fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
             color: isDiscount
-                ? Colors.green
+                ? Get.theme.semanticColors.success
                 : isTotal
                     ? Get.theme.colorScheme.primary
                     : null,

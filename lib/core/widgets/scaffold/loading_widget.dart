@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 
 /// Indicador de carregamento padronizado.
 ///
@@ -60,13 +59,13 @@ class AbelyLoading extends StatelessWidget {
         valueColor: AlwaysStoppedAnimation<Color>(
           color ?? Get.theme.colorScheme.primary,
         ),
-        strokeWidth: 3,
+        strokeWidth: size != null && size! < 30 ? 2.5 : 3.5,
       ),
     );
 
     if (isFullScreen) {
       return Container(
-        color: Get.theme.semanticColors.overlayColor,
+        color: Get.theme.colorScheme.surface.withValues(alpha: 0.8),
         child: Center(child: indicator),
       );
     }
