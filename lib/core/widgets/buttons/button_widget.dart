@@ -53,14 +53,14 @@ class AbelyButton extends StatelessWidget {
       fullWidth: fullWidth,
       style: FilledButton.styleFrom(
         backgroundColor: Get.theme.colorScheme.primary,
-        foregroundColor: Get.theme.semanticColors.white,
+        foregroundColor: Get.theme.colorScheme.onPrimary,
         disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
         disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
         minimumSize: const Size(0, 52),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
       ),
     );
@@ -90,7 +90,7 @@ class AbelyButton extends StatelessWidget {
           width: 2,
         ),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
       ),
     );
@@ -116,7 +116,7 @@ class AbelyButton extends StatelessWidget {
         minimumSize: const Size(0, 52),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
       ),
     );
@@ -140,14 +140,14 @@ class AbelyButton extends StatelessWidget {
       fullWidth: fullWidth,
       style: FilledButton.styleFrom(
         backgroundColor: Get.theme.colorScheme.primary,
-        foregroundColor: Get.theme.semanticColors.white,
+        foregroundColor: Get.theme.colorScheme.onPrimary,
         disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
         disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
         minimumSize: const Size(0, 52),
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
       ),
     );
@@ -165,7 +165,7 @@ class AbelyButton extends StatelessWidget {
         child: CircularProgressIndicator(
           strokeWidth: 2.5,
           valueColor: AlwaysStoppedAnimation<Color>(
-            style?.foregroundColor?.resolve({}) ?? Get.theme.semanticColors.white,
+            style?.foregroundColor?.resolve({}) ?? Get.theme.colorScheme.onPrimary,
           ),
         ),
       );
@@ -175,7 +175,7 @@ class AbelyButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(icon, size: 20),
-          const SizedBox(width: 8),
+          SizedBox(width: AppSpacing.sm),
           Text(
             text!,
             style: const TextStyle(

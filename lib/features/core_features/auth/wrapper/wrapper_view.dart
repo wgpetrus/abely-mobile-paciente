@@ -15,7 +15,6 @@ class WrapperView extends StatelessWidget {
     Get.put(WrapperController());
 
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.surface,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

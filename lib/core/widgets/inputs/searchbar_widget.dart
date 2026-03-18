@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Barra de busca padronizada do aplicativo.
 ///
@@ -46,17 +47,17 @@ class AbelySearchBar extends StatelessWidget {
               )
             : null,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
             width: 1.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.primary,
             width: 2,

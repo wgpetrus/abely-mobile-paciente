@@ -1,4 +1,4 @@
-package br.com.kmelon.dev.abely
+package health.abely.app
 
 import io.flutter.embedding.android.FlutterActivity
 

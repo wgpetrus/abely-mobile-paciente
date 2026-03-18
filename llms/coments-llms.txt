@@ -15,7 +15,7 @@ Ruim:
   contador++;
 
 Bom:
-  // Firebase não aceita campo nulo nesse endpoint, fallback para 0
+  // Backend não aceita campo nulo nesse endpoint, fallback para 0
   contador = valor ?? 0;
 
 Regra: se remover o comentário e o código ainda for completamente óbvio, o comentário não devia existir.
@@ -126,7 +126,7 @@ Controller:
 
 Repository:
 - /// na classe e em cada método público
-- // para comportamento específico de API/Firebase (ex: limitações, quirks)
+- // para comportamento específico de API/Backend (ex: limitações, quirks)
 - // para fallback com motivo explicado
 
 Model:

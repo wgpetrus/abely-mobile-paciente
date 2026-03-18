@@ -6,6 +6,7 @@ import 'package:abely/core/widgets/scaffold/divider_widget.dart';
 import 'package:abely/core/widgets/navigation/chip_widget.dart';
 import 'package:abely/core/widgets/inputs/dropdown_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
+import 'package:abely/app_theme.dart';
 
 /// Bottom sheet de filtros avançados para busca de médicos.
 ///
@@ -46,17 +47,17 @@ class AbelyDoctorFilters {
       trailingNavBarWidget: IconButton(
         icon: const Icon(Icons.close_rounded, size: 24),
         onPressed: () => Navigator.of(context).pop(),
-        padding: const EdgeInsets.all(8),
+        padding: const EdgeInsets.all(AppSpacing.sm),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xxl / 1.5),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
             // Especialidade
             AbelyTitle(text: 'Especialidade'),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Obx(() => Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -87,7 +88,7 @@ class AbelyDoctorFilters {
 
             // Avaliação mínima
             AbelyTitle(text: 'Avaliação mínima'),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Obx(() => Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -114,7 +115,7 @@ class AbelyDoctorFilters {
 
             // Faixa de preço
             AbelyTitle(text: 'Faixa de preço'),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
             Obx(() => Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -144,7 +145,7 @@ class AbelyDoctorFilters {
 
             // Disponibilidade
             AbelyTitle(text: 'Disponibilidade'),
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
 
             // Dia da semana
             Obx(() => AbelyDropdown<String>(
@@ -169,7 +170,7 @@ class AbelyDoctorFilters {
                   onChanged: controller.selecionarDiaSemana,
                 )),
 
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
 
             // Período
             Obx(() => AbelyDropdown<String>(
@@ -200,7 +201,7 @@ class AbelyDoctorFilters {
               fullWidth: true,
             ),
 
-            const SizedBox(height: 12),
+            SizedBox(height: AppSpacing.md),
 
             AbelyButton.text(
               text: 'Limpar Filtros',

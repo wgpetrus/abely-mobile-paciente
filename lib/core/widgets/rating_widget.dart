@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+﻿import 'package:flutter/material.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 
@@ -39,26 +39,26 @@ class AbelyRating extends StatelessWidget {
 
           IconData iconData;
           if (difference >= 1.0) {
-            iconData = FontAwesomeIcons.solidStar;
+            iconData = FluentIcons.star_24_filled;
           } else if (difference >= 0.5) {
-            iconData = FontAwesomeIcons.starHalfStroke;
+            iconData = FluentIcons.star_half_24_regular;
           } else {
-            iconData = FontAwesomeIcons.star;
+            iconData = FluentIcons.star_24_regular;
           }
 
           return Padding(
             padding: EdgeInsets.only(right: index < 4 ? 4 : 0),
-            child: FaIcon(
+            child: Icon(
               iconData,
               size: iconSize,
               color: difference > 0
-                  ? Get.theme.semanticColors.amber
+                  ? Get.theme.warning
                   : Get.theme.colorScheme.outline.withValues(alpha: 0.3),
             ),
           );
         }),
         if (showNumber) ...[
-          const SizedBox(width: 8),
+          SizedBox(width: AppSpacing.sm),
           Text(
             normalizedRating.toStringAsFixed(1),
             style: Get.textTheme.bodySmall?.copyWith(

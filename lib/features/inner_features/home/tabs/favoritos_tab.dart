@@ -1,4 +1,4 @@
-import 'package:abely/core/mocks/mock_data.dart';
+﻿import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/core/widgets/cards/doctor_widget.dart';
 import 'package:abely/core/widgets/lists/emptystate_widget.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
@@ -7,7 +7,7 @@ import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
 import 'package:abely/features/inner_features/home/tabs/favoritos_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 
@@ -35,7 +35,7 @@ class FavoritosTab extends StatelessWidget {
               ),
               Expanded(
                 child: AbelyEmptyState(
-                  icon: FontAwesomeIcons.heart,
+                  icon: FluentIcons.heart_24_regular,
                   message: 'Nenhum favorito ainda',
                   actionText: 'Explorar médicos',
                   onActionTap: controller.navegarParaProfissionais,
@@ -97,8 +97,8 @@ class FavoritosTab extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         IconButton(
-          icon: const Icon(FontAwesomeIcons.bell),
-          color: Get.theme.semanticColors.white,
+          icon: const Icon(FluentIcons.alert_24_regular),
+          color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificationsView()),
         ),
         if (contagemNaoLidas > 0)
@@ -118,7 +118,7 @@ class FavoritosTab extends StatelessWidget {
               child: Text(
                 contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
-                  color: Get.theme.semanticColors.white,
+                  color: Get.theme.colorScheme.onError,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),

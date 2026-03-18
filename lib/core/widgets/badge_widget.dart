@@ -37,8 +37,8 @@ class AbelyBadge extends StatelessWidget {
     return AbelyBadge(
       text: text,
       icon: icon,
-      backgroundColor: Get.theme.semanticColors.successBackground,
-      textColor: Get.theme.semanticColors.successText,
+      backgroundColor: Get.theme.success.withValues(alpha: 0.1),
+      textColor: Get.theme.success,
     );
   }
 
@@ -50,8 +50,8 @@ class AbelyBadge extends StatelessWidget {
     return AbelyBadge(
       text: text,
       icon: icon,
-      backgroundColor: Get.theme.semanticColors.errorBackground,
-      textColor: Get.theme.semanticColors.errorText,
+      backgroundColor: Get.theme.error.withValues(alpha: 0.1),
+      textColor: Get.theme.error,
     );
   }
 
@@ -63,8 +63,8 @@ class AbelyBadge extends StatelessWidget {
     return AbelyBadge(
       text: text,
       icon: icon,
-      backgroundColor: Get.theme.semanticColors.warningBackground,
-      textColor: Get.theme.semanticColors.warningText,
+      backgroundColor: Get.theme.warning.withValues(alpha: 0.1),
+      textColor: Get.theme.warning,
     );
   }
 
@@ -76,18 +76,18 @@ class AbelyBadge extends StatelessWidget {
     return AbelyBadge(
       text: text,
       icon: icon,
-      backgroundColor: Get.theme.semanticColors.infoBackground,
-      textColor: Get.theme.semanticColors.infoText,
+      backgroundColor: Get.theme.info.withValues(alpha: 0.1),
+      textColor: Get.theme.info,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
       decoration: BoxDecoration(
         color: backgroundColor,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.medium),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -98,7 +98,7 @@ class AbelyBadge extends StatelessWidget {
               size: 16,
               color: textColor,
             ),
-            const SizedBox(width: 6),
+            SizedBox(width: AppSpacing.sm),
           ],
           Text(
             text,

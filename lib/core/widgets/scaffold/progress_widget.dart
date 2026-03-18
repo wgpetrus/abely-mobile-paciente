@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 
 /// Indicador de progresso por etapas.
 ///
@@ -88,7 +87,7 @@ class AbelyProgressIndicator extends StatelessWidget {
                     width: circleSize,
                     height: circleSize,
                     decoration: BoxDecoration(
-                      color: isActive ? colorActive : Get.theme.semanticColors.white,
+                      color: isActive ? colorActive : Get.theme.colorScheme.surface,
                       shape: BoxShape.circle,
                       border: Border.all(
                         color: isActive ? colorActive : colorInactive,
@@ -107,7 +106,7 @@ class AbelyProgressIndicator extends StatelessWidget {
                         '$stepNumber',
                         style: Get.textTheme.labelMedium?.copyWith(
                           fontSize: 14,
-                          color: isActive ? Get.theme.semanticColors.white : colorInactive,
+                          color: isActive ? Get.theme.colorScheme.onPrimary : colorInactive,
                           fontWeight: FontWeight.w600,
                           letterSpacing: 0.2,
                         ),

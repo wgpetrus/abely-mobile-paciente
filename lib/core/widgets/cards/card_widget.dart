@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Card genérico padronizado.
 ///
@@ -32,13 +33,13 @@ class AbelyCard extends StatelessWidget {
       elevation: hasShadow ? 6 : 0,
       shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.large),
       ),
       color: Get.theme.colorScheme.surface,
       child: GestureDetector(
         onTap: onTap,
         child: Padding(
-          padding: padding ?? const EdgeInsets.all(16),
+          padding: padding ?? const EdgeInsets.all(AppSpacing.md),
           child: child,
         ),
       ),

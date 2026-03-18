@@ -1,4 +1,4 @@
-import 'package:abely/core/widgets/badge_widget.dart';
+﻿import 'package:abely/core/widgets/badge_widget.dart';
 import 'package:abely/core/widgets/buttons/iconbutton_widget.dart';
 import 'package:abely/core/widgets/cards/card_widget.dart';
 import 'package:abely/core/widgets/dialogs/dialog_widget.dart';
@@ -9,7 +9,7 @@ import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/features/inner_features/consultas/prescriptions/prescriptions_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -44,7 +44,7 @@ class PrescriptionsView extends StatelessWidget {
 
               if (controller.receitas.isEmpty) {
                 return AbelyEmptyState(
-                  icon: FontAwesomeIcons.filePrescription,
+                  icon: FluentIcons.document_text_24_regular,
                   message: 'Nenhuma receita encontrada',
                 );
               }
@@ -116,7 +116,7 @@ class PrescriptionsView extends StatelessWidget {
           Row(
             children: [
               Icon(
-                FontAwesomeIcons.calendar,
+                FluentIcons.calendar_24_regular,
                 size: 14,
                 color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
               ),
@@ -127,7 +127,7 @@ class PrescriptionsView extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Icon(
-                FontAwesomeIcons.clock,
+                FluentIcons.clock_24_regular,
                 size: 14,
                 color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
               ),
@@ -163,7 +163,7 @@ class PrescriptionsView extends StatelessWidget {
                     child: Row(
                       children: [
                         Icon(
-                          FontAwesomeIcons.pills,
+                          FluentIcons.pill_24_regular,
                           size: 12,
                           color: Get.theme.colorScheme.primary,
                         ),
@@ -199,12 +199,12 @@ class PrescriptionsView extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
               AbelyIconButton.outlined(
-                icon: FontAwesomeIcons.eye,
+                icon: FluentIcons.eye_24_regular,
                 onPressed: () => _mostrarDialogPDF(context, controller, receita['id']),
               ),
               const SizedBox(width: 6),
               AbelyIconButton.outlined(
-                icon: FontAwesomeIcons.shareNodes,
+                icon: FluentIcons.share_24_regular,
                 onPressed: () => controller.compartilharReceita(receita['id']),
               ),
             ],

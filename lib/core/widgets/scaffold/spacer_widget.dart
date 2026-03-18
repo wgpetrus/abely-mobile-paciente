@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:abely/app_theme.dart';
 
 /// Espaçamento padronizado vertical.
 ///
+/// Usa internamente os valores de [AppSpacing] para garantir consistência.
+///
 /// Variações disponíveis:
-/// - [AbelySpacer.small]: 8px
-/// - [AbelySpacer.medium]: 16px
-/// - [AbelySpacer.large]: 24px
-/// - [AbelySpacer.xlarge]: 32px
+/// - [AbelySpacer.small]: 6px (AppSpacing.sm)
+/// - [AbelySpacer.medium]: 12px (AppSpacing.md)
+/// - [AbelySpacer.large]: 24px (AppSpacing.lg)
+/// - [AbelySpacer.xlarge]: 36px (AppSpacing.xl)
 ///
 /// Exemplo de uso:
 /// ```dart
@@ -22,24 +25,24 @@ class AbelySpacer extends StatelessWidget {
     required this.height,
   });
 
-  /// Espaçamento pequeno de 8px.
+  /// Espaçamento pequeno de 6px (AppSpacing.sm).
   factory AbelySpacer.small() {
-    return const AbelySpacer(height: 8);
+    return const AbelySpacer(height: AppSpacing.sm);
   }
 
-  /// Espaçamento médio de 16px.
+  /// Espaçamento médio de 12px (AppSpacing.md).
   factory AbelySpacer.medium() {
-    return const AbelySpacer(height: 16);
+    return const AbelySpacer(height: AppSpacing.md);
   }
 
-  /// Espaçamento grande de 24px.
+  /// Espaçamento grande de 24px (AppSpacing.lg).
   factory AbelySpacer.large() {
-    return const AbelySpacer(height: 24);
+    return const AbelySpacer(height: AppSpacing.lg);
   }
 
-  /// Espaçamento extra grande de 32px.
+  /// Espaçamento extra grande de 36px (AppSpacing.xl).
   factory AbelySpacer.xlarge() {
-    return const AbelySpacer(height: 32);
+    return const AbelySpacer(height: AppSpacing.xl);
   }
 
   @override

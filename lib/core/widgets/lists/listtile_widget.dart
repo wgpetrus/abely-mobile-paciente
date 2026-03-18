@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// List tile padronizado do aplicativo.
 ///
@@ -26,12 +27,12 @@ class AbelyListTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
         child: Row(
             children: [
               if (leading != null) ...[
                 leading!,
-                const SizedBox(width: 16),
+                SizedBox(width: AppSpacing.md),
               ],
               Expanded(
                 child: Column(
@@ -45,7 +46,7 @@ class AbelyListTile extends StatelessWidget {
                       ),
                     ),
                     if (subtitle != null) ...[
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.sm / 1.5),
                       Text(
                         subtitle!,
                         style: Get.textTheme.bodyMedium?.copyWith(
@@ -58,7 +59,7 @@ class AbelyListTile extends StatelessWidget {
                 ),
               ),
               if (trailing != null) ...[
-                const SizedBox(width: 12),
+                SizedBox(width: AppSpacing.md),
                 trailing!,
               ],
             ],

@@ -39,11 +39,11 @@ class AbelyFloatingButton extends StatelessWidget {
           ),
         ),
         backgroundColor: Get.theme.colorScheme.primary,
-        foregroundColor: Get.theme.semanticColors.white,
+        foregroundColor: Get.theme.colorScheme.onPrimary,
         elevation: 4,
         highlightElevation: 8,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.large),
         ),
       );
     }
@@ -51,11 +51,11 @@ class AbelyFloatingButton extends StatelessWidget {
     return FloatingActionButton(
       onPressed: onPressed,
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Get.theme.semanticColors.white,
+      foregroundColor: Get.theme.colorScheme.onPrimary,
       elevation: 4,
       highlightElevation: 8,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.large),
       ),
       child: Icon(icon, size: 24),
     );

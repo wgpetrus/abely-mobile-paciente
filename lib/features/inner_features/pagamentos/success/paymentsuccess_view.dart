@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/cards/card_widget.dart';
@@ -23,7 +23,6 @@ class PaymentSuccessView extends StatelessWidget {
     final agendamento = Get.arguments as Map<String, dynamic>?;
 
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.background,
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -35,7 +34,7 @@ class PaymentSuccessView extends StatelessWidget {
               
               // Ícone grande de sucesso
               Icon(
-                FontAwesomeIcons.circleCheck,
+                FluentIcons.checkmark_circle_24_filled,
                 size: 80,
                 color: Get.theme.colorScheme.primary,
               ),
@@ -76,7 +75,7 @@ class PaymentSuccessView extends StatelessWidget {
                           children: [
                             AbelyBadge.success(
                               text: 'Confirmado',
-                              icon: FontAwesomeIcons.check,
+                              icon: FluentIcons.checkmark_24_regular,
                             ),
                           ],
                         ),
@@ -118,7 +117,7 @@ class PaymentSuccessView extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Icon(
-                              FontAwesomeIcons.calendar,
+                              FluentIcons.calendar_24_regular,
                               size: 16,
                               color: Get.theme.colorScheme.primary,
                             ),
@@ -129,7 +128,7 @@ class PaymentSuccessView extends StatelessWidget {
                             ),
                             const SizedBox(width: 16),
                             Icon(
-                              FontAwesomeIcons.clock,
+                              FluentIcons.clock_24_regular,
                               size: 16,
                               color: Get.theme.colorScheme.primary,
                             ),

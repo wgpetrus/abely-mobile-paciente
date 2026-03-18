@@ -1,4 +1,4 @@
-import 'package:abely/core/mocks/mock_data.dart';
+﻿import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/core/widgets/cards/appointment_widget.dart';
 import 'package:abely/core/widgets/lists/emptystate_widget.dart';
 import 'package:abely/core/widgets/navigation/tabbar_widget.dart';
@@ -8,7 +8,7 @@ import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
 import 'package:abely/features/inner_features/home/tabs/agendamentos_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 
@@ -97,7 +97,7 @@ class AgendamentosTab extends StatelessWidget {
     switch (controller.abaAtual.value) {
       case 0: // Próximos
         return AbelyEmptyState(
-          icon: FontAwesomeIcons.calendarCheck,
+          icon: FluentIcons.calendar_checkmark_24_regular,
           message: 'Nenhum agendamento próximo',
           actionText: 'Agendar consulta',
           onActionTap: () {
@@ -106,12 +106,12 @@ class AgendamentosTab extends StatelessWidget {
         );
       case 1: // Histórico
         return AbelyEmptyState(
-          icon: FontAwesomeIcons.clockRotateLeft,
+          icon: FluentIcons.history_24_regular,
           message: 'Nenhuma consulta realizada ainda',
         );
       case 2: // Cancelados
         return AbelyEmptyState(
-          icon: FontAwesomeIcons.ban,
+          icon: FluentIcons.prohibited_24_regular,
           message: 'Nenhum agendamento cancelado',
         );
       default:
@@ -127,8 +127,8 @@ class AgendamentosTab extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         IconButton(
-          icon: const Icon(FontAwesomeIcons.bell),
-          color: Get.theme.semanticColors.white,
+          icon: const Icon(FluentIcons.alert_24_regular),
+          color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificationsView()),
         ),
         if (contagemNaoLidas > 0)
@@ -148,7 +148,7 @@ class AgendamentosTab extends StatelessWidget {
               child: Text(
                 contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
-                  color: Get.theme.semanticColors.white,
+                  color: Get.theme.colorScheme.onError,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),

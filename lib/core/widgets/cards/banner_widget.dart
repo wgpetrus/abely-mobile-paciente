@@ -36,7 +36,7 @@ class AbelyBannerCard extends StatelessWidget {
       elevation: 6,
       shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.large),
       ),
       color: Get.theme.colorScheme.surface,
       clipBehavior: Clip.antiAlias,
@@ -70,8 +70,8 @@ class AbelyBannerCard extends StatelessWidget {
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
-                        Get.theme.semanticColors.transparent,
-                        Get.theme.semanticColors.black.withValues(alpha: 0.75),
+                        Get.theme.colorScheme.surface.withValues(alpha: 0.0),
+                        Get.theme.colorScheme.surface.withValues(alpha: 0.9),
                       ],
                       stops: const [0.4, 1.0],
                     ),
@@ -94,19 +94,19 @@ class AbelyBannerCard extends StatelessWidget {
                         title!,
                         style: Get.textTheme.titleLarge?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: Get.theme.semanticColors.white,
+                          color: Get.theme.colorScheme.onSurface,
                           fontSize: 18,
                         ),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
                     if (title != null && subtitle != null)
-                      const SizedBox(height: 4),
+                      SizedBox(height: AppSpacing.sm / 1.5),
                     if (subtitle != null)
                       Text(
                         subtitle!,
                         style: Get.textTheme.bodyMedium?.copyWith(
-                          color: Get.theme.semanticColors.white.withValues(alpha: 0.95),
+                          color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.8),
                           fontSize: 14,
                         ),
                         maxLines: 2,

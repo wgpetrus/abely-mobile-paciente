@@ -38,7 +38,7 @@ controlado por flag de ambiente.
 3) Onde log é permitido
 
 Repository:
-- Erro de integração com Firebase, API ou serviço externo
+- Erro de integração com backend, API ou serviço externo
 - Fallback ativado (quando o comportamento muda por causa do erro)
 
 Controller:
@@ -59,7 +59,7 @@ NUNCA em:
 
 erro:
   Algo quebrou e o fluxo não pode continuar normalmente.
-  Ex: falha ao salvar no Firebase, timeout de API, parse inválido de dado crítico.
+  Ex: falha ao salvar no backend, timeout de API, parse inválido de dado crítico.
 
   logger.erro('[PerfilRepository] erro ao carregar perfil — ${e.toString()}');
 

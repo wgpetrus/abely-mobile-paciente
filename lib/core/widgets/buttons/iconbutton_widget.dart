@@ -45,7 +45,7 @@ class AbelyIconButton extends StatelessWidget {
       onPressed: onPressed,
       size: size,
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Get.theme.semanticColors.white,
+      foregroundColor: Get.theme.colorScheme.onPrimary,
     );
   }
 
@@ -60,7 +60,7 @@ class AbelyIconButton extends StatelessWidget {
       onPressed: onPressed,
       size: size,
       backgroundColor: Get.theme.colorScheme.secondary,
-      foregroundColor: Get.theme.semanticColors.white,
+      foregroundColor: Get.theme.colorScheme.onSecondary,
     );
   }
 
@@ -94,11 +94,11 @@ class AbelyIconButton extends StatelessWidget {
         color: foregroundColor,
         style: IconButton.styleFrom(
           minimumSize: const Size(48, 48),
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppSpacing.md),
           side: border,
           disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.medium),
           ),
         ),
       );
@@ -110,12 +110,12 @@ class AbelyIconButton extends StatelessWidget {
       color: foregroundColor,
       style: IconButton.styleFrom(
         minimumSize: const Size(48, 48),
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         backgroundColor: backgroundColor,
         disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
         disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
       ),
     );

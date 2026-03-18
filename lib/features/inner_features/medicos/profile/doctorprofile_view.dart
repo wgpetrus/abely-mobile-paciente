@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
@@ -23,15 +23,14 @@ class DoctorProfileView extends StatelessWidget {
     final controller = Get.put(DoctorProfileController());
 
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.surface,
       appBar: AbelyAppBar.withActions(
         title: 'Perfil do Médico',
         showBackButton: true,
         actions: [
           Obx(() => AbelyIconButton.outlined(
                 icon: controller.isFavorito.value
-                    ? FontAwesomeIcons.solidHeart
-                    : FontAwesomeIcons.heart,
+                    ? FluentIcons.heart_24_filled
+                    : FluentIcons.heart_24_regular,
                 onPressed: controller.toggleFavorito,
               )),
         ],
@@ -48,7 +47,7 @@ class DoctorProfileView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  FontAwesomeIcons.userDoctor,
+                  FluentIcons.doctor_24_regular,
                   size: 64,
                   color: Get.theme.colorScheme.outline,
                 ),
@@ -121,7 +120,7 @@ class DoctorProfileView extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(
-                        FontAwesomeIcons.graduationCap,
+                        FluentIcons.hat_graduation_24_regular,
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
@@ -147,7 +146,7 @@ class DoctorProfileView extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(
-                        FontAwesomeIcons.briefcase,
+                        FluentIcons.briefcase_24_regular,
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
@@ -196,7 +195,7 @@ class DoctorProfileView extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(
-                        FontAwesomeIcons.moneyBill,
+                        FluentIcons.money_24_regular,
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
@@ -224,7 +223,7 @@ class DoctorProfileView extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Icon(
-                        FontAwesomeIcons.locationDot,
+                        FluentIcons.location_24_regular,
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
@@ -250,7 +249,7 @@ class DoctorProfileView extends StatelessWidget {
                   child: Row(
                     children: [
                       Icon(
-                        FontAwesomeIcons.phone,
+                        FluentIcons.phone_24_regular,
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),

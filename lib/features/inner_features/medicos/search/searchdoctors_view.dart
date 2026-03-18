@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/inputs/searchbar_widget.dart';
@@ -22,7 +22,6 @@ class SearchDoctorsView extends StatelessWidget {
     final controller = Get.put(SearchDoctorsController());
 
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.surface,
       appBar: AbelyAppBar.simple(
         title: 'Buscar Médicos',
         showBackButton: true,
@@ -43,7 +42,7 @@ class SearchDoctorsView extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 AbelyIconButton.outlined(
-                  icon: FontAwesomeIcons.sliders,
+                  icon: FluentIcons.options_24_regular,
                   onPressed: () => _abrirFiltros(context),
                 ),
               ],
@@ -63,7 +62,7 @@ class SearchDoctorsView extends StatelessWidget {
 
               if (controller.medicosExibidos.isEmpty) {
                 return AbelyEmptyState(
-                  icon: FontAwesomeIcons.userDoctor,
+                  icon: FluentIcons.doctor_24_regular,
                   message: 'Nenhum médico encontrado',
                 );
               }

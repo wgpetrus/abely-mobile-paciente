@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Caixa de upload de imagem/documento com indicador de progresso.
 ///
@@ -36,7 +37,7 @@ class AbelyUploadBox extends StatelessWidget {
         height: 180,
         decoration: BoxDecoration(
           color: Get.theme.colorScheme.surfaceContainerHighest,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.large),
           border: Border.all(
             color: Get.theme.colorScheme.outline.withValues(alpha: 0.2),
             width: 2,
@@ -67,7 +68,7 @@ class AbelyUploadBox extends StatelessWidget {
               backgroundColor: Get.theme.colorScheme.primary.withValues(alpha: 0.1),
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.md),
           Text(
             progress != null
                 ? '${(progress! * 100).toInt()}%'
@@ -87,7 +88,7 @@ class AbelyUploadBox extends StatelessWidget {
     return Stack(
       children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(AppRadius.large),
           child: Image.network(
             imageUrl!,
             width: double.infinity,
@@ -113,7 +114,7 @@ class AbelyUploadBox extends StatelessWidget {
                 ),
               ],
             ),
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(AppSpacing.sm * 1.67),
             child: Icon(
               Icons.edit_rounded,
               size: 18,
@@ -131,7 +132,7 @@ class AbelyUploadBox extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.md),
             decoration: BoxDecoration(
               color: Get.theme.colorScheme.primary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
@@ -142,7 +143,7 @@ class AbelyUploadBox extends StatelessWidget {
               color: Get.theme.colorScheme.primary,
             ),
           ),
-          const SizedBox(height: 16),
+          SizedBox(height: AppSpacing.md),
           Text(
             'Toque para enviar',
             style: Get.textTheme.bodyMedium?.copyWith(

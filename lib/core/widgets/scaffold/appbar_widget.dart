@@ -93,18 +93,18 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: actions != null
           ? [
               ...actions!,
-              const SizedBox(width: 8),
+              SizedBox(width: AppSpacing.sm),
             ]
           : null,
       leadingWidth: showBackButton ? 56 : null,
       titleSpacing: showBackButton ? 0 : 16,
       backgroundColor: Get.theme.colorScheme.primary,
-      foregroundColor: Get.theme.semanticColors.white,
+      foregroundColor: Get.theme.colorScheme.onPrimary,
       elevation: 2,
       shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.15),
       centerTitle: true,
       titleTextStyle: Get.textTheme.headlineMedium?.copyWith(
-        color: Get.theme.semanticColors.white,
+        color: Get.theme.colorScheme.onPrimary,
         fontSize: 18,
         fontWeight: FontWeight.w600,
         letterSpacing: 0.2,

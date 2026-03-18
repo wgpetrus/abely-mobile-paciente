@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Título padronizado para seções.
 ///
@@ -42,11 +43,12 @@ class AbelyTitle extends StatelessWidget {
             fontSize: 20,
             fontWeight: FontWeight.w600,
             letterSpacing: 0.2,
+            color: Get.theme.colorScheme.onSurface,
           ),
           textAlign: alignment,
         ),
         if (subtitle != null) ...[
-          const SizedBox(height: 6),
+          SizedBox(height: AppSpacing.sm),
           Text(
             subtitle!,
             style: Get.textTheme.bodyMedium?.copyWith(

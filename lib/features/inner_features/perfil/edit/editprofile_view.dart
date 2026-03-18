@@ -31,7 +31,7 @@ class EditProfileView extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AbelyTitle(
+                AbelyTitle(
                   text: 'Informações Pessoais',
                   subtitle: 'Atualize seus dados',
                 ),
@@ -106,7 +106,7 @@ class EditProfileView extends StatelessWidget {
                 AbelySpacer.xlarge(),
                 
                 // Endereço
-                const AbelyTitle(
+                AbelyTitle(
                   text: 'Endereço',
                 ),
                 

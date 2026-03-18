@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Calendário para seleção de data.
 ///
@@ -82,9 +83,12 @@ class AbelyCalendar extends StatelessWidget {
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
               style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg / 1.2,
+                  vertical: AppSpacing.md,
+                ),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.medium),
                 ),
               ),
               child: Text(
@@ -99,10 +103,13 @@ class AbelyCalendar extends StatelessWidget {
             FilledButton(
               onPressed: () => Navigator.of(context).pop(tempSelectedDate),
               style: FilledButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                padding: EdgeInsets.symmetric(
+                  horizontal: AppSpacing.lg,
+                  vertical: AppSpacing.md,
+                ),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.medium),
                 ),
               ),
               child: Text(
@@ -115,10 +122,20 @@ class AbelyCalendar extends StatelessWidget {
             ),
           ],
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.large),
           ),
-          contentPadding: const EdgeInsets.fromLTRB(16, 20, 16, 16),
-          actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          contentPadding: EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            AppSpacing.lg / 1.2,
+            AppSpacing.md,
+            AppSpacing.md,
+          ),
+          actionsPadding: EdgeInsets.fromLTRB(
+            AppSpacing.md,
+            0,
+            AppSpacing.md,
+            AppSpacing.md,
+          ),
         );
       },
     );

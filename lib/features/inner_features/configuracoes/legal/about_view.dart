@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
@@ -8,7 +8,7 @@ import 'package:abely/core/widgets/lists/listtile_widget.dart';
 import 'package:abely/core/widgets/scaffold/divider_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/helpers/snackbar_service.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 /// Tela sobre o aplicativo.
 class AboutView extends StatelessWidget {
@@ -26,7 +26,7 @@ class AboutView extends StatelessWidget {
         children: [
           Center(
             child: Icon(
-              FontAwesomeIcons.heartPulse,
+              FluentIcons.heart_pulse_24_regular,
               size: 80,
               color: Get.theme.colorScheme.primary,
             ),
@@ -66,11 +66,11 @@ class AboutView extends StatelessWidget {
             title: 'Termos de Uso',
             subtitle: 'Leia os termos de uso do aplicativo',
             leading: Icon(
-              FontAwesomeIcons.fileContract,
+              FluentIcons.document_text_24_regular,
               color: Get.theme.colorScheme.primary,
             ),
             trailing: Icon(
-              FontAwesomeIcons.chevronRight,
+              FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
             onTap: () => _abrirTermosDeUso(),
@@ -82,11 +82,11 @@ class AboutView extends StatelessWidget {
             title: 'Política de Privacidade',
             subtitle: 'Saiba como protegemos seus dados',
             leading: Icon(
-              FontAwesomeIcons.shieldHalved,
+              FluentIcons.shield_24_regular,
               color: Get.theme.colorScheme.primary,
             ),
             trailing: Icon(
-              FontAwesomeIcons.chevronRight,
+              FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
             onTap: () => _abrirPoliticaPrivacidade(),
@@ -105,11 +105,11 @@ class AboutView extends StatelessWidget {
             title: 'Contato',
             subtitle: 'Entre em contato conosco',
             leading: Icon(
-              FontAwesomeIcons.envelope,
+              FluentIcons.mail_24_regular,
               color: Get.theme.colorScheme.primary,
             ),
             trailing: Icon(
-              FontAwesomeIcons.chevronRight,
+              FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
             onTap: () => _abrirContato(),
@@ -121,7 +121,7 @@ class AboutView extends StatelessWidget {
             child: Text(
               '© 2026 Abely. Todos os direitos reservados.',
               style: Get.textTheme.bodySmall?.copyWith(
-                color: Get.theme.semanticColors.greyMedium,
+                color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
               textAlign: TextAlign.center,
             ),

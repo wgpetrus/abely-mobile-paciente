@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import '../../../app_theme.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:abely/app_theme.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import '../media/avatar_widget.dart';
 import '../rating_widget.dart';
 
@@ -48,13 +48,13 @@ class AbelyDoctorCard extends StatelessWidget {
       elevation: 6,
       shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.large),
       ),
       color: Get.theme.colorScheme.surface,
       child: GestureDetector(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.md),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -77,14 +77,14 @@ class AbelyDoctorCard extends StatelessWidget {
                       child: GestureDetector(
                         onTap: onFavoriteTap,
                         child: Padding(
-                          padding: const EdgeInsets.all(8),
-                          child: FaIcon(
+                          padding: const EdgeInsets.all(AppSpacing.sm),
+                          child: Icon(
                             isFavorite
-                                ? FontAwesomeIcons.solidHeart
-                                : FontAwesomeIcons.heart,
+                                ? FluentIcons.heart_24_filled
+                                : FluentIcons.heart_24_regular,
                             size: 18,
                             color: isFavorite
-                                ? Get.theme.semanticColors.error
+                                ? Get.theme.error
                                 : Get.theme.colorScheme.onSurface.withValues(alpha: 0.5),
                           ),
                         ),
@@ -93,7 +93,7 @@ class AbelyDoctorCard extends StatelessWidget {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              SizedBox(height: AppSpacing.md),
               Text(
                 name,
                 style: Get.textTheme.titleMedium?.copyWith(
@@ -104,7 +104,7 @@ class AbelyDoctorCard extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(height: 4),
+              SizedBox(height: AppSpacing.sm / 1.5),
               Text(
                 specialty,
                 style: Get.textTheme.bodySmall?.copyWith(
@@ -115,7 +115,7 @@ class AbelyDoctorCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: AppSpacing.sm),
               AbelyRating(
                 rating: rating,
                 size: 14,

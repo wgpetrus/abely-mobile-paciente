@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'banner_widget.dart';
+import 'package:abely/app_theme.dart';
 
 /// Carrossel de banners com auto-play e indicador de página.
 ///
@@ -96,7 +97,7 @@ class _AbelyBannerCarouselState extends State<AbelyBannerCarousel> {
             itemBuilder: (context, index) {
               final banner = widget.banners[index];
               return Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 3),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
                 child: AbelyBannerCard(
                   imageUrl: banner['imagemUrl'],
                   title: banner['titulo'],
@@ -109,7 +110,7 @@ class _AbelyBannerCarouselState extends State<AbelyBannerCarousel> {
             },
           ),
         ),
-        const SizedBox(height: 12),
+        SizedBox(height: AppSpacing.md),
         _buildIndicator(),
       ],
     );
@@ -125,9 +126,9 @@ class _AbelyBannerCarouselState extends State<AbelyBannerCarousel> {
           duration: const Duration(milliseconds: 300),
           width: _currentPage == index ? 24 : 8,
           height: 8,
-          margin: const EdgeInsets.symmetric(horizontal: 3),
+          margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.medium),
             color: _currentPage == index
                 ? Get.theme.colorScheme.primary
                 : Get.theme.colorScheme.primary.withValues(alpha: 0.3),

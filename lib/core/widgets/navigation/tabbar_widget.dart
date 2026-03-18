@@ -63,13 +63,13 @@ class AbelyTabBar extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 14),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md * 1.17),
         decoration: BoxDecoration(
           border: Border(
             bottom: BorderSide(
               color: isSelected
                   ? Get.theme.colorScheme.primary
-                  : Get.theme.semanticColors.transparent,
+                  : Get.theme.colorScheme.surface,
               width: 3,
             ),
           ),

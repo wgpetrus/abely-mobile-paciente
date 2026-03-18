@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
@@ -8,7 +8,7 @@ import 'package:abely/core/widgets/lists/listtile_widget.dart';
 import 'package:abely/core/widgets/badge_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/features/inner_features/configuracoes/notifications/notifications_controller.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 /// Tela de notificações do usuário.
 class NotificationsView extends StatelessWidget {
@@ -30,7 +30,7 @@ class NotificationsView extends StatelessWidget {
 
         if (controller.notificacoes.isEmpty) {
           return AbelyEmptyState(
-            icon: FontAwesomeIcons.bell,
+            icon: FluentIcons.alert_24_regular,
             message: 'Nenhuma notificação ainda',
           );
         }
@@ -83,25 +83,25 @@ class NotificationsView extends StatelessWidget {
     
     switch (tipo) {
       case 'agendamento':
-        icone = FontAwesomeIcons.calendarCheck;
+        icone = FluentIcons.calendar_checkmark_24_regular;
         break;
       case 'lembrete':
-        icone = FontAwesomeIcons.clock;
+        icone = FluentIcons.clock_24_regular;
         break;
       case 'exame':
-        icone = FontAwesomeIcons.fileMedical;
+        icone = FluentIcons.document_heart_24_regular;
         break;
       case 'informativo':
-        icone = FontAwesomeIcons.circleInfo;
+        icone = FluentIcons.info_24_regular;
         break;
       case 'promocao':
-        icone = FontAwesomeIcons.tag;
+        icone = FluentIcons.tag_24_regular;
         break;
       case 'avaliacao':
-        icone = FontAwesomeIcons.star;
+        icone = FluentIcons.star_24_regular;
         break;
       default:
-        icone = FontAwesomeIcons.bell;
+        icone = FluentIcons.alert_24_regular;
     }
 
     return Icon(

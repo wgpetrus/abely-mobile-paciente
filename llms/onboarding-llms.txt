@@ -42,10 +42,10 @@ Regra obrigatória:
 
 Exemplo incorreto (hardcoded):
 ```dart
-// ERRADO - controller do setup salvando direto no Firebase
+// ERRADO - controller do setup salvando direto no backend
 class SetupController {
   Future<void> salvarPerfil() async {
-    await FirebaseFirestore.instance.collection('perfis').doc(uid).set({...});
+    await BackendService.instance.collection('perfis').doc(uid).set({...});
   }
 }
 ```

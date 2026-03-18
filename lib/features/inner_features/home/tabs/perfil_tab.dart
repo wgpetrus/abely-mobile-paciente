@@ -1,4 +1,4 @@
-import 'package:abely/core/mocks/mock_data.dart';
+﻿import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/core/widgets/dialogs/dialog_widget.dart';
 import 'package:abely/core/widgets/lists/listtile_widget.dart';
 import 'package:abely/core/widgets/media/avatar_widget.dart';
@@ -7,6 +7,7 @@ import 'package:abely/core/widgets/scaffold/divider_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
+import 'package:abely/core/controllers/theme_controller.dart';
 import 'package:abely/features/core_features/auth/authenticate/login/login_view.dart';
 import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
 import 'package:abely/features/inner_features/pagamentos/history/paymenthistory_view.dart';
@@ -17,9 +18,8 @@ import 'package:abely/features/inner_features/clinica/emergency/emergency_view.d
 import 'package:abely/features/inner_features/clinica/map/clinicmap_view.dart';
 import 'package:abely/features/inner_features/home/tabs/perfil_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 
 /// Aba Perfil da tela principal.
 class PerfilTab extends StatelessWidget {
@@ -28,6 +28,7 @@ class PerfilTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<PerfilController>();
+    final themeController = Get.find<ThemeController>();
 
     return Obx(
       () {
@@ -73,8 +74,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Meus Dados',
                 subtitle: 'Editar informações pessoais',
-                leading: const Icon(FontAwesomeIcons.user),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.person_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: controller.navegarParaEditarPerfil,
               ),
 
@@ -83,8 +84,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Documentos',
                 subtitle: 'Gerenciar documentos',
-                leading: const Icon(FontAwesomeIcons.idCard),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.card_ui_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: controller.navegarParaEditarDocumentos,
               ),
 
@@ -93,8 +94,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Anamnese',
                 subtitle: 'Histórico médico',
-                leading: const Icon(FontAwesomeIcons.clipboardList),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.clipboard_text_ltr_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: controller.navegarParaEditarAnamnese,
               ),
 
@@ -103,8 +104,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Histórico de Pagamentos',
                 subtitle: 'Ver pagamentos realizados',
-                leading: const Icon(FontAwesomeIcons.receipt),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.receipt_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: () => Get.to(() => const PaymentHistoryView()),
               ),
 
@@ -113,8 +114,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Minhas Receitas',
                 subtitle: 'Receitas médicas digitais',
-                leading: const Icon(FontAwesomeIcons.filePrescription),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.document_text_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: () => Get.to(() => const PrescriptionsView()),
               ),
 
@@ -123,8 +124,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Notificações',
                 subtitle: 'Gerenciar notificações',
-                leading: const Icon(FontAwesomeIcons.bell),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.alert_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: controller.navegarParaNotificacoes,
               ),
 
@@ -133,9 +134,48 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Configurações',
                 subtitle: 'Preferências do aplicativo',
-                leading: const Icon(FontAwesomeIcons.gear),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.settings_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: controller.navegarParaConfiguracoes,
+              ),
+
+              AbelyDivider(),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                child: Row(
+                  children: [
+                    Icon(
+                      FluentIcons.weather_moon_24_regular,
+                      color: Get.theme.colorScheme.onSurface,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Tema Escuro',
+                            style: Get.textTheme.bodyLarge,
+                          ),
+                          Text(
+                            'Ativar modo escuro',
+                            style: Get.textTheme.bodySmall?.copyWith(
+                              color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Obx(
+                      () => Switch(
+                        value: themeController.isDark,
+                        onChanged: (_) => themeController.toggleTheme(),
+                        activeTrackColor: Get.theme.colorScheme.primary,
+                      ),
+                    ),
+                  ],
+                ),
               ),
 
               AbelySpacer.large(),
@@ -144,10 +184,10 @@ class PerfilTab extends StatelessWidget {
                 title: 'Emergência',
                 subtitle: 'Contatos de emergência',
                 leading: Icon(
-                  FontAwesomeIcons.circlePlus,
+                  FluentIcons.add_circle_24_regular,
                   color: Get.theme.colorScheme.error,
                 ),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: () => Get.to(() => const EmergencyView()),
               ),
 
@@ -156,8 +196,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Localização da Clínica',
                 subtitle: 'Endereço e como chegar',
-                leading: const Icon(FontAwesomeIcons.locationDot),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.location_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: () => Get.to(() => const ClinicMapView()),
               ),
 
@@ -166,8 +206,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Sobre',
                 subtitle: 'Informações do aplicativo',
-                leading: const Icon(FontAwesomeIcons.circleInfo),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.info_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: controller.navegarParaSobre,
               ),
 
@@ -176,8 +216,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Termos de Uso',
                 subtitle: 'Termos e condições',
-                leading: const Icon(FontAwesomeIcons.fileContract),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.document_text_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: () => Get.to(() => const TermsOfUseView()),
               ),
 
@@ -186,8 +226,8 @@ class PerfilTab extends StatelessWidget {
               AbelyListTile(
                 title: 'Política de Privacidade',
                 subtitle: 'Proteção de dados e LGPD',
-                leading: const Icon(FontAwesomeIcons.shieldHalved),
-                trailing: const Icon(FontAwesomeIcons.chevronRight),
+                leading: const Icon(FluentIcons.shield_24_regular),
+                trailing: const Icon(FluentIcons.chevron_right_24_regular),
                 onTap: () => Get.to(() => const PrivacyPolicyView()),
               ),
 
@@ -197,10 +237,10 @@ class PerfilTab extends StatelessWidget {
                       title: 'Sair',
                       subtitle: 'Encerrar sessão',
                       leading: Icon(
-                        FontAwesomeIcons.rightFromBracket,
+                        FluentIcons.sign_out_24_regular,
                         color: Get.theme.colorScheme.error,
                       ),
-                      trailing: const Icon(FontAwesomeIcons.chevronRight),
+                      trailing: const Icon(FluentIcons.chevron_right_24_regular),
                       onTap: () => _mostrarDialogLogout(context, controller),
                     ),
 
@@ -238,8 +278,8 @@ class PerfilTab extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         IconButton(
-          icon: const Icon(FontAwesomeIcons.bell),
-          color: Get.theme.semanticColors.white,
+          icon: const Icon(FluentIcons.alert_24_regular),
+          color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificationsView()),
         ),
         if (contagemNaoLidas > 0)
@@ -259,7 +299,7 @@ class PerfilTab extends StatelessWidget {
               child: Text(
                 contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
-                  color: Get.theme.semanticColors.white,
+                  color: Get.theme.colorScheme.onError,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),

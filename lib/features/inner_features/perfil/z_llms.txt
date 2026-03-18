@@ -13,7 +13,7 @@ Fluxos principais:
 Dependências externas:
 - Mock data para armazenar dados do usuário
 - DefaultFormatters para máscaras de CPF, telefone, CEP, data
-- Futura integração com PerfilRepository e Firebase Storage
+- Futura integração com PerfilRepository e Backend Storage
 
 Restrições e decisões de arquitetura:
 - Setup é obrigatório após registro, bloqueia acesso ao app

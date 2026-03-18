@@ -1,4 +1,4 @@
-import 'package:abely/core/mocks/mock_data.dart';
+﻿import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/core/widgets/cards/bannercarousel_widget.dart';
 import 'package:abely/core/widgets/cards/doctor_widget.dart';
 import 'package:abely/core/widgets/cards/nextappointment_widget.dart';
@@ -10,9 +10,8 @@ import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
 import 'package:abely/features/inner_features/home/tabs/inicio_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 
 /// Aba Início da tela principal.
 class InicioTab extends StatelessWidget {
@@ -92,7 +91,7 @@ class InicioTab extends StatelessWidget {
       children: [
         Expanded(
           child: AbelyShortcutCard(
-            icon: FontAwesomeIcons.calendar,
+            icon: FluentIcons.calendar_24_regular,
             label: 'Agendar Consulta',
             onTap: controller.navegarParaAgendarConsulta,
           ),
@@ -100,7 +99,7 @@ class InicioTab extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: AbelyShortcutCard(
-            icon: FontAwesomeIcons.clockRotateLeft,
+            icon: FluentIcons.history_24_regular,
             label: 'Ver Histórico',
             onTap: controller.navegarParaHistorico,
           ),
@@ -108,7 +107,7 @@ class InicioTab extends StatelessWidget {
         const SizedBox(width: 12),
         Expanded(
           child: AbelyShortcutCard(
-            icon: FontAwesomeIcons.truckMedical,
+            icon: FluentIcons.vehicle_truck_24_regular,
             label: 'Emergência',
             onTap: controller.navegarParaEmergencia,
           ),
@@ -133,7 +132,7 @@ class InicioTab extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const AbelyTitle(
+        AbelyTitle(
           text: 'Médicos Recomendados',
         ),
         AbelySpacer.medium(),
@@ -174,8 +173,8 @@ class InicioTab extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         IconButton(
-          icon: const Icon(FontAwesomeIcons.bell),
-          color: Get.theme.semanticColors.white,
+          icon: const Icon(FluentIcons.alert_24_regular),
+          color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificationsView()),
         ),
         if (contagemNaoLidas > 0)
@@ -195,7 +194,7 @@ class InicioTab extends StatelessWidget {
               child: Text(
                 contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
-                  color: Get.theme.semanticColors.white,
+                  color: Get.theme.colorScheme.onError,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),

@@ -75,7 +75,7 @@ class AnamnesisPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AbelyTitle(
+          AbelyTitle(
             text: 'Você possui alguma alergia?',
             subtitle: 'Selecione todas que se aplicam',
           ),
@@ -163,7 +163,7 @@ class AnamnesisPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AbelyTitle(
+          AbelyTitle(
             text: 'Faz uso contínuo de algum medicamento?',
           ),
           
@@ -221,7 +221,7 @@ class AnamnesisPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AbelyTitle(
+          AbelyTitle(
             text: 'Possui alguma condição crônica?',
             subtitle: 'Selecione todas que se aplicam',
           ),
@@ -309,7 +309,7 @@ class AnamnesisPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AbelyTitle(
+          AbelyTitle(
             text: 'Já realizou alguma cirurgia?',
           ),
           
@@ -367,7 +367,7 @@ class AnamnesisPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AbelyTitle(
+          AbelyTitle(
             text: 'Pratica atividade física regularmente?',
           ),
           
@@ -420,7 +420,7 @@ class AnamnesisPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AbelyTitle(
+          AbelyTitle(
             text: 'Como você avalia sua saúde mental?',
           ),
           

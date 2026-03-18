@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Checkbox padronizado do aplicativo.
 ///
@@ -28,7 +29,7 @@ class AbelyCheckbox extends StatelessWidget {
     return GestureDetector(
       onTap: () => onChanged(!value),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.sm / 1.5),
         child: Row(
           children: [
             Checkbox(
@@ -37,10 +38,10 @@ class AbelyCheckbox extends StatelessWidget {
               activeColor: Get.theme.colorScheme.primary,
               materialTapTargetSize: MaterialTapTargetSize.padded,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
+                borderRadius: BorderRadius.circular(AppRadius.small * 1.5),
               ),
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
                 label,

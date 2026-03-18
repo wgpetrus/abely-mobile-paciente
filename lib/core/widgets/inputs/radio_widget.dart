@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Radio button padronizado do aplicativo.
 ///
@@ -40,7 +41,7 @@ class AbelyRadio<T> extends StatelessWidget {
     return GestureDetector(
       onTap: () => onChanged(value),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.md),
         child: Row(
           children: [
             Radio<T>(
@@ -50,7 +51,7 @@ class AbelyRadio<T> extends StatelessWidget {
               activeColor: Get.theme.colorScheme.primary,
               materialTapTargetSize: MaterialTapTargetSize.padded,
             ),
-            const SizedBox(width: 8),
+            SizedBox(width: AppSpacing.sm),
             Expanded(
               child: Text(
                 label,

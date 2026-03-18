@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Dropdown padronizado do aplicativo.
 ///
@@ -47,31 +48,31 @@ class AbelyDropdown<T> extends StatelessWidget {
         labelText: isRequired && label != null ? '$label *' : label,
         hintText: hint,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
             width: 1.5,
           ),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.primary,
             width: 2,
           ),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.error,
             width: 1.5,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
             color: Get.theme.colorScheme.error,
             width: 2,
@@ -85,7 +86,7 @@ class AbelyDropdown<T> extends StatelessWidget {
         ),
       ),
       dropdownColor: Get.theme.colorScheme.surface,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppRadius.medium),
       icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 24),
     );
   }

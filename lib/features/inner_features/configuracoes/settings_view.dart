@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/lists/listtile_widget.dart';
@@ -7,7 +7,7 @@ import 'package:abely/core/widgets/scaffold/divider_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/features/inner_features/configuracoes/settings_controller.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 /// Tela de configurações do aplicativo.
 class SettingsView extends StatelessWidget {
@@ -57,11 +57,11 @@ class SettingsView extends StatelessWidget {
             title: 'Idioma',
             subtitle: 'Português (Brasil)',
             leading: Icon(
-              FontAwesomeIcons.language,
+              FluentIcons.local_language_24_regular,
               color: Get.theme.colorScheme.primary,
             ),
             trailing: Icon(
-              FontAwesomeIcons.chevronRight,
+              FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
             onTap: controller.navegarParaIdioma,
@@ -73,11 +73,11 @@ class SettingsView extends StatelessWidget {
             title: 'Tema',
             subtitle: 'Claro',
             leading: Icon(
-              FontAwesomeIcons.palette,
+              FluentIcons.color_24_regular,
               color: Get.theme.colorScheme.primary,
             ),
             trailing: Icon(
-              FontAwesomeIcons.chevronRight,
+              FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
             onTap: controller.navegarParaTema,
@@ -96,11 +96,11 @@ class SettingsView extends StatelessWidget {
             title: 'Privacidade',
             subtitle: 'Gerencie suas preferências de privacidade',
             leading: Icon(
-              FontAwesomeIcons.lock,
+              FluentIcons.lock_closed_24_regular,
               color: Get.theme.colorScheme.primary,
             ),
             trailing: Icon(
-              FontAwesomeIcons.chevronRight,
+              FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
             onTap: controller.navegarParaPrivacidade,

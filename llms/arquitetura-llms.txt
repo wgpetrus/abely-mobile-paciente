@@ -73,7 +73,7 @@ OBS: Avaliar sempre o contexto para decidir se é uma boa decisão.
 - Usar o package `flutter_dotenv` para carregar variáveis.
 - Estrutura do `.env`:
   ```
-  FIREBASE_API_KEY=sua_chave_aqui
+  BACKEND_API_KEY=sua_chave_aqui
   API_BASE_URL=https://api.exemplo.com
   ```
 - Acessar variáveis via `dotenv.env['NOME_VARIAVEL']`.
@@ -186,7 +186,7 @@ Responsabilidades por camada
 Views
 - Renderizar UI.
 - Disparar ações do controller.
-- Não acessar Firebase/API diretamente.
+- Não acessar Backend/API diretamente.
 - Não conter regra de negócio pesada.
 - Não conter regra final de validação (somente `on_submit` no controller).
 - **Dialogs, sheets, snackbars e widgets de UI devem ser implementados/chamados na view, nunca no controller.**
@@ -223,7 +223,7 @@ O que é proibido (exemplo)
 - Controller exibir `Get.dialog()`, `Get.bottomSheet()`, `Get.snackbar()` ou qualquer componente de UI. Use callbacks/estados e deixe a view apresentar.
 
 Repositories (base no `perfil` e `auth`)
-- Centralizar integração com Firebase/Auth/API externa.
+- Centralizar integração com Backend/Auth/API externa.
 - Expor métodos focados por ação (carregar, salvar, autenticar, etc).
 - Receber/devolver dados preparados para model/controller.
 - Tratar fallback local quando fizer sentido; caso contrário propagar erro.

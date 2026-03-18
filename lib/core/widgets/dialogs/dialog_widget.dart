@@ -80,7 +80,7 @@ class AbelyDialog extends StatelessWidget {
       message: message,
       confirmText: confirmText ?? 'OK',
       icon: Icons.info_outline,
-      iconColor: Get.theme.semanticColors.warning,
+      iconColor: Get.theme.warning,
     );
   }
 
@@ -97,8 +97,8 @@ class AbelyDialog extends StatelessWidget {
       message: message,
       confirmText: confirmText ?? 'OK',
       icon: Icons.check_circle_outline,
-      iconColor: Get.theme.semanticColors.success,
-      titleColor: Get.theme.semanticColors.success,
+      iconColor: Get.theme.success,
+      titleColor: Get.theme.success,
     );
   }
 
@@ -115,8 +115,8 @@ class AbelyDialog extends StatelessWidget {
       message: message,
       confirmText: confirmText ?? 'OK',
       icon: Icons.error_outline,
-      iconColor: Get.theme.semanticColors.error,
-      titleColor: Get.theme.semanticColors.error,
+      iconColor: Get.theme.error,
+      titleColor: Get.theme.error,
     );
   }
 
@@ -134,16 +134,16 @@ class AbelyDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.large),
       ),
-      contentPadding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
-      actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      contentPadding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg / 1.2, AppSpacing.lg, AppSpacing.md),
+      actionsPadding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
       title: icon != null
           ? Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 Container(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   decoration: BoxDecoration(
                     color: (iconColor ?? Get.theme.colorScheme.primary).withValues(alpha: 0.1),
                     shape: BoxShape.circle,
@@ -154,7 +154,7 @@ class AbelyDialog extends StatelessWidget {
                     color: iconColor ?? Get.theme.colorScheme.primary,
                   ),
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 if (title != null)
                   Text(
                     title!,
@@ -195,9 +195,9 @@ class AbelyDialog extends StatelessWidget {
               Navigator.of(context).pop(false);
             },
             style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg / 1.2, vertical: AppSpacing.md),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.medium),
               ),
             ),
             child: Text(
@@ -219,10 +219,10 @@ class AbelyDialog extends StatelessWidget {
             },
             style: FilledButton.styleFrom(
               backgroundColor: iconColor ?? Get.theme.colorScheme.primary,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
               elevation: 0,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppRadius.medium),
               ),
             ),
             child: Text(

@@ -1,4 +1,4 @@
-import 'package:abely/core/mocks/mock_data.dart';
+﻿import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/core/widgets/buttons/iconbutton_widget.dart';
 import 'package:abely/core/widgets/cards/doctor_widget.dart';
 import 'package:abely/core/widgets/dialogs/bottomsheet_widget.dart';
@@ -11,7 +11,7 @@ import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
 import 'package:abely/features/inner_features/home/tabs/profissionais_controller.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 
@@ -53,7 +53,7 @@ class ProfissionaisTab extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   AbelyIconButton.outlined(
-                    icon: FontAwesomeIcons.sliders,
+                    icon: FluentIcons.options_24_regular,
                     onPressed: () => _abrirFiltros(context, controller),
                   ),
                 ],
@@ -66,7 +66,7 @@ class ProfissionaisTab extends StatelessWidget {
             Expanded(
               child: controller.medicosExibidos.isEmpty
                   ? AbelyEmptyState(
-                      icon: FontAwesomeIcons.userDoctor,
+                      icon: FluentIcons.doctor_24_regular,
                       message: 'Nenhum médico encontrado',
                       actionText: 'Limpar filtros',
                       onActionTap: controller.limparFiltros,
@@ -124,8 +124,8 @@ class ProfissionaisTab extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         IconButton(
-          icon: const Icon(FontAwesomeIcons.bell),
-          color: Get.theme.semanticColors.white,
+          icon: const Icon(FluentIcons.alert_24_regular),
+          color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificationsView()),
         ),
         if (contagemNaoLidas > 0)
@@ -145,7 +145,7 @@ class ProfissionaisTab extends StatelessWidget {
               child: Text(
                 contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
-                  color: Get.theme.semanticColors.white,
+                  color: Get.theme.colorScheme.onError,
                   fontSize: 10,
                   fontWeight: FontWeight.bold,
                 ),

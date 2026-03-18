@@ -1,75 +1,55 @@
 import 'package:flutter/material.dart';
 
 /// Tema principal do aplicativo Abely.
-///
-/// Define cores, tipografia e configurações visuais seguindo Material Design 3.
 class AppTheme {
-  /// Cor primária do aplicativo.
-  static const Color primary = Color(0xFF0A5F5F);
-
-  /// Cor secundária do aplicativo.
-  static const Color secondary = Color(0xFF0066CC);
-
-  /// Cor de fundo do aplicativo.
-  static const Color background = Color(0xFFF8FAFB);
-
-  /// Tema claro do aplicativo.
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Poppins',
-      colorScheme: ColorScheme.light(
-        primary: primary,
-        onPrimary: Colors.white,
-        primaryContainer: primary.withValues(alpha: 0.15),
-        onPrimaryContainer: primary,
-        secondary: secondary,
-        onSecondary: Colors.white,
-        secondaryContainer: secondary.withValues(alpha: 0.15),
-        onSecondaryContainer: secondary,
-        surface: background,
-        onSurface: Colors.black87,
-        surfaceContainerHighest: Colors.grey.shade200,
-        onSurfaceVariant: Colors.grey.shade600,
-        outline: Colors.grey.shade400,
-        error: const Color(0xFFEF4444),
-        onError: Colors.white,
+      fontFamily: 'Figtree',
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        brightness: Brightness.light,
+        primary: AppColors.primary,
+        surface: AppColors.surfaceLight,
+        error: AppColors.error,
       ),
-      scaffoldBackgroundColor: background,
-      textTheme: _textTheme,
+      scaffoldBackgroundColor: AppColors.backgroundLight,
+      textTheme: _lightTextTheme,
       appBarTheme: AppBarTheme(
-        backgroundColor: primary,
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         elevation: 0,
         centerTitle: true,
         titleTextStyle: const TextStyle(
-          fontFamily: 'Poppins',
+          fontFamily: 'Figtree',
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: Colors.white,
         ),
       ),
-      cardTheme: const CardThemeData(
+      cardTheme: CardThemeData(
         elevation: 2,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
         filled: true,
-        fillColor: Colors.white,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.medium),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.md,
+          ),
           textStyle: const TextStyle(
-            fontFamily: 'Poppins',
+            fontFamily: 'Figtree',
             fontSize: 16,
             fontWeight: FontWeight.w500,
           ),
@@ -78,195 +58,223 @@ class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppRadius.medium),
           ),
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.md,
+          ),
           textStyle: const TextStyle(
-            fontFamily: 'Poppins',
+            fontFamily: 'Figtree',
             fontSize: 16,
             fontWeight: FontWeight.w500,
           ),
         ),
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
-        backgroundColor: secondary,
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
       ),
     );
   }
 
-  /// Escala tipográfica do aplicativo.
-  static const TextTheme _textTheme = TextTheme(
-    displayLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 32,
-      fontWeight: FontWeight.bold,
-      color: primary,
-    ),
-    displayMedium: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 28,
-      fontWeight: FontWeight.bold,
-      color: primary,
-    ),
-    displaySmall: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 24,
-      fontWeight: FontWeight.bold,
-      color: primary,
-    ),
-    headlineLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 22,
-      fontWeight: FontWeight.w600,
-      color: primary,
-    ),
-    headlineMedium: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 20,
-      fontWeight: FontWeight.w600,
-      color: primary,
-    ),
-    headlineSmall: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 18,
-      fontWeight: FontWeight.w600,
-      color: primary,
-    ),
-    titleLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 16,
-      fontWeight: FontWeight.w600,
-      color: primary,
-    ),
-    titleMedium: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-      color: primary,
-    ),
-    titleSmall: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 12,
-      fontWeight: FontWeight.w500,
-      color: primary,
-    ),
-    bodyLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 16,
-      fontWeight: FontWeight.normal,
-      color: Colors.black87,
-    ),
-    bodyMedium: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 14,
-      fontWeight: FontWeight.normal,
-      color: Colors.black87,
-    ),
-    bodySmall: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 12,
-      fontWeight: FontWeight.normal,
-      color: Colors.black87,
-    ),
-    labelLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-      color: primary,
-    ),
-    labelMedium: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 12,
-      fontWeight: FontWeight.w500,
-      color: primary,
-    ),
-    labelSmall: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 10,
-      fontWeight: FontWeight.w500,
-      color: primary,
-    ),
+  static ThemeData get darkTheme {
+    return ThemeData(
+      useMaterial3: true,
+      fontFamily: 'Figtree',
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: AppColors.primary,
+        brightness: Brightness.dark,
+        primary: AppColors.primary,
+        surface: AppColors.surfaceDark,
+        error: AppColors.error,
+      ),
+      scaffoldBackgroundColor: AppColors.backgroundDark,
+      textTheme: _darkTextTheme,
+      appBarTheme: AppBarTheme(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: const TextStyle(
+          fontFamily: 'Figtree',
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+          color: Colors.white,
+        ),
+      ),
+      cardTheme: CardThemeData(
+        elevation: 2,
+        color: AppColors.surfaceDark,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.medium),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.medium),
+        ),
+        filled: true,
+        fillColor: AppColors.surfaceDark,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.medium),
+          ),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.md,
+          ),
+          textStyle: const TextStyle(
+            fontFamily: 'Figtree',
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.medium),
+          ),
+          padding: EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.md,
+          ),
+          textStyle: const TextStyle(
+            fontFamily: 'Figtree',
+            fontSize: 16,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+      ),
+    );
+  }
+
+  static const TextTheme _lightTextTheme = TextTheme(
+    displayLarge: TextStyle(fontFamily: 'Figtree', fontSize: 57, fontWeight: FontWeight.w400),
+    displayMedium: TextStyle(fontFamily: 'Figtree', fontSize: 45, fontWeight: FontWeight.w400),
+    displaySmall: TextStyle(fontFamily: 'Figtree', fontSize: 36, fontWeight: FontWeight.w400),
+    headlineLarge: TextStyle(fontFamily: 'Figtree', fontSize: 32, fontWeight: FontWeight.w400),
+    headlineMedium: TextStyle(fontFamily: 'Figtree', fontSize: 28, fontWeight: FontWeight.w400),
+    headlineSmall: TextStyle(fontFamily: 'Figtree', fontSize: 24, fontWeight: FontWeight.w400),
+    titleLarge: TextStyle(fontFamily: 'Figtree', fontSize: 22, fontWeight: FontWeight.w500),
+    titleMedium: TextStyle(fontFamily: 'Figtree', fontSize: 16, fontWeight: FontWeight.w500),
+    titleSmall: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w500),
+    bodyLarge: TextStyle(fontFamily: 'Figtree', fontSize: 16, fontWeight: FontWeight.w400),
+    bodyMedium: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w400),
+    bodySmall: TextStyle(fontFamily: 'Figtree', fontSize: 12, fontWeight: FontWeight.w400),
+    labelLarge: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w500),
+    labelMedium: TextStyle(fontFamily: 'Figtree', fontSize: 12, fontWeight: FontWeight.w500),
+    labelSmall: TextStyle(fontFamily: 'Figtree', fontSize: 11, fontWeight: FontWeight.w500),
+  );
+
+  static const TextTheme _darkTextTheme = TextTheme(
+    displayLarge: TextStyle(fontFamily: 'Figtree', fontSize: 57, fontWeight: FontWeight.w400),
+    displayMedium: TextStyle(fontFamily: 'Figtree', fontSize: 45, fontWeight: FontWeight.w400),
+    displaySmall: TextStyle(fontFamily: 'Figtree', fontSize: 36, fontWeight: FontWeight.w400),
+    headlineLarge: TextStyle(fontFamily: 'Figtree', fontSize: 32, fontWeight: FontWeight.w400),
+    headlineMedium: TextStyle(fontFamily: 'Figtree', fontSize: 28, fontWeight: FontWeight.w400),
+    headlineSmall: TextStyle(fontFamily: 'Figtree', fontSize: 24, fontWeight: FontWeight.w400),
+    titleLarge: TextStyle(fontFamily: 'Figtree', fontSize: 22, fontWeight: FontWeight.w500),
+    titleMedium: TextStyle(fontFamily: 'Figtree', fontSize: 16, fontWeight: FontWeight.w500),
+    titleSmall: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w500),
+    bodyLarge: TextStyle(fontFamily: 'Figtree', fontSize: 16, fontWeight: FontWeight.w400),
+    bodyMedium: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w400),
+    bodySmall: TextStyle(fontFamily: 'Figtree', fontSize: 12, fontWeight: FontWeight.w400),
+    labelLarge: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w500),
+    labelMedium: TextStyle(fontFamily: 'Figtree', fontSize: 12, fontWeight: FontWeight.w500),
+    labelSmall: TextStyle(fontFamily: 'Figtree', fontSize: 11, fontWeight: FontWeight.w500),
   );
 }
 
-/// Extensão para acessar cores do tema via Get.theme.colors
+/// Espaçamentos padronizados (escala 12/6/3).
+class AppSpacing {
+  static const double xs = 3.0;
+  static const double sm = 6.0;
+  static const double md = 12.0;
+  static const double lg = 24.0;
+  static const double xl = 36.0;
+  static const double xxl = 48.0;
+}
+
+/// Border radius padronizados.
+class AppRadius {
+  static const double small = 4.0;
+  static const double medium = 8.0;
+  static const double large = 16.0;
+  static const double circular = 999.0;
+}
+
+/// Paleta de cores do Figma.
+class AppColors {
+  // Cores de Marca
+  static const Color primary = Color(0xFFE73887);
+  static const Color primaryVariant1 = Color(0xFFB01686);
+  static const Color primaryVariant2 = Color(0xFF6E1F78);
+
+  // Cores de Superfície - Tema Claro
+  static const Color surfaceLight = Color(0xFFF6F7F9);
+  static const Color surfaceLight2 = Color(0xFFE6EAED);
+  static const Color surfaceLight3 = Color(0xFFD4D8E1);
+  static const Color backgroundLight = surfaceLight;
+
+  // Cores de Superfície - Tema Escuro
+  static const Color backgroundDark = Color(0xFF191B34);
+  static const Color surfaceDark = Color(0xFF31324E);
+
+  // Cores Complementares - Tema Claro (originais perfeitas)
+  static const Color info = Color(0xFF0965E0);
+  static const Color infoLight = Color(0xFF019EE3);
+  static const Color success = Color(0xFF00B07F);
+  static const Color error = Color(0xFFD8113C);
+  static const Color warning = Color(0xFFB8BE12);
+  static const Color warningDark = Color(0xFFFE901D);
+  static const Color highlight = Color(0xFFAB0AE4);
+
+  // Cores Complementares - Variações para Tema Escuro (melhor contraste)
+  static const Color infoDark = Color(0xFF4A9FFF);
+  static const Color infoLightDark = Color(0xFF3DB8F5);
+  static const Color successDark = Color(0xFF2DD4A8);
+  static const Color errorDark = Color(0xFFFF5C7C);
+  static const Color warningDarkMode = Color(0xFFD4DB3A);
+  static const Color warningDarkDark = Color(0xFFFFAA4D);
+  static const Color highlightDark = Color(0xFFC855F0);
+
+  // Cores de Texto (usar Get.theme.colorScheme ao invés dessas)
+  static const Color textOnPrimary = Color(0xFFFFFFFF);
+}
+
+/// Extensão para acessar ColorScheme via Get.theme.colors
 extension ThemeColors on ThemeData {
   ColorScheme get colors => colorScheme;
 }
 
-/// Extensão para acessar cores semânticas via Get.theme.semanticColors
+/// Extensão para acessar cores semânticas adaptadas ao tema
 extension SemanticColors on ThemeData {
-  /// Cores semânticas para estados e feedback.
-  AppSemanticColors get semanticColors => AppSemanticColors();
-}
-
-/// Cores semânticas do aplicativo.
-///
-/// Define cores para estados de sucesso, erro, aviso e informação,
-/// além de cores neutras para uso geral.
-class AppSemanticColors {
-  /// Cor de sucesso (verde).
-  final Color success = const Color(0xFF10B981);
-
-  /// Cor de erro (vermelho).
-  final Color error = const Color(0xFFEF4444);
-
-  /// Cor de aviso (laranja).
-  final Color warning = const Color(0xFFF59E0B);
-
-  /// Cor de informação (azul).
-  final Color info = const Color(0xFF3B82F6);
-
-  // Cores neutras
-  /// Branco puro.
-  final Color white = Colors.white;
-
-  /// Preto puro.
-  final Color black = Colors.black;
-
-  /// Transparente.
-  final Color transparent = Colors.transparent;
-
-  /// Cinza claro.
-  final Color greyLight = Colors.grey.shade300;
-
-  /// Cinza médio.
-  final Color greyMedium = Colors.grey.shade600;
-
-  /// Cinza escuro.
-  final Color greyDark = Colors.grey.shade700;
-
-  /// Preto com opacidade para sombras.
-  Color get shadowColor => Colors.black.withValues(alpha: 0.1);
-
-  /// Preto com opacidade para overlays.
-  Color get overlayColor => Colors.black.withValues(alpha: 0.3);
-
-  /// Âmbar para ratings.
-  final Color amber = const Color(0xFFFBBF24);
-
-  /// Cor de fundo para sucesso (verde claro).
-  final Color successBackground = const Color(0xFFD1FAE5);
-
-  /// Cor de texto para sucesso (verde escuro).
-  final Color successText = const Color(0xFF065F46);
-
-  /// Cor de fundo para erro (vermelho claro).
-  final Color errorBackground = const Color(0xFFFEE2E2);
-
-  /// Cor de texto para erro (vermelho escuro).
-  final Color errorText = const Color(0xFF991B1B);
-
-  /// Cor de fundo para aviso (laranja claro).
-  final Color warningBackground = const Color(0xFFFEF3C7);
-
-  /// Cor de texto para aviso (laranja escuro).
-  final Color warningText = const Color(0xFF92400E);
-
-  /// Cor de fundo para informação (azul claro).
-  final Color infoBackground = const Color(0xFFDBEAFE);
-
-  /// Cor de texto para informação (azul escuro).
-  final Color infoText = const Color(0xFF1E40AF);
+  /// Retorna a cor info apropriada para o tema atual
+  Color get info => brightness == Brightness.dark ? AppColors.infoDark : AppColors.info;
+  
+  /// Retorna a cor infoLight apropriada para o tema atual
+  Color get infoLight => brightness == Brightness.dark ? AppColors.infoLightDark : AppColors.infoLight;
+  
+  /// Retorna a cor success apropriada para o tema atual
+  Color get success => brightness == Brightness.dark ? AppColors.successDark : AppColors.success;
+  
+  /// Retorna a cor error apropriada para o tema atual
+  Color get error => brightness == Brightness.dark ? AppColors.errorDark : AppColors.error;
+  
+  /// Retorna a cor warning apropriada para o tema atual
+  Color get warning => brightness == Brightness.dark ? AppColors.warningDarkMode : AppColors.warning;
+  
+  /// Retorna a cor warningDark apropriada para o tema atual
+  Color get warningDark => brightness == Brightness.dark ? AppColors.warningDarkDark : AppColors.warningDark;
+  
+  /// Retorna a cor highlight apropriada para o tema atual
+  Color get highlight => brightness == Brightness.dark ? AppColors.highlightDark : AppColors.highlight;
 }

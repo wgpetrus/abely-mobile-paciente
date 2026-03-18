@@ -1,4 +1,4 @@
-import 'package:abely/app_theme.dart';
+﻿import 'package:abely/app_theme.dart';
 import 'package:abely/core/helpers/money_formatter.dart';
 import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/core/widgets/badge_widget.dart';
@@ -10,7 +10,7 @@ import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/features/inner_features/pagamentos/history/paymenthistory_controller.dart';
 import 'package:abely/features/inner_features/pagamentos/details/paymentdetails_view.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -38,7 +38,7 @@ class PaymentHistoryView extends StatelessWidget {
 
               if (controller.pagamentosExibidos.isEmpty) {
                 return AbelyEmptyState(
-                  icon: FontAwesomeIcons.receipt,
+                  icon: FluentIcons.receipt_24_regular,
                   message: 'Nenhum pagamento encontrado',
                 );
               }
@@ -162,7 +162,7 @@ class PaymentHistoryView extends StatelessWidget {
               
               // ícone de navegação
               Icon(
-                FontAwesomeIcons.chevronRight,
+                FluentIcons.chevron_right_24_regular,
                 size: 16,
                 color: Get.theme.colorScheme.onSurface.withOpacity(0.4),
               ),
@@ -180,24 +180,24 @@ class PaymentHistoryView extends StatelessWidget {
 
     switch (formaPagamento.toLowerCase()) {
       case 'pix':
-        icone = FontAwesomeIcons.qrcode;
+        icone = FluentIcons.qr_code_24_regular;
         cor = Get.theme.colorScheme.secondary;
         break;
       case 'cartão de crédito':
       case 'cartão de débito':
-        icone = FontAwesomeIcons.creditCard;
+        icone = FluentIcons.payment_24_regular;
         cor = Get.theme.colorScheme.primary;
         break;
       case 'boleto':
-        icone = FontAwesomeIcons.barcode;
+        icone = FluentIcons.scan_24_regular;
         cor = Get.theme.colorScheme.tertiary;
         break;
       case 'pagar na clínica':
-        icone = FontAwesomeIcons.moneyBill;
-        cor = Get.theme.semanticColors.success;
+        icone = FluentIcons.money_24_regular;
+        cor = Get.theme.success;
         break;
       default:
-        icone = FontAwesomeIcons.circleDollarToSlot;
+        icone = FluentIcons.money_24_regular;
         cor = Get.theme.colorScheme.onSurface;
     }
 

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Componente de imagem padronizado com loading e tratamento de erro.
 ///
@@ -73,9 +74,9 @@ class AbelyImage extends StatelessWidget {
                   size: 40,
                   color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.3),
                 ),
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                   child: Text(
                     'Erro ao carregar imagem',
                     style: Get.textTheme.bodySmall?.copyWith(

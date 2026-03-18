@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Slot de horário selecionável para agendamento.
 ///
@@ -41,7 +42,7 @@ class AbelyTimeSlot extends StatelessWidget {
             color: _getBorderColor(),
             width: isSelected ? 2 : 1.5,
           ),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
         child: Center(
           child: Text(

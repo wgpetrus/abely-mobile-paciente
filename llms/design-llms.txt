@@ -25,8 +25,8 @@ Objetivo: manter consistência visual, previsibilidade e alinhamento total com `
 * Sempre usar:
   * `Get.theme.colors`
   * `Get.textTheme`
-  * `Get.isDarkMode` * NESSE PROJETO SÓ TEM TEMA CLARO, ENTÃO É DESNECESSÁRIO
-  * `Get.changeThme` * IGNORAR PELO MOTIVO ACIMA
+  * `Get.isDarkMode` (projeto agora suporta tema claro e escuro)
+  * `Get.changeTheme` (para alternar entre temas)
 
 3. A LLM nunca altera `app_theme.dart`
 
@@ -54,15 +54,22 @@ Se houver divergência:
 
 Padrões obrigatórios:
 
-* borderRadius: `12`
-* padding interno padrão de página: `12`
-* margin padrão: `12`
-* espaçamento entre widgets:
-  * 12
-  * 6
-  * 3
+* borderRadius:
+  * small: `4`
+  * medium: `8`
+  * large: `16`
+  * circular: `999` (elementos completamente circulares)
+* padding interno padrão de página: `12` (AppSpacing.md)
+* margin padrão: `12` (AppSpacing.md)
+* espaçamento entre widgets (usar AppSpacing):
+  * xs: `3`
+  * sm: `6`
+  * md: `12` (padrão)
+  * lg: `24`
+  * xl: `36`
+  * xxl: `48`
 
-Não usar valores fora dessa escala para mais ou para menos.
+Usar sempre as constantes AppRadius e AppSpacing definidas em `app_theme.dart`.
 
 ---
 
@@ -125,3 +132,16 @@ Se quiser, posso também:
 * Compactar ainda mais (versão ultra-minimalista para LLM),
 * Ou transformar isso em um “modo estrito” com regras bloqueantes explícitas,
 * Ou integrar esse guia diretamente ao checklist técnico final da arquitetura.
+
+
+# Checklist obrigatório (antes de finalizar código)
+
+* Nenhuma cor hardcoded?
+* Nenhum TextStyle hardcoded?
+* borderRadius usando AppRadius (small/medium/large)?
+* Espaçamentos usando AppSpacing (xs/sm/md/lg/xl/xxl)?
+* Está usando widget do core quando deveria?
+* Não utilizou Ink/InkWell?
+* Conferiu app_theme.dart?
+
+Se alguma resposta for "não", corrigir antes de finalizar.

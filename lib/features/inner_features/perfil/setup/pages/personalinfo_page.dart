@@ -30,7 +30,7 @@ class PersonalInfoPage extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const AbelyTitle(
+                AbelyTitle(
                   text: 'Informações Pessoais',
                   subtitle: 'Preencha seus dados para continuar',
                 ),
@@ -98,7 +98,7 @@ class PersonalInfoPage extends StatelessWidget {
                 AbelySpacer.xlarge(),
                 
                 // Endereço
-                const AbelyTitle(
+                AbelyTitle(
                   text: 'Endereço',
                 ),
                 

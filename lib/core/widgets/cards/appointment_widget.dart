@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import '../../../app_theme.dart';
+import 'package:abely/app_theme.dart';
 import '../media/avatar_widget.dart';
 import '../badge_widget.dart';
 
@@ -72,13 +72,13 @@ class AbelyAppointmentCard extends StatelessWidget {
       elevation: 6,
       shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.25),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.large),
       ),
       color: Get.theme.colorScheme.surface,
       child: GestureDetector(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -88,7 +88,7 @@ class AbelyAppointmentCard extends StatelessWidget {
                     imageUrl: doctorImageUrl,
                     name: doctorName,
                   ),
-                  const SizedBox(width: 12),
+                  SizedBox(width: AppSpacing.md),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,7 +102,7 @@ class AbelyAppointmentCard extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: 4),
+                        SizedBox(height: AppSpacing.sm / 1.5),
                         Text(
                           doctorSpecialty,
                           style: Get.textTheme.bodySmall?.copyWith(
@@ -116,16 +116,16 @@ class AbelyAppointmentCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(width: AppSpacing.sm),
                   _getStatusBadge(),
                 ],
               ),
-              const SizedBox(height: 16),
+              SizedBox(height: AppSpacing.md),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
                 decoration: BoxDecoration(
                   color: Get.theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.medium),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -135,7 +135,7 @@ class AbelyAppointmentCard extends StatelessWidget {
                       size: 18,
                       color: Get.theme.colorScheme.primary,
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: AppSpacing.sm),
                     Text(
                       dateFormatter.format(date),
                       style: Get.textTheme.bodyMedium?.copyWith(
@@ -143,13 +143,13 @@ class AbelyAppointmentCard extends StatelessWidget {
                         fontSize: 14,
                       ),
                     ),
-                    const SizedBox(width: 16),
+                    SizedBox(width: AppSpacing.md),
                     Icon(
                       Icons.access_time_rounded,
                       size: 18,
                       color: Get.theme.colorScheme.primary,
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: AppSpacing.sm),
                     Text(
                       time,
                       style: Get.textTheme.bodyMedium?.copyWith(
@@ -162,7 +162,7 @@ class AbelyAppointmentCard extends StatelessWidget {
               ),
               if (status.toLowerCase() == 'agendado' &&
                   (onCancelTap != null || onRescheduleTap != null)) ...[
-                const SizedBox(height: 12),
+                SizedBox(height: AppSpacing.md),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -170,7 +170,7 @@ class AbelyAppointmentCard extends StatelessWidget {
                       TextButton(
                         onPressed: onRescheduleTap,
                         style: TextButton.styleFrom(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
                         ),
                         child: const Text('Reagendar'),
                       ),
@@ -178,8 +178,8 @@ class AbelyAppointmentCard extends StatelessWidget {
                       TextButton(
                         onPressed: onCancelTap,
                         style: TextButton.styleFrom(
-                          foregroundColor: Get.theme.semanticColors.error,
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                          foregroundColor: Get.theme.error,
+                          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
                         ),
                         child: const Text('Cancelar'),
                       ),

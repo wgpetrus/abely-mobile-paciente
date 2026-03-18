@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Chip de filtro padronizado.
 ///
@@ -66,7 +67,7 @@ class AbelyChip extends StatelessWidget {
         letterSpacing: 0.2,
       ),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.medium),
         side: BorderSide(
           color: isSelected
               ? Get.theme.colorScheme.primary
@@ -74,7 +75,7 @@ class AbelyChip extends StatelessWidget {
           width: isSelected ? 1.5 : 1,
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.sm),
       elevation: isSelected ? 2 : 0,
       shadowColor: isSelected 
           ? Get.theme.colorScheme.primary.withValues(alpha: 0.3)

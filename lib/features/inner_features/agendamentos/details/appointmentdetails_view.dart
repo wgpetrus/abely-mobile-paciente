@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:intl/intl.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
@@ -24,7 +24,6 @@ class AppointmentDetailsView extends StatelessWidget {
     final controller = Get.put(AppointmentDetailsController());
 
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.surface,
       appBar: AbelyAppBar.simple(
         title: 'Detalhes do Agendamento',
         showBackButton: true,
@@ -43,7 +42,7 @@ class AppointmentDetailsView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Icon(
-                  FontAwesomeIcons.calendarXmark,
+                  FluentIcons.calendar_cancel_24_regular,
                   size: 64,
                   color: Get.theme.colorScheme.outline,
                 ),
@@ -117,17 +116,17 @@ class AppointmentDetailsView extends StatelessWidget {
       case 'agendado':
         return AbelyBadge.info(
           text: 'Agendado',
-          icon: FontAwesomeIcons.clock,
+          icon: FluentIcons.clock_24_regular,
         );
       case 'concluido':
         return AbelyBadge.success(
           text: 'Concluído',
-          icon: FontAwesomeIcons.check,
+          icon: FluentIcons.checkmark_24_regular,
         );
       case 'cancelado':
         return AbelyBadge.error(
           text: 'Cancelado',
-          icon: FontAwesomeIcons.xmark,
+          icon: FluentIcons.dismiss_24_regular,
         );
       default:
         return AbelyBadge.info(text: status);
@@ -179,7 +178,7 @@ class AppointmentDetailsView extends StatelessWidget {
             title: 'Data',
             subtitle: data,
             leading: Icon(
-              FontAwesomeIcons.calendar,
+              FluentIcons.calendar_24_regular,
               color: Get.theme.colorScheme.primary,
             ),
           ),
@@ -187,7 +186,7 @@ class AppointmentDetailsView extends StatelessWidget {
             title: 'Horário',
             subtitle: agendamento['horario'],
             leading: Icon(
-              FontAwesomeIcons.clock,
+              FluentIcons.clock_24_regular,
               color: Get.theme.colorScheme.primary,
             ),
           ),
@@ -196,7 +195,7 @@ class AppointmentDetailsView extends StatelessWidget {
               title: 'Tipo',
               subtitle: agendamento['tipo'],
               leading: Icon(
-                FontAwesomeIcons.notesMedical,
+                FluentIcons.clipboard_pulse_24_regular,
                 color: Get.theme.colorScheme.primary,
               ),
             ),
@@ -205,7 +204,7 @@ class AppointmentDetailsView extends StatelessWidget {
               title: 'Valor',
               subtitle: 'R\$ ${agendamento['valor'].toStringAsFixed(2)}',
               leading: Icon(
-                FontAwesomeIcons.moneyBill,
+                FluentIcons.money_24_regular,
                 color: Get.theme.colorScheme.primary,
               ),
             ),
@@ -214,7 +213,7 @@ class AppointmentDetailsView extends StatelessWidget {
               title: 'Forma de Pagamento',
               subtitle: agendamento['formaPagamento'],
               leading: Icon(
-                FontAwesomeIcons.creditCard,
+                FluentIcons.payment_24_regular,
                 color: Get.theme.colorScheme.primary,
               ),
             ),

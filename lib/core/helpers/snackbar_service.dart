@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/app_theme.dart';
 
 /// Serviço centralizado para exibição de snackbars no aplicativo.
@@ -25,11 +25,11 @@ class SnackbarService {
       'Sucesso',
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Get.theme.semanticColors.success,
-      colorText: Colors.white,
-      icon: const FaIcon(
-        FontAwesomeIcons.circleCheck,
-        color: Colors.white,
+      backgroundColor: Get.theme.success,
+      colorText: AppColors.textOnPrimary,
+      icon: Icon(
+        FluentIcons.checkmark_circle_24_filled,
+        color: AppColors.textOnPrimary,
       ),
       margin: const EdgeInsets.all(12),
       borderRadius: 12,
@@ -46,11 +46,11 @@ class SnackbarService {
       'Erro',
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Get.theme.semanticColors.error,
-      colorText: Colors.white,
-      icon: const FaIcon(
-        FontAwesomeIcons.circleXmark,
-        color: Colors.white,
+      backgroundColor: Get.theme.error,
+      colorText: AppColors.textOnPrimary,
+      icon: Icon(
+        FluentIcons.dismiss_circle_24_filled,
+        color: AppColors.textOnPrimary,
       ),
       margin: const EdgeInsets.all(12),
       borderRadius: 12,
@@ -67,11 +67,11 @@ class SnackbarService {
       'Informação',
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Get.theme.semanticColors.info,
-      colorText: Colors.white,
-      icon: const FaIcon(
-        FontAwesomeIcons.circleInfo,
-        color: Colors.white,
+      backgroundColor: Get.theme.info,
+      colorText: AppColors.textOnPrimary,
+      icon: Icon(
+        FluentIcons.info_24_regular,
+        color: AppColors.textOnPrimary,
       ),
       margin: const EdgeInsets.all(12),
       borderRadius: 12,
@@ -88,11 +88,11 @@ class SnackbarService {
       'Atenção',
       message,
       snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Get.theme.semanticColors.warning,
-      colorText: Colors.white,
-      icon: const FaIcon(
-        FontAwesomeIcons.triangleExclamation,
-        color: Colors.white,
+      backgroundColor: Get.theme.warning,
+      colorText: Colors.black,
+      icon: Icon(
+        FluentIcons.warning_24_filled,
+        color: Get.theme.colorScheme.onSurface,
       ),
       margin: const EdgeInsets.all(12),
       borderRadius: 12,

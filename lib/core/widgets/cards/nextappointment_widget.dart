@@ -50,7 +50,7 @@ class AbelyNextAppointmentCard extends StatelessWidget {
             Get.theme.colorScheme.secondary.withValues(alpha: 0.05),
           ],
         ),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.large),
         border: Border.all(
           color: Get.theme.colorScheme.primary.withValues(alpha: 0.1),
           width: 1,
@@ -59,7 +59,7 @@ class AbelyNextAppointmentCard extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -70,7 +70,7 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                       size: 20,
                       color: Get.theme.colorScheme.primary,
                     ),
-                    const SizedBox(width: 8),
+                    SizedBox(width: AppSpacing.sm),
                     Text(
                       'Próxima Consulta',
                       style: Get.textTheme.labelLarge?.copyWith(
@@ -81,14 +81,14 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 Row(
                   children: [
                     AbelyAvatar.medium(
                       imageUrl: doctorImageUrl,
                       name: doctorName,
                     ),
-                    const SizedBox(width: 12),
+                    SizedBox(width: AppSpacing.md),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -102,7 +102,7 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(height: 4),
+                          SizedBox(height: AppSpacing.sm / 1.5),
                           Text(
                             doctorSpecialty,
                             style: Get.textTheme.bodySmall?.copyWith(
@@ -118,13 +118,13 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                SizedBox(height: AppSpacing.md),
                 Container(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                      const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
                   decoration: BoxDecoration(
-                    color: Get.theme.semanticColors.white,
-                    borderRadius: BorderRadius.circular(12),
+                    color: Get.theme.colorScheme.surface,
+                    borderRadius: BorderRadius.circular(AppRadius.medium),
                     boxShadow: [
                       BoxShadow(
                         color: Get.theme.colorScheme.primary
@@ -141,7 +141,7 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                         size: 18,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: AppSpacing.sm),
                       Text(
                         dateFormatter.format(date),
                         style: Get.textTheme.bodyMedium?.copyWith(
@@ -149,13 +149,13 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                           fontSize: 14,
                         ),
                       ),
-                      const SizedBox(width: 16),
+                      SizedBox(width: AppSpacing.md),
                       Icon(
                         Icons.access_time_rounded,
                         size: 18,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      const SizedBox(width: 8),
+                      SizedBox(width: AppSpacing.sm),
                       Text(
                         time,
                         style: Get.textTheme.bodyMedium?.copyWith(

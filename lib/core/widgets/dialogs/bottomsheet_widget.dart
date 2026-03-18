@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
+import 'package:abely/app_theme.dart';
 
 /// Bottom sheet padronizado usando Wolt Modal Sheet.
 ///
@@ -135,12 +136,12 @@ class AbelyBottomSheet {
           ? IconButton(
               icon: const Icon(Icons.close_rounded, size: 24),
               onPressed: () => Navigator.of(context).pop(),
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(AppSpacing.sm),
             )
           : null,
       child: Container(
         height: height,
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xxl / 1.5),
         child: child,
       ),
     );
@@ -168,11 +169,11 @@ class AbelyBottomSheet {
           ? IconButton(
               icon: const Icon(Icons.close_rounded, size: 24),
               onPressed: () => Navigator.of(context).pop(),
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(AppSpacing.sm),
             )
           : null,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xxl / 1.5),
         child: ListView.separated(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -209,11 +210,11 @@ class AbelyBottomSheet {
           ? IconButton(
               icon: const Icon(Icons.close_rounded, size: 24),
               onPressed: () => Navigator.of(context).pop(),
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(AppSpacing.sm),
             )
           : null,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
+        padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.md, AppSpacing.md, AppSpacing.xxl / 1.5),
         child: SingleChildScrollView(
           child: form,
         ),

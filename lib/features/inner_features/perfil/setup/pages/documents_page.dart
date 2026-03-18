@@ -27,7 +27,7 @@ class DocumentsPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AbelyTitle(
+              AbelyTitle(
                 text: 'Documentos',
                 subtitle: 'Envie fotos do seu documento de identidade',
               ),

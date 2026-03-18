@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Container padronizado com configurações de tema.
 ///
-/// Aplica borderRadius de 12px por padrão e usa cores do tema.
+/// Aplica borderRadius médio (8px) por padrão e usa cores do tema.
 ///
 /// Exemplo de uso:
 /// ```dart
 /// AbelyContainer(
-///   padding: EdgeInsets.all(12),
+///   padding: EdgeInsets.all(AppSpacing.md),
 ///   hasShadow: true,
 ///   child: Text('Conteúdo'),
 /// )
@@ -33,18 +34,24 @@ class AbelyContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // No tema escuro, usa cor transparente para manter o fundo igual à tela
+    // No tema claro, usa surface (que é igual ao background)
+    final defaultColor = Get.isDarkMode 
+        ? Colors.transparent 
+        : Get.theme.colorScheme.surface;
+
     return Container(
       padding: padding,
       decoration: BoxDecoration(
-        color: color ?? Get.theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(borderRadius ?? 16),
+        color: color ?? defaultColor,
+        borderRadius: BorderRadius.circular(borderRadius ?? AppRadius.large),
         border: border,
         boxShadow: hasShadow
             ? [
                 BoxShadow(
                   color: Get.theme.colorScheme.shadow.withValues(alpha: 0.15),
-                  blurRadius: 12,
-                  offset: const Offset(0, 4),
+                  blurRadius: AppSpacing.md,
+                  offset: Offset(0, AppSpacing.sm / 1.5),
                   spreadRadius: 0,
                 ),
               ]

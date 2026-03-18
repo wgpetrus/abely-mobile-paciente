@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/container_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
@@ -85,23 +85,23 @@ class PaymentDetailsView extends StatelessWidget {
 
     switch (status) {
       case 'pago':
-        statusIcon = FontAwesomeIcons.circleCheck;
+        statusIcon = FluentIcons.checkmark_circle_24_filled;
         statusColor = Get.theme.colorScheme.primary;
         badge = AbelyBadge.success(text: 'Pago');
         break;
       case 'pendente':
-        statusIcon = FontAwesomeIcons.clock;
-        statusColor = Get.theme.semanticColors.warning;
+        statusIcon = FluentIcons.clock_24_regular;
+        statusColor = Get.theme.warning;
         badge = AbelyBadge.warning(text: 'Pendente');
         break;
       case 'cancelado':
-        statusIcon = FontAwesomeIcons.circleXmark;
-        statusColor = Get.theme.semanticColors.error;
+        statusIcon = FluentIcons.dismiss_circle_24_filled;
+        statusColor = Get.theme.error;
         badge = AbelyBadge.error(text: 'Cancelado');
         break;
       default:
-        statusIcon = FontAwesomeIcons.circle;
-        statusColor = Get.theme.semanticColors.greyMedium;
+        statusIcon = FluentIcons.circle_24_regular;
+        statusColor = Get.theme.colorScheme.onSurface.withValues(alpha: 0.6);
         badge = AbelyBadge.info(text: status);
     }
 
@@ -139,7 +139,7 @@ class PaymentDetailsView extends StatelessWidget {
             Text(
               'Valor Total',
               style: Get.textTheme.bodySmall?.copyWith(
-                color: Get.theme.semanticColors.greyMedium,
+                color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
                 letterSpacing: 0.5,
               ),
             ),
@@ -198,7 +198,7 @@ class PaymentDetailsView extends StatelessWidget {
                     Text(
                       medico['especialidade'] as String,
                       style: Get.textTheme.bodyMedium?.copyWith(
-                        color: Get.theme.semanticColors.greyMedium,
+                        color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
                     ),
                     if (agendamento != null) ...[
@@ -242,18 +242,18 @@ class PaymentDetailsView extends StatelessWidget {
                 AbelyListTile(
                   title: 'Data do Pagamento',
                   subtitle: _formatDate(dataPagamento),
-                  leading: const Icon(FontAwesomeIcons.calendar),
+                  leading: const Icon(FluentIcons.calendar_24_regular),
                 ),
               if (numeroTransacao != null)
                 AbelyListTile(
                   title: 'Número da Transação',
                   subtitle: numeroTransacao,
-                  leading: const Icon(FontAwesomeIcons.hashtag),
+                  leading: const Icon(FluentIcons.number_symbol_24_regular),
                 ),
               AbelyListTile(
                 title: 'Status',
                 subtitle: status,
-                leading: const Icon(FontAwesomeIcons.circleInfo),
+                leading: const Icon(FluentIcons.info_24_regular),
               ),
             ],
           ),
@@ -312,7 +312,7 @@ class PaymentDetailsView extends StatelessWidget {
           style: Get.textTheme.bodyMedium?.copyWith(
             fontWeight: isTotal ? FontWeight.bold : FontWeight.normal,
             color: isDiscount
-                ? Get.theme.semanticColors.success
+                ? Get.theme.success
                 : isTotal
                     ? Get.theme.colorScheme.primary
                     : null,
@@ -367,16 +367,16 @@ class PaymentDetailsView extends StatelessWidget {
   IconData _getPaymentIcon(String formaPagamento) {
     switch (formaPagamento.toLowerCase()) {
       case 'pix':
-        return FontAwesomeIcons.qrcode;
+        return FluentIcons.qr_code_24_regular;
       case 'cartão de crédito':
       case 'cartão de débito':
-        return FontAwesomeIcons.creditCard;
+        return FluentIcons.payment_24_regular;
       case 'boleto':
-        return FontAwesomeIcons.barcode;
+        return FluentIcons.scan_24_regular;
       case 'pagar na clínica':
-        return FontAwesomeIcons.moneyBill;
+        return FluentIcons.money_24_regular;
       default:
-        return FontAwesomeIcons.wallet;
+        return FluentIcons.wallet_24_regular;
     }
   }
 

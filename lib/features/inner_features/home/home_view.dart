@@ -1,4 +1,4 @@
-import 'package:abely/core/widgets/navigation/bottomnav_widget.dart';
+﻿import 'package:abely/core/widgets/navigation/bottomnav_widget.dart';
 import 'package:abely/features/inner_features/home/home_binding.dart';
 import 'package:abely/features/inner_features/home/home_controller.dart';
 import 'package:abely/features/inner_features/home/tabs/agendamentos_tab.dart';
@@ -7,7 +7,7 @@ import 'package:abely/features/inner_features/home/tabs/inicio_tab.dart';
 import 'package:abely/features/inner_features/home/tabs/profissionais_tab.dart';
 import 'package:abely/features/inner_features/home/tabs/perfil_tab.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 
 /// Tela principal do aplicativo com navegação por abas.
@@ -45,23 +45,23 @@ class HomeView extends StatelessWidget {
           currentIndex: controller.indiceAtual.value,
           items: [
             NavigationItem(
-              icon: FontAwesomeIcons.house,
+              icon: FluentIcons.home_24_regular,
               label: 'Início',
             ),
             NavigationItem(
-              icon: FontAwesomeIcons.userDoctor,
+              icon: FluentIcons.doctor_24_regular,
               label: 'Profissionais',
             ),
             NavigationItem(
-              icon: FontAwesomeIcons.calendar,
+              icon: FluentIcons.calendar_24_regular,
               label: 'Agendamentos',
             ),
             NavigationItem(
-              icon: FontAwesomeIcons.heart,
+              icon: FluentIcons.heart_24_regular,
               label: 'Favoritos',
             ),
             NavigationItem(
-              icon: FontAwesomeIcons.user,
+              icon: FluentIcons.person_24_regular,
               label: 'Perfil',
             ),
           ],

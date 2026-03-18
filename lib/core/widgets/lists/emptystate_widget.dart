@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
+import 'package:abely/app_theme.dart';
 
 /// Estado vazio padronizado do aplicativo.
 ///
@@ -24,12 +25,12 @@ class AbelyEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: const EdgeInsets.all(AppSpacing.xxl / 1.5),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(AppSpacing.lg / 1.2),
               decoration: BoxDecoration(
                 color: Get.theme.colorScheme.primary.withValues(alpha: 0.08),
                 shape: BoxShape.circle,
@@ -40,7 +41,7 @@ class AbelyEmptyState extends StatelessWidget {
                 color: Get.theme.colorScheme.primary.withValues(alpha: 0.4),
               ),
             ),
-            const SizedBox(height: 24),
+            SizedBox(height: AppSpacing.lg),
             Text(
               message,
               textAlign: TextAlign.center,

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
@@ -98,7 +98,7 @@ class AppointmentRatingView extends StatelessWidget {
                 Text(
                   medico['especialidade'],
                   style: Get.textTheme.bodyMedium?.copyWith(
-                    color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                    color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -133,17 +133,17 @@ class AppointmentRatingView extends StatelessWidget {
                     margin: const EdgeInsets.symmetric(horizontal: 10),
                     decoration: BoxDecoration(
                       color: preenchida
-                          ? Get.theme.semanticColors.amber.withValues(alpha: 0.1)
-                          : Get.theme.semanticColors.transparent,
+                          ? Get.theme.warning.withValues(alpha: 0.1)
+                          : Get.theme.colorScheme.surface,
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Icon(
                       preenchida
-                          ? FontAwesomeIcons.solidStar
-                          : FontAwesomeIcons.star,
+                          ? FluentIcons.star_24_filled
+                          : FluentIcons.star_24_regular,
                       size: 36,
                       color: preenchida
-                          ? Get.theme.semanticColors.amber
+                          ? Get.theme.warning
                           : Get.theme.colorScheme.onSurface.withValues(alpha: 0.2),
                     ),
                   ),
@@ -192,7 +192,7 @@ class AppointmentRatingView extends StatelessWidget {
         Obx(() => Text(
               '${controller.comentarioLength.value}/500',
               style: Get.textTheme.bodySmall?.copyWith(
-                color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
+                color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
             )),
       ],
@@ -245,17 +245,17 @@ class AppointmentRatingView extends StatelessWidget {
                   margin: const EdgeInsets.symmetric(horizontal: 2),
                   decoration: BoxDecoration(
                     color: preenchida
-                        ? Get.theme.semanticColors.amber.withValues(alpha: 0.1)
-                        : Get.theme.semanticColors.transparent,
+                        ? Get.theme.warning.withValues(alpha: 0.1)
+                        : Get.theme.colorScheme.surface,
                     borderRadius: BorderRadius.circular(6),
                   ),
                   child: Icon(
                     preenchida
-                        ? FontAwesomeIcons.solidStar
-                        : FontAwesomeIcons.star,
+                        ? FluentIcons.star_24_filled
+                        : FluentIcons.star_24_regular,
                     size: 18,
                     color: preenchida
-                        ? Get.theme.semanticColors.amber
+                        ? Get.theme.warning
                         : Get.theme.colorScheme.onSurface.withValues(alpha: 0.2),
                   ),
                 ),

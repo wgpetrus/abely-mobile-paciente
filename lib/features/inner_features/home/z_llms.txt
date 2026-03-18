@@ -14,7 +14,7 @@ Fluxos principais:
 
 Dependências externas:
 - Mock data em lib/core/mocks/ (médicos, consultas, usuário, banners)
-- Futura integração com repositories e Firebase
+- Futura integração com repositories e Backend
 
 Restrições e decisões de arquitetura:
 - Bottom navigation com 5 abas fixas

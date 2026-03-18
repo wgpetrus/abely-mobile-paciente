@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/cards/card_widget.dart';
@@ -44,22 +44,22 @@ class ClinicMapView extends StatelessWidget {
                 height: 300,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Get.theme.semanticColors.greyLight,
+                  color: Get.theme.colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
-                      FontAwesomeIcons.map,
+                      FluentIcons.map_24_regular,
                       size: 48,
-                      color: Get.theme.semanticColors.greyMedium,
+                      color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.4),
                     ),
                     AbelySpacer.small(),
                     Text(
                       'Mapa será implementado em breve',
                       style: Get.textTheme.bodyMedium?.copyWith(
-                        color: Get.theme.semanticColors.greyMedium,
+                        color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
                     ),
                   ],
@@ -88,7 +88,7 @@ class ClinicMapView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(
-                          FontAwesomeIcons.locationDot,
+                          FluentIcons.location_24_regular,
                           size: 16,
                           color: Get.theme.colorScheme.primary,
                         ),
@@ -126,7 +126,7 @@ class ClinicMapView extends StatelessWidget {
                     Row(
                       children: [
                         Icon(
-                          FontAwesomeIcons.phone,
+                          FluentIcons.phone_24_regular,
                           size: 16,
                           color: Get.theme.colorScheme.primary,
                         ),
@@ -145,7 +145,7 @@ class ClinicMapView extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Icon(
-                          FontAwesomeIcons.clock,
+                          FluentIcons.clock_24_regular,
                           size: 16,
                           color: Get.theme.colorScheme.primary,
                         ),

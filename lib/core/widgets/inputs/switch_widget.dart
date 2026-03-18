@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
 
 /// Switch padronizado do aplicativo.
 ///
@@ -28,7 +29,7 @@ class AbelySwitch extends StatelessWidget {
     return GestureDetector(
       onTap: () => onChanged(!value),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm, horizontal: AppSpacing.md),
         child: Row(
           children: [
             Expanded(
@@ -39,7 +40,7 @@ class AbelySwitch extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 12),
+            SizedBox(width: AppSpacing.md),
             Switch(
               value: value,
               onChanged: onChanged,

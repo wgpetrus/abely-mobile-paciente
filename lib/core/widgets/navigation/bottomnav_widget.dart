@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// Item de navegação para AbelyBottomNav.
@@ -23,11 +22,11 @@ class NavigationItem {
 /// AbelyBottomNav(
 ///   currentIndex: 0,
 ///   items: [
-///     NavigationItem(icon: FontAwesomeIcons.house, label: 'Início'),
-///     NavigationItem(icon: FontAwesomeIcons.userDoctor, label: 'Profissionais'),
-///     NavigationItem(icon: FontAwesomeIcons.calendar, label: 'Agendamentos'),
-///     NavigationItem(icon: FontAwesomeIcons.heart, label: 'Favoritos'),
-///     NavigationItem(icon: FontAwesomeIcons.user, label: 'Perfil'),
+///     NavigationItem(icon: FluentIcons.home_24_regular, label: 'Início'),
+///     NavigationItem(icon: FluentIcons.doctor_24_regular, label: 'Profissionais'),
+///     NavigationItem(icon: FluentIcons.calendar_24_regular, label: 'Agendamentos'),
+///     NavigationItem(icon: FluentIcons.heart_24_regular, label: 'Favoritos'),
+///     NavigationItem(icon: FluentIcons.person_24_regular, label: 'Perfil'),
 ///   ],
 ///   onTap: (index) {
 ///     // Navegar para a aba selecionada
@@ -60,12 +59,12 @@ class AbelyBottomNav extends StatelessWidget {
       destinations: items
           .map(
             (item) => NavigationDestination(
-              icon: FaIcon(
+              icon: Icon(
                 item.icon,
                 size: 22,
                 color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
-              selectedIcon: FaIcon(
+              selectedIcon: Icon(
                 item.icon,
                 size: 22,
                 color: Get.theme.colorScheme.primary,

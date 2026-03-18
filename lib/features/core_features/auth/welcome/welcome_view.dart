@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
@@ -16,7 +16,6 @@ class WelcomeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Get.theme.colorScheme.surface,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
@@ -37,7 +36,7 @@ class WelcomeView extends StatelessWidget {
                   child: Text(
                     'ABELY',
                     style: Get.textTheme.headlineMedium?.copyWith(
-                      color: Get.theme.semanticColors.white,
+                      color: Get.theme.colorScheme.onPrimary,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 2,
                     ),

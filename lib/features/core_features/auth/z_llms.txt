@@ -13,7 +13,7 @@ Fluxos principais:
 
 Dependências externas:
 - Nenhuma (dados mockados em controllers)
-- Futura integração com Firebase Auth
+- Futura integração com Backend Auth
 
 Restrições e decisões de arquitetura:
 - Navegação direta com Get.to(), Get.off(), Get.offAll() (não usa rotas nomeadas)
@@ -31,4 +31,4 @@ Estrutura:
 - welcome/ - escolha login/cadastro
 - authenticate/ - login, register, password recovery
 
-Estado atual: Implementado com dados mockados, pronto para integração Firebase.
+Estado atual: Implementado com dados mockados, pronto para integração com Backend.

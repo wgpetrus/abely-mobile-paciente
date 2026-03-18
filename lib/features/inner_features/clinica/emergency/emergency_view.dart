@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
@@ -39,7 +39,7 @@ class EmergencyView extends StatelessWidget {
                 child: Row(
                   children: [
                     Icon(
-                      FontAwesomeIcons.triangleExclamation,
+                      FluentIcons.warning_24_filled,
                       color: Get.theme.colorScheme.error,
                       size: 24,
                     ),
@@ -110,13 +110,13 @@ class EmergencyView extends StatelessWidget {
                           Row(
                             children: [
                               AbelyIconButton.primary(
-                                icon: FontAwesomeIcons.phone,
+                                icon: FluentIcons.phone_24_regular,
                                 onPressed: () => controller.ligar(contato['telefone']),
                               ),
                               const SizedBox(width: 8),
                               if (contato['icone'] == 'whatsapp')
                                 AbelyIconButton.secondary(
-                                  icon: FontAwesomeIcons.whatsapp,
+                                  icon: FluentIcons.chat_24_regular,
                                   onPressed: () => controller.abrirWhatsApp(contato['telefone']),
                                 ),
                             ],
@@ -149,13 +149,13 @@ class EmergencyView extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
-                        FontAwesomeIcons.truckMedical,
+                        FluentIcons.vehicle_truck_24_regular,
                         color: Get.theme.colorScheme.error,
                         size: 20,
                       ),
                     ),
                     trailing: AbelyIconButton.primary(
-                      icon: FontAwesomeIcons.phone,
+                      icon: FluentIcons.phone_24_regular,
                       onPressed: () => controller.ligar('192'),
                     ),
                   ),
@@ -169,13 +169,13 @@ class EmergencyView extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
-                        FontAwesomeIcons.fireFlameCurved,
+                        FluentIcons.fire_24_regular,
                         color: Get.theme.colorScheme.error,
                         size: 20,
                       ),
                     ),
                     trailing: AbelyIconButton.primary(
-                      icon: FontAwesomeIcons.phone,
+                      icon: FluentIcons.phone_24_regular,
                       onPressed: () => controller.ligar('193'),
                     ),
                   ),
@@ -189,13 +189,13 @@ class EmergencyView extends StatelessWidget {
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Icon(
-                        FontAwesomeIcons.shieldHalved,
+                        FluentIcons.shield_24_regular,
                         color: Get.theme.colorScheme.primary,
                         size: 20,
                       ),
                     ),
                     trailing: AbelyIconButton.primary(
-                      icon: FontAwesomeIcons.phone,
+                      icon: FluentIcons.phone_24_regular,
                       onPressed: () => controller.ligar('190'),
                     ),
                   ),
@@ -213,11 +213,11 @@ class EmergencyView extends StatelessWidget {
   IconData _getContactIcon(String iconType) {
     switch (iconType) {
       case 'phone':
-        return FontAwesomeIcons.phone;
+        return FluentIcons.phone_24_regular;
       case 'whatsapp':
-        return FontAwesomeIcons.whatsapp;
+        return FluentIcons.chat_24_regular;
       default:
-        return FontAwesomeIcons.phone;
+        return FluentIcons.phone_24_regular;
     }
   }
 }

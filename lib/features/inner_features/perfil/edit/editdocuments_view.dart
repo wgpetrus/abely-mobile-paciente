@@ -28,7 +28,7 @@ class EditDocumentsView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const AbelyTitle(
+              AbelyTitle(
                 text: 'Documentos',
                 subtitle: 'Atualize as fotos do seu documento de identidade',
               ),
