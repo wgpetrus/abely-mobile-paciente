@@ -7,7 +7,7 @@ import 'package:abely/core/widgets/scaffold/container_widget.dart';
 import 'package:abely/core/widgets/lists/listtile_widget.dart';
 import 'package:abely/core/widgets/scaffold/divider_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 
 /// Tela sobre o aplicativo.
@@ -133,16 +133,16 @@ class AboutView extends StatelessWidget {
 
   /// Abre termos de uso (futuro).
   void _abrirTermosDeUso() {
-    SnackbarService.info('Termos de uso em breve');
+    AbelySnackbar.info('Termos de uso em breve');
   }
 
   /// Abre política de privacidade (futuro).
   void _abrirPoliticaPrivacidade() {
-    SnackbarService.info('Política de privacidade em breve');
+    AbelySnackbar.info('Política de privacidade em breve');
   }
 
   /// Abre contato (futuro).
   void _abrirContato() {
-    SnackbarService.info('Contato em breve');
+    AbelySnackbar.info('Contato em breve');
   }
 }

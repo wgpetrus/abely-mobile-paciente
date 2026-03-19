@@ -5,6 +5,7 @@ import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/inputs/textfield_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
+import 'package:abely/core/widgets/linktext_widget.dart';
 import 'package:abely/features/core_features/auth/authenticate/login/login_controller.dart';
 import 'package:abely/features/core_features/auth/authenticate/register/register_view.dart';
 import 'package:abely/features/core_features/auth/authenticate/passwordrecovery/passwordrecovery_view.dart';
@@ -67,16 +68,9 @@ class LoginView extends StatelessWidget {
                 
                 Align(
                   alignment: Alignment.centerRight,
-                  child: TextButton(
-                    onPressed: () {
-                      Get.to(() => const PasswordRecoveryView());
-                    },
-                    child: Text(
-                      'Esqueci minha senha',
-                      style: Get.textTheme.bodyMedium?.copyWith(
-                        color: Get.theme.colorScheme.primary,
-                      ),
-                    ),
+                  child: AbelyLinkText(
+                    text: 'Esqueci minha senha',
+                    onTap: () => Get.to(() => const PasswordRecoveryView()),
                   ),
                 ),
                 
@@ -97,17 +91,9 @@ class LoginView extends StatelessWidget {
                       'Não tem conta? ',
                       style: Get.textTheme.bodyMedium,
                     ),
-                    TextButton(
-                      onPressed: () {
-                        Get.off(() => const RegisterView());
-                      },
-                      child: Text(
-                        'Criar conta',
-                        style: Get.textTheme.bodyMedium?.copyWith(
-                          color: Get.theme.colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                    AbelyLinkText(
+                      text: 'Criar conta',
+                      onTap: () => Get.off(() => const RegisterView()),
                     ),
                   ],
                 ),

@@ -19,6 +19,7 @@ import 'package:abely/app_theme.dart';
 /// AbelyTextField(
 ///   label: 'Nome',
 ///   controller: nomeController,
+///   helperText: 'Digite seu nome completo',
 ///   validator: (value) => value?.isEmpty ?? true ? 'Campo obrigatório' : null,
 /// )
 ///
@@ -30,6 +31,7 @@ import 'package:abely/app_theme.dart';
 class AbelyTextField extends StatefulWidget {
   final String? label;
   final String? hint;
+  final String? helperText;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final void Function(String)? onChanged;
@@ -40,11 +42,13 @@ class AbelyTextField extends StatefulWidget {
   final bool obscureText;
   final Widget? suffixIcon;
   final Widget? prefixIcon;
+  final bool enabled;
 
   const AbelyTextField({
     super.key,
     this.label,
     this.hint,
+    this.helperText,
     this.controller,
     this.validator,
     this.onChanged,
@@ -55,22 +59,27 @@ class AbelyTextField extends StatefulWidget {
     this.obscureText = false,
     this.suffixIcon,
     this.prefixIcon,
+    this.enabled = true,
   });
 
   /// Variação para campo de email.
   factory AbelyTextField.email({
     String? label,
     String? hint,
+    String? helperText,
     TextEditingController? controller,
     String? Function(String?)? validator,
     void Function(String)? onChanged,
+    bool enabled = true,
   }) {
     return AbelyTextField(
       label: label ?? 'Email',
       hint: hint,
+      helperText: helperText,
       controller: controller,
       validator: validator,
       onChanged: onChanged,
+      enabled: enabled,
       keyboardType: TextInputType.emailAddress,
       prefixIcon: const Icon(Icons.email_rounded, size: 20),
     );
@@ -80,25 +89,31 @@ class AbelyTextField extends StatefulWidget {
   factory AbelyTextField.password({
     String? label,
     String? hint,
+    String? helperText,
     TextEditingController? controller,
     String? Function(String?)? validator,
     void Function(String)? onChanged,
+    bool enabled,
   }) = _AbelyPasswordFieldWrapper;
 
   /// Variação para campo de telefone com máscara (##) #####-####.
   factory AbelyTextField.phone({
     String? label,
     String? hint,
+    String? helperText,
     TextEditingController? controller,
     String? Function(String?)? validator,
     void Function(String)? onChanged,
+    bool enabled = true,
   }) {
     return AbelyTextField(
       label: label ?? 'Telefone',
       hint: hint,
+      helperText: helperText,
       controller: controller,
       validator: validator,
       onChanged: onChanged,
+      enabled: enabled,
       keyboardType: TextInputType.phone,
       inputFormatters: [DefaultFormatters.phone],
       prefixIcon: const Icon(Icons.phone_rounded, size: 20),
@@ -109,16 +124,20 @@ class AbelyTextField extends StatefulWidget {
   factory AbelyTextField.cpf({
     String? label,
     String? hint,
+    String? helperText,
     TextEditingController? controller,
     String? Function(String?)? validator,
     void Function(String)? onChanged,
+    bool enabled = true,
   }) {
     return AbelyTextField(
       label: label ?? 'CPF',
       hint: hint,
+      helperText: helperText,
       controller: controller,
       validator: validator,
       onChanged: onChanged,
+      enabled: enabled,
       keyboardType: TextInputType.number,
       inputFormatters: [DefaultFormatters.cpf],
       prefixIcon: const Icon(Icons.badge_rounded, size: 20),
@@ -129,16 +148,20 @@ class AbelyTextField extends StatefulWidget {
   factory AbelyTextField.cep({
     String? label,
     String? hint,
+    String? helperText,
     TextEditingController? controller,
     String? Function(String?)? validator,
     void Function(String)? onChanged,
+    bool enabled = true,
   }) {
     return AbelyTextField(
       label: label ?? 'CEP',
       hint: hint,
+      helperText: helperText,
       controller: controller,
       validator: validator,
       onChanged: onChanged,
+      enabled: enabled,
       keyboardType: TextInputType.number,
       inputFormatters: [DefaultFormatters.cep],
       prefixIcon: const Icon(Icons.location_on_rounded, size: 20),
@@ -149,16 +172,20 @@ class AbelyTextField extends StatefulWidget {
   factory AbelyTextField.date({
     String? label,
     String? hint,
+    String? helperText,
     TextEditingController? controller,
     String? Function(String?)? validator,
     void Function(String)? onChanged,
+    bool enabled = true,
   }) {
     return AbelyTextField(
       label: label ?? 'Data',
       hint: hint,
+      helperText: helperText,
       controller: controller,
       validator: validator,
       onChanged: onChanged,
+      enabled: enabled,
       keyboardType: TextInputType.datetime,
       inputFormatters: [DefaultFormatters.date],
       prefixIcon: const Icon(Icons.calendar_today_rounded, size: 20),
@@ -180,12 +207,14 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
       keyboardType: widget.keyboardType,
       inputFormatters: widget.inputFormatters,
       obscureText: widget.obscureText,
+      enabled: widget.enabled,
       style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
       decoration: InputDecoration(
         labelText: widget.isRequired && widget.label != null
             ? '${widget.label} *'
             : widget.label,
         hintText: widget.hint,
+        helperText: widget.helperText,
         prefixIcon: widget.prefixIcon,
         suffixIcon: widget.suffixIcon,
         border: OutlineInputBorder(
@@ -194,33 +223,42 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
-            width: 1.5,
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.5),
+            width: 1,
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.primary,
-            width: 2,
+            color: AppColors.primary,
+            width: 1,
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.error,
-            width: 1.5,
+            color: Get.theme.error,
+            width: 1,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.error,
-            width: 2,
+            color: Get.theme.error,
+            width: 1,
+          ),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderSide: BorderSide(
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.2),
+            width: 1,
           ),
         ),
         filled: true,
-        fillColor: Get.theme.colorScheme.surface,
+        fillColor: widget.enabled 
+            ? Get.theme.colorScheme.surface 
+            : Get.theme.colorScheme.surface.withValues(alpha: 0.5),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 16,
@@ -235,9 +273,11 @@ class _AbelyPasswordFieldWrapper extends AbelyTextField {
   _AbelyPasswordFieldWrapper({
     super.label = 'Senha',
     super.hint,
+    super.helperText,
     super.controller,
     super.validator,
     super.onChanged,
+    super.enabled = true,
   }) : super(
           obscureText: true,
           keyboardType: TextInputType.visiblePassword,
@@ -258,6 +298,7 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
       validator: widget.validator,
       onChanged: widget.onChanged,
       obscureText: _obscureText,
+      enabled: widget.enabled,
       keyboardType: TextInputType.visiblePassword,
       style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
       decoration: InputDecoration(
@@ -265,17 +306,18 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
             ? '${widget.label} *'
             : widget.label,
         hintText: widget.hint,
+        helperText: widget.helperText,
         prefixIcon: const Icon(Icons.lock_rounded, size: 20),
         suffixIcon: IconButton(
           icon: Icon(
             _obscureText ? Icons.visibility_rounded : Icons.visibility_off_rounded,
             size: 20,
           ),
-          onPressed: () {
+          onPressed: widget.enabled ? () {
             setState(() {
               _obscureText = !_obscureText;
             });
-          },
+          } : null,
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
@@ -283,33 +325,42 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
-            width: 1.5,
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.5),
+            width: 1,
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.primary,
-            width: 2,
+            color: AppColors.primary,
+            width: 1,
           ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.error,
-            width: 1.5,
+            color: Get.theme.error,
+            width: 1,
           ),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.error,
-            width: 2,
+            color: Get.theme.error,
+            width: 1,
+          ),
+        ),
+        disabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.medium),
+          borderSide: BorderSide(
+            color: Get.theme.colorScheme.outline.withValues(alpha: 0.2),
+            width: 1,
           ),
         ),
         filled: true,
-        fillColor: Get.theme.colorScheme.surface,
+        fillColor: widget.enabled 
+            ? Get.theme.colorScheme.surface 
+            : Get.theme.colorScheme.surface.withValues(alpha: 0.5),
         contentPadding: const EdgeInsets.symmetric(
           horizontal: 16,
           vertical: 16,

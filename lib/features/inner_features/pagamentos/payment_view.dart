@@ -15,11 +15,11 @@ import 'package:abely/core/widgets/media/avatar_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/helpers/money_formatter.dart';
 import 'package:abely/core/helpers/default_formatters.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 import 'payment_controller.dart';
 import 'success/paymentsuccess_view.dart';
 
-/// Tela de seleção de método de pagamento e processamento.
+/// Tela de seleï¿½ï¿½o de mï¿½todo de pagamento e processamento.
 class PaymentView extends StatelessWidget {
   final Map<String, dynamic>? agendamento;
 
@@ -114,7 +114,7 @@ class PaymentView extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    '${agend['data']} às ${agend['hora']}',
+                    '${agend['data']} ï¿½s ${agend['hora']}',
                     style: Get.textTheme.bodyMedium,
                   ),
                 ],
@@ -151,10 +151,10 @@ class PaymentView extends StatelessWidget {
         AbelyTitle(text: 'Forma de Pagamento'),
         AbelySpacer.small(),
         _buildMetodoPagamentoOption(controller, 'Pix', FluentIcons.payment_24_regular),
-        _buildMetodoPagamentoOption(controller, 'Cartão de crédito', FluentIcons.payment_24_regular),
-        _buildMetodoPagamentoOption(controller, 'Cartão de débito', FluentIcons.payment_24_regular),
+        _buildMetodoPagamentoOption(controller, 'Cartï¿½o de crï¿½dito', FluentIcons.payment_24_regular),
+        _buildMetodoPagamentoOption(controller, 'Cartï¿½o de dï¿½bito', FluentIcons.payment_24_regular),
         _buildMetodoPagamentoOption(controller, 'Boleto', FluentIcons.scan_24_regular),
-        _buildMetodoPagamentoOption(controller, 'Pagar na clínica', FluentIcons.building_24_regular),
+        _buildMetodoPagamentoOption(controller, 'Pagar na clï¿½nica', FluentIcons.building_24_regular),
       ],
     );
   }
@@ -184,11 +184,11 @@ class PaymentView extends StatelessWidget {
 
       if (metodo == 'Pix') {
         return _buildCamposPix(controller);
-      } else if (metodo == 'Cartão de crédito' || metodo == 'Cartão de débito') {
+      } else if (metodo == 'Cartï¿½o de crï¿½dito' || metodo == 'Cartï¿½o de dï¿½bito') {
         return _buildCamposCartao(controller);
       } else if (metodo == 'Boleto') {
         return _buildCamposBoleto();
-      } else if (metodo == 'Pagar na clínica') {
+      } else if (metodo == 'Pagar na clï¿½nica') {
         return _buildCamposClinica();
       }
 
@@ -231,7 +231,7 @@ class PaymentView extends StatelessWidget {
               ),
               AbelySpacer.medium(),
               Text(
-                'Ou copie o código Pix Copia e Cola',
+                'Ou copie o cï¿½digo Pix Copia e Cola',
                 style: Get.textTheme.bodyMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -253,10 +253,10 @@ class PaymentView extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    AbelyIconButton.outlined(
+                    AbelyIconButton(
                       icon: FluentIcons.copy_24_regular,
                       onPressed: () {
-                        SnackbarService.success('Código Pix copiado!');
+                        AbelySnackbar.success('CÃ³digo Pix copiado!');
                       },
                     ),
                   ],
@@ -280,10 +280,10 @@ class PaymentView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AbelyTitle(text: 'Dados do Cartão'),
+        AbelyTitle(text: 'Dados do Cartï¿½o'),
         AbelySpacer.small(),
         AbelyTextField(
-          label: 'Número do Cartão',
+          label: 'Nï¿½mero do Cartï¿½o',
           hint: '0000 0000 0000 0000',
           controller: controller.numeroCartaoController,
           keyboardType: TextInputType.number,
@@ -291,8 +291,8 @@ class PaymentView extends StatelessWidget {
         ),
         AbelySpacer.medium(),
         AbelyTextField(
-          label: 'Nome no Cartão',
-          hint: 'Como está impresso no cartão',
+          label: 'Nome no Cartï¿½o',
+          hint: 'Como estï¿½ impresso no cartï¿½o',
           controller: controller.nomeCartaoController,
           keyboardType: TextInputType.name,
         ),
@@ -322,7 +322,7 @@ class PaymentView extends StatelessWidget {
         ),
         AbelySpacer.medium(),
         Obx(() => AbelyCheckbox(
-          label: 'Salvar cartão para próximas compras',
+          label: 'Salvar cartï¿½o para prï¿½ximas compras',
           value: controller.salvarCartao.value,
           onChanged: (valor) {
             controller.salvarCartao.value = valor ?? false;
@@ -349,7 +349,7 @@ class PaymentView extends StatelessWidget {
               ),
               AbelySpacer.medium(),
               Text(
-                'O boleto será gerado após a confirmação e enviado para seu email.',
+                'O boleto serï¿½ gerado apï¿½s a confirmaï¿½ï¿½o e enviado para seu email.',
                 style: Get.textTheme.bodyMedium,
                 textAlign: TextAlign.center,
               ),
@@ -371,7 +371,7 @@ class PaymentView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        AbelyTitle(text: 'Pagar na Clínica'),
+        AbelyTitle(text: 'Pagar na Clï¿½nica'),
         AbelySpacer.small(),
         AbelyCard(
           padding: const EdgeInsets.all(12),
@@ -384,13 +384,13 @@ class PaymentView extends StatelessWidget {
               ),
               AbelySpacer.medium(),
               Text(
-                'Você poderá realizar o pagamento diretamente na clínica no dia da consulta.',
+                'Vocï¿½ poderï¿½ realizar o pagamento diretamente na clï¿½nica no dia da consulta.',
                 style: Get.textTheme.bodyMedium,
                 textAlign: TextAlign.center,
               ),
               AbelySpacer.small(),
               Text(
-                'Formas aceitas: Dinheiro, Cartão, Pix',
+                'Formas aceitas: Dinheiro, Cartï¿½o, Pix',
                 style: Get.textTheme.bodySmall?.copyWith(
                   color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
                 ),
@@ -428,7 +428,7 @@ class PaymentView extends StatelessWidget {
     final sucesso = await controller.confirmarPagamento();
 
     if (!sucesso) {
-      SnackbarService.warning('Preencha todos os campos obrigatórios');
+      AbelySnackbar.warning('Preencha todos os campos obrigatÃ³rios');
       return;
     }
 

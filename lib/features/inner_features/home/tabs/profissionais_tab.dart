@@ -45,14 +45,14 @@ class ProfissionaisTab extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(
-                    child: AbelySearchBar(
+                    child: AbelySearchField(
                       hint: 'Buscar médicos',
                       onChanged: controller.atualizarBusca,
                       onSubmit: (_) => controller.navegarParaBuscaAvancada(),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  AbelyIconButton.outlined(
+                  AbelyIconButton(
                     icon: FluentIcons.options_24_regular,
                     onPressed: () => _abrirFiltros(context, controller),
                   ),

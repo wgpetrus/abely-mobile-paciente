@@ -9,6 +9,8 @@ import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
 import 'package:abely/features/inner_features/home/tabs/inicio_controller.dart';
+import 'package:abely/core/helpers/appwrite_client.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
@@ -42,6 +44,10 @@ class InicioTab extends StatelessWidget {
                   children: [
                     AbelySpacer.medium(),
                     
+                    _buildAppwriteTestButton(),
+                    
+                    AbelySpacer.medium(),
+                    
               if (controller.proximoAgendamento.value != null &&
                   controller.medicoProximoAgendamento.value != null)
                 _buildProximoAgendamento(),
@@ -67,6 +73,23 @@ class InicioTab extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+
+  /// Botão de teste do Appwrite
+  Widget _buildAppwriteTestButton() {
+    return Center(
+      child: ElevatedButton(
+        onPressed: () async {
+          try {
+            await client.ping();
+            AbelySnackbar.success('Ping enviado com sucesso!');
+          } catch (e) {
+            AbelySnackbar.error('Erro ao enviar ping: $e');
+          }
+        },
+        child: const Text('Send a ping'),
+      ),
     );
   }
 

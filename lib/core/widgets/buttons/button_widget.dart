@@ -1,20 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 /// Botão padronizado do aplicativo.
 ///
 /// Variações:
 /// - AbelyButton.primary(): Botão preenchido primário
-/// - AbelyButton.secondary(): Botão com borda secundário
-/// - AbelyButton.text(): Botão apenas texto
-/// - AbelyButton.icon(): Botão com ícone e texto
+/// - AbelyButton.secondary(): Botão com borda, sem preenchimento
+/// - AbelyButton.tertiary(): Botão apenas texto, sem borda
+/// - AbelyButton.text(): Alias para tertiary (compatibilidade)
+/// - AbelyButton.icon(): Botão preenchido com ícone e texto
+/// - AbelyButton.iconOutlined(): Botão com borda, ícone e texto
 ///
 /// Exemplo:
 /// ```dart
 /// AbelyButton.primary(
 ///   text: 'Salvar',
 ///   onPressed: () => controller.salvar(),
+/// )
+///
+/// AbelyButton.icon(
+///   text: 'Adicionar',
+///   icon: Icons.add,
+///   onPressed: () => controller.adicionar(),
 /// )
 /// ```
 class AbelyButton extends StatelessWidget {
@@ -24,9 +33,9 @@ class AbelyButton extends StatelessWidget {
   final bool isDisabled;
   final IconData? icon;
   final bool fullWidth;
-  final ButtonStyle? style;
+  final _ButtonVariant variant;
 
-  const AbelyButton({
+  const AbelyButton._({
     super.key,
     this.text,
     this.onPressed,
@@ -34,7 +43,7 @@ class AbelyButton extends StatelessWidget {
     this.isDisabled = false,
     this.icon,
     this.fullWidth = false,
-    this.style,
+    required this.variant,
   });
 
   /// Variação para botão primário preenchido.
@@ -45,24 +54,13 @@ class AbelyButton extends StatelessWidget {
     bool isDisabled = false,
     bool fullWidth = false,
   }) {
-    return AbelyButton(
+    return AbelyButton._(
       text: text,
       onPressed: onPressed,
       isLoading: isLoading,
       isDisabled: isDisabled,
       fullWidth: fullWidth,
-      style: FilledButton.styleFrom(
-        backgroundColor: Get.theme.colorScheme.primary,
-        foregroundColor: Get.theme.colorScheme.onPrimary,
-        disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
-        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
-        minimumSize: const Size(0, 52),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
-        ),
-      ),
+      variant: _ButtonVariant.primary,
     );
   }
 
@@ -74,29 +72,35 @@ class AbelyButton extends StatelessWidget {
     bool isDisabled = false,
     bool fullWidth = false,
   }) {
-    return AbelyButton(
+    return AbelyButton._(
       text: text,
       onPressed: onPressed,
       isLoading: isLoading,
       isDisabled: isDisabled,
       fullWidth: fullWidth,
-      style: OutlinedButton.styleFrom(
-        foregroundColor: Get.theme.colorScheme.primary,
-        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
-        minimumSize: const Size(0, 52),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        side: BorderSide(
-          color: Get.theme.colorScheme.primary,
-          width: 2,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
-        ),
-      ),
+      variant: _ButtonVariant.secondary,
     );
   }
 
-  /// Variação para botão apenas texto.
+  /// Variação para botão terciário apenas texto.
+  factory AbelyButton.tertiary({
+    required String text,
+    VoidCallback? onPressed,
+    bool isLoading = false,
+    bool isDisabled = false,
+    bool fullWidth = false,
+  }) {
+    return AbelyButton._(
+      text: text,
+      onPressed: onPressed,
+      isLoading: isLoading,
+      isDisabled: isDisabled,
+      fullWidth: fullWidth,
+      variant: _ButtonVariant.tertiary,
+    );
+  }
+
+  /// Variação para botão apenas texto (alias para tertiary).
   factory AbelyButton.text({
     required String text,
     VoidCallback? onPressed,
@@ -104,25 +108,16 @@ class AbelyButton extends StatelessWidget {
     bool isDisabled = false,
     bool fullWidth = false,
   }) {
-    return AbelyButton(
+    return AbelyButton.tertiary(
       text: text,
       onPressed: onPressed,
       isLoading: isLoading,
       isDisabled: isDisabled,
       fullWidth: fullWidth,
-      style: TextButton.styleFrom(
-        foregroundColor: Get.theme.colorScheme.primary,
-        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
-        minimumSize: const Size(0, 52),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
-        ),
-      ),
     );
   }
 
-  /// Variação para botão com ícone e texto.
+  /// Variação para botão preenchido com ícone e texto.
   factory AbelyButton.icon({
     required String text,
     required IconData icon,
@@ -131,25 +126,34 @@ class AbelyButton extends StatelessWidget {
     bool isDisabled = false,
     bool fullWidth = false,
   }) {
-    return AbelyButton(
+    return AbelyButton._(
       text: text,
       icon: icon,
       onPressed: onPressed,
       isLoading: isLoading,
       isDisabled: isDisabled,
       fullWidth: fullWidth,
-      style: FilledButton.styleFrom(
-        backgroundColor: Get.theme.colorScheme.primary,
-        foregroundColor: Get.theme.colorScheme.onPrimary,
-        disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
-        disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
-        minimumSize: const Size(0, 52),
-        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-        elevation: 0,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(AppRadius.medium),
-        ),
-      ),
+      variant: _ButtonVariant.icon,
+    );
+  }
+
+  /// Variação para botão com borda, ícone e texto.
+  factory AbelyButton.iconOutlined({
+    required String text,
+    required IconData icon,
+    VoidCallback? onPressed,
+    bool isLoading = false,
+    bool isDisabled = false,
+    bool fullWidth = false,
+  }) {
+    return AbelyButton._(
+      text: text,
+      icon: icon,
+      onPressed: onPressed,
+      isLoading: isLoading,
+      isDisabled: isDisabled,
+      fullWidth: fullWidth,
+      variant: _ButtonVariant.iconOutlined,
     );
   }
 
@@ -160,13 +164,11 @@ class AbelyButton extends StatelessWidget {
     Widget buttonChild;
     if (isLoading) {
       buttonChild = SizedBox(
-        height: 24,
-        width: 24,
-        child: CircularProgressIndicator(
-          strokeWidth: 2.5,
-          valueColor: AlwaysStoppedAnimation<Color>(
-            style?.foregroundColor?.resolve({}) ?? Get.theme.colorScheme.onPrimary,
-          ),
+        height: 20,
+        width: 20,
+        child: SpinKitFadingCircle(
+          color: _getLoadingColor(),
+          size: 20,
         ),
       );
     } else if (icon != null && text != null) {
@@ -181,7 +183,6 @@ class AbelyButton extends StatelessWidget {
             style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
-              letterSpacing: 0.5,
             ),
           ),
         ],
@@ -192,7 +193,6 @@ class AbelyButton extends StatelessWidget {
         style: const TextStyle(
           fontSize: 16,
           fontWeight: FontWeight.w600,
-          letterSpacing: 0.5,
         ),
       );
     }
@@ -210,24 +210,89 @@ class AbelyButton extends StatelessWidget {
   }
 
   Widget _buildButton(Widget child, bool isButtonDisabled) {
-    if (style?.backgroundColor != null) {
-      return FilledButton(
-        onPressed: isButtonDisabled ? null : onPressed,
-        style: style,
-        child: child,
-      );
-    } else if (style?.side != null) {
-      return OutlinedButton(
-        onPressed: isButtonDisabled ? null : onPressed,
-        style: style,
-        child: child,
-      );
-    } else {
-      return TextButton(
-        onPressed: isButtonDisabled ? null : onPressed,
-        style: style,
-        child: child,
-      );
+    switch (variant) {
+      case _ButtonVariant.primary:
+      case _ButtonVariant.icon:
+        return FilledButton(
+          onPressed: isButtonDisabled ? null : onPressed,
+          style: FilledButton.styleFrom(
+            backgroundColor: AppColors.primary,
+            foregroundColor: Colors.white,
+            disabledBackgroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.12),
+            disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
+            minimumSize: const Size(0, 48),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.md,
+            ),
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.medium),
+            ),
+          ),
+          child: child,
+        );
+
+      case _ButtonVariant.secondary:
+      case _ButtonVariant.iconOutlined:
+        return OutlinedButton(
+          onPressed: isButtonDisabled ? null : onPressed,
+          style: OutlinedButton.styleFrom(
+            foregroundColor: Get.theme.colorScheme.onSurface,
+            disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
+            minimumSize: const Size(0, 48),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.md,
+            ),
+            side: BorderSide(
+              color: Get.theme.colorScheme.outline.withValues(alpha: 0.5),
+              width: 1,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.medium),
+            ),
+          ),
+          child: child,
+        );
+
+      case _ButtonVariant.tertiary:
+        return TextButton(
+          onPressed: isButtonDisabled ? null : onPressed,
+          style: TextButton.styleFrom(
+            foregroundColor: Get.theme.colorScheme.onSurface,
+            disabledForegroundColor: Get.theme.colorScheme.onSurface.withValues(alpha: 0.38),
+            minimumSize: const Size(0, 48),
+            padding: EdgeInsets.symmetric(
+              horizontal: AppSpacing.lg,
+              vertical: AppSpacing.md,
+            ),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(AppRadius.medium),
+            ),
+          ),
+          child: child,
+        );
     }
   }
+
+  Color _getLoadingColor() {
+    switch (variant) {
+      case _ButtonVariant.primary:
+      case _ButtonVariant.icon:
+        return Colors.white;
+      case _ButtonVariant.secondary:
+      case _ButtonVariant.iconOutlined:
+      case _ButtonVariant.tertiary:
+        return Get.theme.colorScheme.onSurface;
+    }
+  }
+}
+
+enum _ButtonVariant {
+  primary,
+  secondary,
+  tertiary,
+  icon,
+  iconOutlined,
 }

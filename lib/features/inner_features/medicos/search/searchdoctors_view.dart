@@ -34,14 +34,14 @@ class SearchDoctorsView extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: AbelySearchBar(
+                  child: AbelySearchField(
                     hint: 'Buscar por nome ou especialidade',
                     controller: controller.buscaController,
                     onChanged: controller.buscarMedicos,
                   ),
                 ),
                 const SizedBox(width: 6),
-                AbelyIconButton.outlined(
+                AbelyIconButton(
                   icon: FluentIcons.options_24_regular,
                   onPressed: () => _abrirFiltros(context),
                 ),

@@ -5,6 +5,7 @@ import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/inputs/textfield_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
+import 'package:abely/core/widgets/linktext_widget.dart';
 import 'package:abely/features/core_features/auth/authenticate/register/register_controller.dart';
 import 'package:abely/features/core_features/auth/authenticate/login/login_view.dart';
 
@@ -98,17 +99,9 @@ class RegisterView extends StatelessWidget {
                       'Já tem conta? ',
                       style: Get.textTheme.bodyMedium,
                     ),
-                    TextButton(
-                      onPressed: () {
-                        Get.off(() => const LoginView());
-                      },
-                      child: Text(
-                        'Entrar',
-                        style: Get.textTheme.bodyMedium?.copyWith(
-                          color: Get.theme.colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                    AbelyLinkText(
+                      text: 'Entrar',
+                      onTap: () => Get.off(() => const LoginView()),
                     ),
                   ],
                 ),

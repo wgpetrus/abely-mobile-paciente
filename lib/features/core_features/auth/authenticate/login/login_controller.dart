@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 import 'package:abely/features/inner_features/home/home_view.dart';
 
 /// Gerencia o estado e fluxo da tela de login.
@@ -25,7 +25,7 @@ class LoginController extends GetxController {
 
     _carregando.value = false;
 
-    SnackbarService.success('Login realizado com sucesso!');
+    AbelySnackbar.success('Login realizado com sucesso!');
     
     // Navega para home após login bem-sucedido
     Get.offAll(() => const HomeView());

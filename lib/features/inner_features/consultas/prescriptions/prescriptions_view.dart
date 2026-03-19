@@ -198,12 +198,12 @@ class PrescriptionsView extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              AbelyIconButton.outlined(
+              AbelyIconButton(
                 icon: FluentIcons.eye_24_regular,
                 onPressed: () => _mostrarDialogPDF(context, controller, receita['id']),
               ),
               const SizedBox(width: 6),
-              AbelyIconButton.outlined(
+              AbelyIconButton(
                 icon: FluentIcons.share_24_regular,
                 onPressed: () => controller.compartilharReceita(receita['id']),
               ),

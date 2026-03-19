@@ -27,7 +27,7 @@ class DoctorProfileView extends StatelessWidget {
         title: 'Perfil do Médico',
         showBackButton: true,
         actions: [
-          Obx(() => AbelyIconButton.outlined(
+          Obx(() => AbelyIconButton(
                 icon: controller.isFavorito.value
                     ? FluentIcons.heart_24_filled
                     : FluentIcons.heart_24_regular,

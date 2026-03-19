@@ -14,7 +14,7 @@ class SearchDoctorsController extends GetxController {
   final especialidadeSelecionada = 'Todos'.obs;
   final avaliacaoMinima = 0.0.obs;
   final faixaPrecoMin = 0.0.obs;
-  final faixaPrecoMax = 10000.0.obs;
+  final faixaPrecoMax = 1000.0.obs;
   final diaSemana = Rx<String?>(null);
   final periodo = Rx<String?>(null);
 
@@ -38,21 +38,14 @@ class SearchDoctorsController extends GetxController {
     carregando.value = false;
   }
 
-  /// Filtra médicos por nome ou especialidade.
+  /// Filtra médicos por nome ou especialidade instantaneamente.
   void buscarMedicos(String query) {
     if (query.isEmpty) {
       medicosExibidos.value = medicos;
-      buscando.value = false;
       return;
     }
 
-    buscando.value = true;
-
-    // Simular delay de busca
-    Future.delayed(const Duration(milliseconds: 300), () {
-      medicosExibidos.value = MockData.buscarMedicosPorNome(query);
-      buscando.value = false;
-    });
+    medicosExibidos.value = MockData.buscarMedicosPorNome(query);
   }
 
   /// Navega para perfil do médico.
@@ -149,7 +142,7 @@ class SearchDoctorsController extends GetxController {
     especialidadeSelecionada.value = 'Todos';
     avaliacaoMinima.value = 0.0;
     faixaPrecoMin.value = 0.0;
-    faixaPrecoMax.value = 10000.0;
+    faixaPrecoMax.value = 1000.0;
     diaSemana.value = null;
     periodo.value = null;
     medicosExibidos.value = medicos;

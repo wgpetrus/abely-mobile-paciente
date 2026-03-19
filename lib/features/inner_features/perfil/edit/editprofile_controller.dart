@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 
 /// Gerencia a edição de perfil, documentos e anamnese do usuário.
 ///
@@ -241,7 +241,7 @@ class EditProfileController extends GetxController {
     
     carregando.value = false;
     
-    SnackbarService.success('Perfil atualizado com sucesso!');
+    AbelySnackbar.success('Perfil atualizado com sucesso!');
     Get.back();
   }
   
@@ -373,7 +373,7 @@ class EditProfileController extends GetxController {
     
     carregando.value = false;
     
-    SnackbarService.success('Documentos atualizados com sucesso!');
+    AbelySnackbar.success('Documentos atualizados com sucesso!');
     Get.back();
   }
   
@@ -445,7 +445,7 @@ class EditProfileController extends GetxController {
     
     carregando.value = false;
     
-    SnackbarService.success('Anamnese atualizada com sucesso!');
+    AbelySnackbar.success('Anamnese atualizada com sucesso!');
     Get.back();
   }
 }

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 
 /// Gerencia o estado e fluxo da tela de configurações.
 class SettingsController extends GetxController {
@@ -36,21 +36,21 @@ class SettingsController extends GetxController {
   void salvarConfiguracao(String chave, dynamic valor) {
     final preferencias = MockData.usuario['preferencias'] as Map<String, dynamic>;
     preferencias[chave] = valor;
-    SnackbarService.success('Configuração salva com sucesso');
+    AbelySnackbar.success('Configuração salva com sucesso');
   }
 
   /// Navega para seleção de idioma (futuro).
   void navegarParaIdioma() {
-    SnackbarService.info('Seleção de idioma em breve');
+    AbelySnackbar.info('Seleção de idioma em breve');
   }
 
   /// Navega para seleção de tema (futuro).
   void navegarParaTema() {
-    SnackbarService.info('Seleção de tema em breve');
+    AbelySnackbar.info('Seleção de tema em breve');
   }
 
   /// Navega para configurações de privacidade (futuro).
   void navegarParaPrivacidade() {
-    SnackbarService.info('Configurações de privacidade em breve');
+    AbelySnackbar.info('Configurações de privacidade em breve');
   }
 }

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 
 /// Gerencia o estado e fluxo da tela de localização da clínica.
 class ClinicMapController extends GetxController {
@@ -29,16 +29,16 @@ class ClinicMapController extends GetxController {
 
   /// Simula abertura do Google Maps com a localização da clínica.
   void abrirGoogleMaps() {
-    SnackbarService.info('Abrindo Google Maps...');
+    AbelySnackbar.info('Abrindo Google Maps...');
   }
 
   /// Simula cópia do endereço da clínica para a área de transferência.
   void copiarEndereco() {
-    SnackbarService.success('Endereço copiado!');
+    AbelySnackbar.success('Endereço copiado!');
   }
 
   /// Simula ligação para a clínica.
   void ligarClinica() {
-    SnackbarService.info('Ligando para a clínica...');
+    AbelySnackbar.info('Ligando para a clínica...');
   }
 }

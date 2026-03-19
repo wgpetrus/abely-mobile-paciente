@@ -1,24 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/app_theme.dart';
 
-/// Dialog padronizado do aplicativo.
+/// Dialog padronizado do aplicativo conforme Design System.
 ///
-/// Fornece variações para diferentes tipos de diálogos:
-/// - confirm: Dialog de confirmação com ações
-/// - alert: Dialog de alerta simples
-/// - success: Dialog de sucesso
-/// - error: Dialog de erro
+/// Estrutura visual:
+/// - Fundo adaptável ao tema (claro/escuro)
+/// - Botão X no canto superior direito
+/// - Título em negrito
+/// - Mensagem com suporte a link "Read more" opcional
+/// - Botões de ação na parte inferior
+///
+/// Variações:
+/// - confirm: Dialog de confirmação com 2 botões (Back + Next/Confirmar)
+/// - alert: Dialog de alerta com 1 botão (OK)
+/// - success: Dialog de sucesso com ícone
+/// - error: Dialog de erro com ícone
+/// - info: Dialog informativo com link "Read more"
 ///
 /// Exemplo:
 /// ```dart
 /// await AbelyDialog.show(
 ///   context,
 ///   AbelyDialog.confirm(
+///     title: 'Confirmação',
 ///     message: 'Deseja realmente sair?',
-///     onConfirm: () {
-///       // Executar ação de confirmação
-///     },
+///     onConfirm: () => sair(),
 ///   ),
 /// );
 /// ```
@@ -32,6 +40,8 @@ class AbelyDialog extends StatelessWidget {
   final Color? titleColor;
   final IconData? icon;
   final Color? iconColor;
+  final String? linkText;
+  final VoidCallback? onLinkTap;
 
   const AbelyDialog({
     super.key,
@@ -44,11 +54,14 @@ class AbelyDialog extends StatelessWidget {
     this.titleColor,
     this.icon,
     this.iconColor,
+    this.linkText,
+    this.onLinkTap,
   });
 
   /// Variação para dialog de confirmação.
   ///
-  /// Exibe botões de confirmar e cancelar.
+  /// Exibe botões "Voltar" (cancelar) e "Próximo" (confirmar).
+  /// Baseado no design padrão do sistema.
   factory AbelyDialog.confirm({
     String? title,
     required String message,
@@ -60,8 +73,8 @@ class AbelyDialog extends StatelessWidget {
     return AbelyDialog(
       title: title ?? 'Confirmação',
       message: message,
-      confirmText: confirmText ?? 'Confirmar',
-      cancelText: cancelText ?? 'Cancelar',
+      confirmText: confirmText ?? 'Próximo',
+      cancelText: cancelText ?? 'Voltar',
       onConfirm: onConfirm,
       onCancel: onCancel,
     );
@@ -69,7 +82,7 @@ class AbelyDialog extends StatelessWidget {
 
   /// Variação para dialog de alerta.
   ///
-  /// Exibe apenas botão de fechar.
+  /// Exibe apenas botão de fechar (OK).
   factory AbelyDialog.alert({
     String? title,
     required String message,
@@ -79,8 +92,8 @@ class AbelyDialog extends StatelessWidget {
       title: title ?? 'Atenção',
       message: message,
       confirmText: confirmText ?? 'OK',
-      icon: Icons.info_outline,
-      iconColor: Get.theme.warning,
+      icon: FluentIcons.info_24_regular,
+      iconColor: AppColors.warning,
     );
   }
 
@@ -96,9 +109,9 @@ class AbelyDialog extends StatelessWidget {
       title: title ?? 'Sucesso',
       message: message,
       confirmText: confirmText ?? 'OK',
-      icon: Icons.check_circle_outline,
-      iconColor: Get.theme.success,
-      titleColor: Get.theme.success,
+      icon: FluentIcons.checkmark_circle_24_regular,
+      iconColor: AppColors.success,
+      titleColor: AppColors.success,
     );
   }
 
@@ -114,9 +127,34 @@ class AbelyDialog extends StatelessWidget {
       title: title ?? 'Erro',
       message: message,
       confirmText: confirmText ?? 'OK',
-      icon: Icons.error_outline,
-      iconColor: Get.theme.error,
-      titleColor: Get.theme.error,
+      icon: FluentIcons.error_circle_24_regular,
+      iconColor: AppColors.error,
+      titleColor: AppColors.error,
+    );
+  }
+
+  /// Variação para dialog informativo com link "Saiba mais".
+  ///
+  /// Baseado no design de referência com link sublinhado.
+  factory AbelyDialog.info({
+    required String title,
+    required String message,
+    String? linkText,
+    VoidCallback? onLinkTap,
+    String? confirmText,
+    String? cancelText,
+    VoidCallback? onConfirm,
+    VoidCallback? onCancel,
+  }) {
+    return AbelyDialog(
+      title: title,
+      message: message,
+      linkText: linkText ?? 'Saiba mais',
+      onLinkTap: onLinkTap,
+      confirmText: confirmText ?? 'Próximo',
+      cancelText: cancelText ?? 'Voltar',
+      onConfirm: onConfirm,
+      onCancel: onCancel,
     );
   }
 
@@ -132,108 +170,150 @@ class AbelyDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AlertDialog(
+    return Dialog(
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(AppRadius.large),
+        borderRadius: BorderRadius.circular(AppRadius.medium),
       ),
-      contentPadding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.lg / 1.2, AppSpacing.lg, AppSpacing.md),
-      actionsPadding: const EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md, AppSpacing.md),
-      title: icon != null
-          ? Column(
-              mainAxisSize: MainAxisSize.min,
+      backgroundColor: Get.isDarkMode ? AppColors.surfaceDark : Colors.white,
+      child: Container(
+        constraints: const BoxConstraints(maxWidth: 400),
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Header com título e botão X
+            Row(
               children: [
-                Container(
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  decoration: BoxDecoration(
-                    color: (iconColor ?? Get.theme.colorScheme.primary).withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
-                  ),
+                Expanded(
+                  child: icon != null
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(AppSpacing.sm),
+                              decoration: BoxDecoration(
+                                color: (iconColor ?? AppColors.primary)
+                                    .withValues(alpha: 0.1),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Icon(
+                                icon,
+                                size: 24,
+                                color: iconColor ?? AppColors.primary,
+                              ),
+                            ),
+                            if (title != null) ...[
+                              const SizedBox(height: AppSpacing.sm),
+                              Text(
+                                title!,
+                                style: Get.textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: titleColor,
+                                ),
+                              ),
+                            ],
+                          ],
+                        )
+                      : title != null
+                          ? Text(
+                              title!,
+                              style: Get.textTheme.titleLarge?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: titleColor,
+                              ),
+                            )
+                          : const SizedBox.shrink(),
+                ),
+                GestureDetector(
+                  onTap: () => Navigator.of(context).pop(),
                   child: Icon(
-                    icon,
-                    size: 32,
-                    color: iconColor ?? Get.theme.colorScheme.primary,
+                    FluentIcons.dismiss_24_regular,
+                    color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.5),
+                    size: 20,
                   ),
                 ),
-                SizedBox(height: AppSpacing.md),
-                if (title != null)
-                  Text(
-                    title!,
-                    style: Get.textTheme.titleLarge?.copyWith(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: titleColor ?? Get.theme.colorScheme.onSurface,
+              ],
+            ),
+
+            const SizedBox(height: AppSpacing.md),
+
+            // Mensagem
+            RichText(
+              text: TextSpan(
+                style: Get.textTheme.bodyMedium,
+                children: [
+                  TextSpan(text: message),
+                  if (linkText != null) ...[
+                    const TextSpan(text: ' '),
+                    WidgetSpan(
+                      child: GestureDetector(
+                        onTap: onLinkTap,
+                        child: Text(
+                          linkText!,
+                          style: Get.textTheme.bodyMedium?.copyWith(
+                            color: AppColors.primary,
+                            decoration: TextDecoration.underline,
+                            decorationColor: AppColors.primary,
+                          ),
+                        ),
+                      ),
                     ),
-                    textAlign: TextAlign.center,
+                  ],
+                ],
+              ),
+            ),
+
+            const SizedBox(height: AppSpacing.lg),
+
+            // Botões de ação
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                if (cancelText != null) ...[
+                  GestureDetector(
+                    onTap: () {
+                      if (onCancel != null) onCancel!();
+                      Navigator.of(context).pop(false);
+                    },
+                    child: Text(
+                      cancelText!,
+                      style: Get.textTheme.bodyLarge?.copyWith(
+                        color: Get.theme.colorScheme.onSurface,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.lg),
+                ],
+                if (confirmText != null)
+                  GestureDetector(
+                    onTap: () {
+                      if (onConfirm != null) onConfirm!();
+                      Navigator.of(context).pop(true);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                        vertical: AppSpacing.sm,
+                      ),
+                      decoration: BoxDecoration(
+                        color: iconColor ?? AppColors.primary,
+                        borderRadius: BorderRadius.circular(AppRadius.small),
+                      ),
+                      child: Text(
+                        confirmText!,
+                        style: Get.textTheme.bodyLarge?.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
                   ),
               ],
-            )
-          : title != null
-              ? Text(
-                  title!,
-                  style: Get.textTheme.titleLarge?.copyWith(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: titleColor ?? Get.theme.colorScheme.onSurface,
-                  ),
-                )
-              : null,
-      content: Text(
-        message,
-        style: Get.textTheme.bodyMedium?.copyWith(
-          fontSize: 15,
-          height: 1.5,
+            ),
+          ],
         ),
-        textAlign: TextAlign.center,
       ),
-      actions: [
-        if (cancelText != null)
-          TextButton(
-            onPressed: () {
-              if (onCancel != null) {
-                onCancel!();
-              }
-              Navigator.of(context).pop(false);
-            },
-            style: TextButton.styleFrom(
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg / 1.2, vertical: AppSpacing.md),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.medium),
-              ),
-            ),
-            child: Text(
-              cancelText!,
-              style: Get.textTheme.labelLarge?.copyWith(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-                color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
-            ),
-          ),
-        if (confirmText != null)
-          FilledButton(
-            onPressed: () {
-              if (onConfirm != null) {
-                onConfirm!();
-              }
-              Navigator.of(context).pop(true);
-            },
-            style: FilledButton.styleFrom(
-              backgroundColor: iconColor ?? Get.theme.colorScheme.primary,
-              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg, vertical: AppSpacing.md),
-              elevation: 0,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(AppRadius.medium),
-              ),
-            ),
-            child: Text(
-              confirmText!,
-              style: Get.textTheme.labelLarge?.copyWith(
-                fontSize: 15,
-                fontWeight: FontWeight.w600,
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

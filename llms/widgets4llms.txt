@@ -204,20 +204,17 @@ AbelyDivider()
 
 #### 1.7 AbelyProgressIndicator
 **Arquivo:** `scaffold/progress_widget.dart`
-**Descrição:** Indicador de progresso por etapas com círculos numerados conectados por linhas
+**Descrição:** Indicador de progresso por etapas simples com círculos numerados conectados por linhas
 
 **Comportamento:**
-- Ocupa toda a largura disponível
-- Distribui os passos uniformemente usando `MainAxisAlignment.spaceBetween`
-- Usa Stack para desenhar linhas de fundo e progresso
-- Círculos fixos de 32px de diâmetro
-- Altura fixa de 32px
+- Exibe círculos numerados conectados por linhas horizontais
+- Círculos ativos têm sombra suave e cor primária
+- Linhas ativas são mais espessas e com bordas arredondadas
+- Altura fixa de 60px para melhor visualização
 
 **Parâmetros principais:**
 - `currentStep` (int) - Etapa atual (1-based)
 - `totalSteps` (int) - Total de etapas
-- `activeColor` (Color?) - Cor da etapa ativa (padrão: primary)
-- `inactiveColor` (Color?) - Cor das etapas inativas (padrão: grey.shade300)
 
 **Exemplo:**
 ```dart
@@ -301,7 +298,7 @@ AbelyFloatingButton(
 
 ---
 
-### 3. INPUT COMPONENTS (8 componentes)
+### 3. INPUT COMPONENTS (9 componentes)
 Localização: `lib/core/widgets/inputs/`
 
 #### 3.1 AbelyTextField
@@ -472,6 +469,45 @@ AbelyTimeSlot(
   onTap: () => selecionarHorario('14:00'),
 )
 ```
+
+#### 3.9 AbelyRangeSlider
+**Arquivo:** `inputs/rangeslider_widget.dart`
+**Descrição:** Slider de range padronizado para seleção de faixa de valores
+
+**Package necessário:** `syncfusion_flutter_sliders: ^27.2.5`
+
+**Parâmetros principais:**
+- `min` (double) - Valor mínimo do range
+- `max` (double) - Valor máximo do range
+- `values` (RangeValues) - Valores atuais (start, end)
+- `onChanged` (ValueChanged<RangeValues>) - Callback de mudança
+- `prefix` (String?) - Prefixo para labels (ex: "R$ ")
+- `suffix` (String?) - Sufixo para labels (ex: " km")
+- `divisions` (int?) - Número de divisões (steps)
+- `showLabels` (bool) - Exibir labels de valor (padrão: true)
+
+**Comportamento:**
+- Cor primary (magenta) para parte ativa
+- Cor cinza clara para parte inativa
+- Thumbs circulares
+- Labels automáticos com formatação
+
+**Exemplo:**
+```dart
+AbelyRangeSlider(
+  min: 0,
+  max: 1000,
+  values: RangeValues(faixaPrecoMin.value, faixaPrecoMax.value),
+  onChanged: (values) {
+    controller.selecionarFaixaPreco(values.start, values.end);
+  },
+  prefix: 'R\$ ',
+  divisions: 20,
+  showLabels: true,
+)
+```
+
+**Uso principal:** Filtros de preço, intervalos numéricos
 
 ---
 
@@ -1149,14 +1185,14 @@ import 'package:abely/core/helpers/logger.dart';
 |-----------|------------|-------------|
 | Scaffold | 7 | `lib/core/widgets/scaffold/` |
 | Buttons | 3 | `lib/core/widgets/buttons/` |
-| Inputs | 8 | `lib/core/widgets/inputs/` |
+| Inputs | 9 | `lib/core/widgets/inputs/` |
 | Dialogs | 3 | `lib/core/widgets/dialogs/` |
 | Cards | 7 | `lib/core/widgets/cards/` |
 | Lists | 2 | `lib/core/widgets/lists/` |
 | Navigation | 3 | `lib/core/widgets/navigation/` |
 | Media | 3 | `lib/core/widgets/media/` |
 | Outros | 2 | `lib/core/widgets/` (raiz) |
-| **TOTAL** | **38** | |
+| **TOTAL** | **39** | |
 
 ---
 

@@ -109,13 +109,13 @@ class EmergencyView extends StatelessWidget {
                           const SizedBox(width: 12),
                           Row(
                             children: [
-                              AbelyIconButton.primary(
+                              AbelyIconButton(
                                 icon: FluentIcons.phone_24_regular,
                                 onPressed: () => controller.ligar(contato['telefone']),
                               ),
                               const SizedBox(width: 8),
                               if (contato['icone'] == 'whatsapp')
-                                AbelyIconButton.secondary(
+                                AbelyIconButton(
                                   icon: FluentIcons.chat_24_regular,
                                   onPressed: () => controller.abrirWhatsApp(contato['telefone']),
                                 ),
@@ -154,7 +154,7 @@ class EmergencyView extends StatelessWidget {
                         size: 20,
                       ),
                     ),
-                    trailing: AbelyIconButton.primary(
+                    trailing: AbelyIconButton(
                       icon: FluentIcons.phone_24_regular,
                       onPressed: () => controller.ligar('192'),
                     ),
@@ -174,7 +174,7 @@ class EmergencyView extends StatelessWidget {
                         size: 20,
                       ),
                     ),
-                    trailing: AbelyIconButton.primary(
+                    trailing: AbelyIconButton(
                       icon: FluentIcons.phone_24_regular,
                       onPressed: () => controller.ligar('193'),
                     ),
@@ -194,7 +194,7 @@ class EmergencyView extends StatelessWidget {
                         size: 20,
                       ),
                     ),
-                    trailing: AbelyIconButton.primary(
+                    trailing: AbelyIconButton(
                       icon: FluentIcons.phone_24_regular,
                       onPressed: () => controller.ligar('190'),
                     ),

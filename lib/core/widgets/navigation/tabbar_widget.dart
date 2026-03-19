@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 
-/// Barra de abas padronizada.
+/// Barra de abas padronizada com underline.
 ///
-/// Exibe abas horizontais com destaque para a aba selecionada.
+/// Exibe abas horizontais com linha contínua embaixo.
+/// A fração da tab selecionada usa cor primary.
 ///
 /// Exemplo:
 /// ```dart
@@ -30,28 +31,36 @@ class AbelyTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Get.theme.colorScheme.surface,
-        border: Border(
-          bottom: BorderSide(
-            color: Get.theme.dividerColor,
-            width: 1,
-          ),
-        ),
-      ),
-      child: Row(
-        children: List.generate(
-          tabs.length,
-          (index) => Expanded(
-            child: _buildTab(
-              label: tabs[index],
-              isSelected: index == currentIndex,
-              onTap: () => onTap(index),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          children: List.generate(
+            tabs.length,
+            (index) => Expanded(
+              child: _buildTab(
+                label: tabs[index],
+                isSelected: index == currentIndex,
+                onTap: () => onTap(index),
+              ),
             ),
           ),
         ),
-      ),
+        // Linha contínua embaixo
+        Row(
+          children: List.generate(
+            tabs.length,
+            (index) => Expanded(
+              child: Container(
+                height: 2,
+                color: index == currentIndex
+                    ? AppColors.primary
+                    : Get.theme.colorScheme.onSurface.withOpacity(0.2),
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -60,30 +69,18 @@ class AbelyTabBar extends StatelessWidget {
     required bool isSelected,
     required VoidCallback onTap,
   }) {
+    final textColor = Get.theme.colorScheme.onSurface;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(vertical: AppSpacing.md * 1.17),
-        decoration: BoxDecoration(
-          border: Border(
-            bottom: BorderSide(
-              color: isSelected
-                  ? Get.theme.colorScheme.primary
-                  : Get.theme.colorScheme.surface,
-              width: 3,
-            ),
-          ),
-        ),
+        padding: EdgeInsets.symmetric(vertical: AppSpacing.md),
         child: Text(
           label,
           textAlign: TextAlign.center,
           style: Get.textTheme.titleSmall?.copyWith(
-            fontSize: 15,
             fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-            letterSpacing: 0.2,
-            color: isSelected
-                ? Get.theme.colorScheme.primary
-                : Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
+            color: isSelected ? textColor : textColor.withOpacity(0.6),
           ),
         ),
       ),

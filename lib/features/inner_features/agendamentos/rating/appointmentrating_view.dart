@@ -9,6 +9,7 @@ import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/cards/card_widget.dart';
 import 'package:abely/core/widgets/media/avatar_widget.dart';
 import 'package:abely/core/widgets/inputs/switch_widget.dart';
+import 'package:abely/core/widgets/inputs/textarea_widget.dart';
 import 'package:abely/core/widgets/lists/listtile_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
@@ -160,33 +161,10 @@ class AppointmentRatingView extends StatelessWidget {
       children: [
         AbelyTitle(text: 'Deixe um comentário (opcional)'),
         AbelySpacer.small(),
-        TextFormField(
+        AbelyTextArea(
+          hint: 'Compartilhe sua experiência...',
           controller: controller.comentarioController,
           maxLines: 5,
-          maxLength: 500,
-          style: Get.textTheme.bodyLarge,
-          decoration: InputDecoration(
-            hintText: 'Compartilhe sua experiência...',
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(
-                color: Get.theme.colorScheme.outline,
-              ),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(
-                color: Get.theme.colorScheme.primary,
-                width: 2,
-              ),
-            ),
-            filled: true,
-            fillColor: Get.theme.colorScheme.surface,
-            counterText: '',
-          ),
         ),
         const SizedBox(height: 6),
         Obx(() => Text(

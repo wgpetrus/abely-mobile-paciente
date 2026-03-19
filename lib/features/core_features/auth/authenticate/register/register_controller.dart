@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 import 'package:abely/features/inner_features/perfil/setup/setup_view.dart';
 
 /// Gerencia o estado e fluxo da tela de cadastro.
@@ -26,7 +26,7 @@ class RegisterController extends GetxController {
 
     _carregando.value = false;
 
-    SnackbarService.success('Cadastro realizado com sucesso!');
+    AbelySnackbar.success('Cadastro realizado com sucesso!');
     
     Get.offAll(() => const SetupView());
   }

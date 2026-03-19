@@ -1,43 +1,46 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:abely/app_theme.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 /// Indicador de carregamento padronizado.
 ///
+/// IMPORTANTE: Usa SpinKitPumpingHeart para loading geral.
+/// Para loading de botão, usar FadingCircle (já implementado no AbelyButton).
+///
 /// Variações disponíveis:
-/// - [AbelyLoading.default]: Indicador padrão inline
-/// - [AbelyLoading.fullScreen]: Indicador em tela cheia com overlay
-/// - [AbelyLoading.inline]: Indicador pequeno inline
+/// - [AbelyLoading.general]: Indicador padrão inline (PumpingHeart)
+/// - [AbelyLoading.fullScreen]: Indicador em tela cheia com overlay (PumpingHeart)
+/// - [AbelyLoading.inline]: Indicador pequeno inline (PumpingHeart)
 ///
 /// Exemplo de uso:
 /// ```dart
-/// AbelyLoading.default()
+/// AbelyLoading.general()
 ///
 /// AbelyLoading.fullScreen()
 ///
 /// AbelyLoading.inline()
 /// ```
 class AbelyLoading extends StatelessWidget {
-  final double? size;
-  final Color? color;
+  final double size;
   final bool isFullScreen;
 
-  const AbelyLoading({
+  const AbelyLoading._({
     super.key,
-    this.size,
-    this.color,
+    required this.size,
     this.isFullScreen = false,
   });
 
-  /// Indicador padrão inline.
-  factory AbelyLoading.defaultLoading() {
-    return const AbelyLoading(
+  /// Indicador geral padrão inline.
+  factory AbelyLoading.general() {
+    return const AbelyLoading._(
       size: 40,
     );
   }
 
   /// Indicador em tela cheia com overlay.
   factory AbelyLoading.fullScreen() {
-    return const AbelyLoading(
+    return const AbelyLoading._(
       size: 50,
       isFullScreen: true,
     );
@@ -45,22 +48,16 @@ class AbelyLoading extends StatelessWidget {
 
   /// Indicador pequeno inline.
   factory AbelyLoading.inline() {
-    return const AbelyLoading(
+    return const AbelyLoading._(
       size: 24,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final indicator = SizedBox(
-      width: size,
-      height: size,
-      child: CircularProgressIndicator(
-        valueColor: AlwaysStoppedAnimation<Color>(
-          color ?? Get.theme.colorScheme.primary,
-        ),
-        strokeWidth: size != null && size! < 30 ? 2.5 : 3.5,
-      ),
+    final indicator = SpinKitPumpingHeart(
+      color: AppColors.primary,
+      size: size,
     );
 
     if (isFullScreen) {

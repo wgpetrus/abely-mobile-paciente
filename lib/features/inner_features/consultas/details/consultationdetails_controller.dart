@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/features/inner_features/agendamentos/schedule/scheduleappointment_view.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 
 /// Gerencia o estado e fluxo da tela de detalhes da consulta realizada.
 class ConsultationDetailsController extends GetxController {
@@ -44,12 +44,12 @@ class ConsultationDetailsController extends GetxController {
   /// Abre avaliação da consulta (implementação futura).
   void avaliarConsulta() {
     // TODO: Implementar tela de avaliação
-    SnackbarService.info('Funcionalidade de avaliação será implementada em breve');
+    AbelySnackbar.info('Funcionalidade de avaliação será implementada em breve');
   }
 
   /// Visualiza receita completa (implementação futura).
   void verReceita() {
     // TODO: Implementar visualização de receita
-    SnackbarService.info('Visualização de receita será implementada em breve');
+    AbelySnackbar.info('Visualização de receita será implementada em breve');
   }
 }

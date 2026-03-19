@@ -1,4 +1,4 @@
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 import 'package:abely/core/mocks/mock_data.dart';
 import 'package:get/get.dart';
 
@@ -50,11 +50,11 @@ class PrescriptionsController extends GetxController {
 
   /// Simula visualização de receita em PDF.
   void visualizarReceita(String id) {
-    SnackbarService.info('Visualização de PDF será implementada em breve');
+    AbelySnackbar.info('Visualização de PDF será implementada em breve');
   }
 
   /// Simula compartilhamento de receita.
   void compartilharReceita(String id) {
-    SnackbarService.success('Receita compartilhada!');
+    AbelySnackbar.success('Receita compartilhada!');
   }
 }

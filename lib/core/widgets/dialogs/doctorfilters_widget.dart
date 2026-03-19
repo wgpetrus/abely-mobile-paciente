@@ -5,6 +5,7 @@ import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/core/widgets/scaffold/divider_widget.dart';
 import 'package:abely/core/widgets/navigation/chip_widget.dart';
 import 'package:abely/core/widgets/inputs/dropdown_widget.dart';
+import 'package:abely/core/widgets/inputs/rangeslider_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/app_theme.dart';
 
@@ -116,27 +117,19 @@ class AbelyDoctorFilters {
             // Faixa de preço
             AbelyTitle(text: 'Faixa de preço'),
             SizedBox(height: AppSpacing.md),
-            Obx(() => Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    {'label': 'Todos', 'min': 0.0, 'max': 10000.0},
-                    {'label': 'Até R\$ 200', 'min': 0.0, 'max': 200.0},
-                    {'label': 'R\$ 200-400', 'min': 200.0, 'max': 400.0},
-                    {'label': 'R\$ 400+', 'min': 400.0, 'max': 10000.0},
-                  ].map((item) {
-                    final label = item['label'] as String;
-                    final min = item['min'] as double;
-                    final max = item['max'] as double;
-                    final isSelected =
-                        controller.faixaPrecoMin.value == min &&
-                            controller.faixaPrecoMax.value == max;
-                    return AbelyChip(
-                      label: label,
-                      isSelected: isSelected,
-                      onTap: () => controller.selecionarFaixaPreco(min, max),
-                    );
-                  }).toList(),
+            Obx(() => AbelyRangeSlider(
+                  min: 0,
+                  max: 1000,
+                  values: RangeValues(
+                    controller.faixaPrecoMin.value,
+                    controller.faixaPrecoMax.value,
+                  ),
+                  onChanged: (values) {
+                    controller.selecionarFaixaPreco(values.start, values.end);
+                  },
+                  prefix: 'R\$ ',
+                  divisions: 20,
+                  showLabels: true,
                 )),
 
             const SizedBox(height: 20),

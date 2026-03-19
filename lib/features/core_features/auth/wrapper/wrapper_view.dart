@@ -42,7 +42,7 @@ class WrapperView extends StatelessWidget {
           child: Container(
             height: Get.height * 0.075,
             alignment: Alignment.center,
-            child: AbelyLoading.defaultLoading(),
+            child: AbelyLoading.general(),
           ),
         ),
       ),

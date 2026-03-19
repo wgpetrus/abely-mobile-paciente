@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 
 /// Gerencia o estado e fluxo da tela de recuperação de senha.
 class PasswordRecoveryController extends GetxController {
@@ -23,7 +23,7 @@ class PasswordRecoveryController extends GetxController {
 
     _carregando.value = false;
 
-    SnackbarService.success('Link de recuperação enviado para seu email!');
+    AbelySnackbar.success('Link de recuperação enviado para seu email!');
     
     // volta para login após sucesso
     Get.back();
