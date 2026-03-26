@@ -68,7 +68,7 @@ class AbelyRangeSlider extends StatelessWidget {
           activeColor: Get.theme.colorScheme.primary,
           inactiveColor: Get.isDarkMode 
               ? AppColors.surfaceDark.withOpacity(0.3)
-              : AppColors.surfaceLight3,
+              : AppColors.borderLine,
           thumbShape: const SfThumbShape(),
           overlayShape: const SfOverlayShape(),
           trackShape: const SfTrackShape(),

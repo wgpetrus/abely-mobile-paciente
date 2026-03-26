@@ -29,6 +29,7 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
   final List<Widget>? actions;
   final VoidCallback? onBack;
   final Widget? searchField;
+  final Widget? leading;
 
   const AbelyAppBar({
     super.key,
@@ -37,6 +38,7 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.actions,
     this.onBack,
     this.searchField,
+    this.leading,
   });
 
   /// AppBar básica com título.
@@ -71,12 +73,14 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
     required List<Widget> actions,
     bool showBackButton = true,
     VoidCallback? onBack,
+    Widget? leading,
   }) {
     return AbelyAppBar(
       title: title,
       showBackButton: showBackButton,
       actions: actions,
       onBack: onBack,
+      leading: leading,
     );
   }
 
@@ -84,20 +88,20 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return AppBar(
       title: searchField ?? (title != null ? Text(title!) : null),
-      leading: showBackButton
+      leading: leading ?? (showBackButton
           ? IconButton(
               icon: const Icon(Icons.arrow_back_rounded, size: 24),
               onPressed: onBack ?? () => Get.back(),
             )
-          : null,
+          : null),
       actions: actions != null
           ? [
               ...actions!,
               SizedBox(width: AppSpacing.sm),
             ]
           : null,
-      leadingWidth: showBackButton ? 56 : null,
-      titleSpacing: showBackButton ? 0 : 16,
+      leadingWidth: (leading != null || showBackButton) ? 56 : null,
+      titleSpacing: (leading != null || showBackButton) ? 0 : 16,
       backgroundColor: Get.theme.colorScheme.primary,
       foregroundColor: Get.theme.colorScheme.onPrimary,
       elevation: 2,

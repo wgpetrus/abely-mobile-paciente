@@ -122,6 +122,7 @@ class AbelyBottomSheet {
   }) {
     return WoltModalSheetPage(
       hasSabGradient: false,
+      backgroundColor: Get.theme.scaffoldBackgroundColor,
       topBarTitle: title != null
           ? Text(
               title,
@@ -155,6 +156,7 @@ class AbelyBottomSheet {
   }) {
     return WoltModalSheetPage(
       hasSabGradient: false,
+      backgroundColor: Get.theme.scaffoldBackgroundColor,
       topBarTitle: title != null
           ? Text(
               title,
@@ -196,6 +198,7 @@ class AbelyBottomSheet {
   }) {
     return WoltModalSheetPage(
       hasSabGradient: false,
+      backgroundColor: Get.theme.scaffoldBackgroundColor,
       topBarTitle: title != null
           ? Text(
               title,

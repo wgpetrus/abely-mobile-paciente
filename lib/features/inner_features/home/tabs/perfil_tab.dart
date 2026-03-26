@@ -263,8 +263,11 @@ class PerfilTab extends StatelessWidget {
       AbelyDialog.confirm(
         message: 'Deseja realmente sair da sua conta?',
         onConfirm: () {
-          Get.back();
-          Get.offAll(() => const LoginView());
+          // fecha o dialog e aguarda antes de navegar
+          Navigator.of(context).pop();
+          Future.delayed(const Duration(milliseconds: 100), () {
+            controller.realizarLogout();
+          });
         },
       ),
     );

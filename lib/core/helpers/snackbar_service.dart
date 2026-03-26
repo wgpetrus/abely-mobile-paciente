@@ -43,7 +43,7 @@ class SnackbarService {
       toastLength: Toast.LENGTH_SHORT,
       gravity: ToastGravity.BOTTOM,
       timeInSecForIosWeb: duration?.inSeconds ?? 3,
-      backgroundColor: AppColors.info.withValues(alpha: 0.9),
+      backgroundColor: AppColors.secondary.withValues(alpha: 0.9),
       textColor: Colors.white,
       fontSize: 16.0,
     );

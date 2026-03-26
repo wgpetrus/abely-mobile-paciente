@@ -90,6 +90,26 @@ Usar sempre as constantes AppRadius e AppSpacing definidas em `app_theme.dart`.
 
 ---
 
+# Ícones (padrão do projeto)
+
+1. Padrão atual (regra principal)
+
+* Usar ícones do `fluent_ui` como primeira e única opção no código.
+* Não adicionar, importar ou usar outros pacotes de ícones (ex.: Material/Google) em widgets do app.
+
+2. Consulta (apenas referência, para quando faltar equivalente no `fluent_ui`)
+
+Se futuramente faltar um ícone equivalente no `fluent_ui`, esta referência indica conjuntos do `icons_plus` que podem ser usados como alternativa:
+
+* `Brands`: logos de empresas (com cores/visual pronto).
+* `BoxIcons`, `Bootstrap`, `ant design`: opções “compatíveis” (boa generalidade para ícones comuns).
+* `HeroIcons`, `Clarity`: ícones compatíveis (visual mais limpo/consistente).
+* `IonIcons`, `LineAwesome`: melhor para “logo em forma de ícone”.
+* `EvaIcons`: ícones mais decorativos (use somente quando fizer sentido no design).
+* `Iconsax`: estilo “8-80” (mistura de compatível e decorativo; escolher o que combinar com o restante).
+
+---
+
 # Processo obrigatório antes de gerar/editar widget
 
 A LLM deve:

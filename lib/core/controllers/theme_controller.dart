@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 /// Gerencia o tema do aplicativo (claro/escuro).
 class ThemeController extends GetxController {
+  // TODO: Decisão futura - GetStorage vs SharedPreferences
+  // Avaliar se mantém GetStorage ou migra para SharedPreferences (package aprovado)
   final _storage = GetStorage();
   final _isDark = false.obs;
   final _themeKey = 0.obs;

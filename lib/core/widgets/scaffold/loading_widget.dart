@@ -24,39 +24,44 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 class AbelyLoading extends StatelessWidget {
   final double size;
   final bool isFullScreen;
+  final Color? color;
 
   const AbelyLoading._({
     super.key,
     required this.size,
     this.isFullScreen = false,
+    this.color,
   });
 
   /// Indicador geral padrão inline.
-  factory AbelyLoading.general() {
-    return const AbelyLoading._(
+  factory AbelyLoading.general({Color? color}) {
+    return AbelyLoading._(
       size: 40,
+      color: color,
     );
   }
 
   /// Indicador em tela cheia com overlay.
-  factory AbelyLoading.fullScreen() {
-    return const AbelyLoading._(
+  factory AbelyLoading.fullScreen({Color? color}) {
+    return AbelyLoading._(
       size: 50,
       isFullScreen: true,
+      color: color,
     );
   }
 
   /// Indicador pequeno inline.
-  factory AbelyLoading.inline() {
-    return const AbelyLoading._(
+  factory AbelyLoading.inline({Color? color}) {
+    return AbelyLoading._(
       size: 24,
+      color: color,
     );
   }
 
   @override
   Widget build(BuildContext context) {
     final indicator = SpinKitPumpingHeart(
-      color: AppColors.primary,
+      color: color ?? AppColors.primary,
       size: size,
     );
 

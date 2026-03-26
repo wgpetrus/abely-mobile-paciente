@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/controllers/theme_controller.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/core/widgets/buttons/iconbutton_widget.dart';
 import 'package:abely/core/widgets/buttons/buttongroup_widget.dart';
@@ -40,22 +41,23 @@ class _DesignSystemTestViewState extends State<DesignSystemTestView> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Design System - Teste Visual'),
-        actions: [
-          IconButton(
-            icon: Icon(Get.isDarkMode ? Icons.light_mode : Icons.dark_mode),
-            onPressed: () => Get.changeThemeMode(
-              Get.isDarkMode ? ThemeMode.light : ThemeMode.dark,
+    final themeController = Get.find<ThemeController>();
+    
+    return Obx(
+      () => Scaffold(
+        appBar: AppBar(
+          title: const Text('Design System - Teste Visual'),
+          actions: [
+            IconButton(
+              icon: Icon(themeController.isDark ? Icons.light_mode : Icons.dark_mode),
+              onPressed: () => themeController.toggleTheme(),
             ),
-          ),
-        ],
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        children: [
-          _buildSection('Botões', [
+          ],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.all(AppSpacing.md),
+          children: [
+            _buildSection('Botões', [
             AbelyButton.primary(
               text: 'Primary',
               onPressed: () {},
@@ -577,6 +579,7 @@ class _DesignSystemTestViewState extends State<DesignSystemTestView> {
             const Text('Componentes serão adicionados aqui conforme implementação'),
           ]),
         ],
+      ),
       ),
     );
   }

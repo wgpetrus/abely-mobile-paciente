@@ -5,7 +5,7 @@ class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Figtree',
+      fontFamily: 'Poppins',
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         brightness: Brightness.light,
@@ -13,7 +13,7 @@ class AppTheme {
         surface: AppColors.surfaceLight,
         error: AppColors.error,
       ),
-      scaffoldBackgroundColor: AppColors.backgroundLight,
+      scaffoldBackgroundColor: AppColors.backgroundWhite,
       textTheme: _lightTextTheme,
       appBarTheme: AppBarTheme(
         backgroundColor: AppColors.primary,
@@ -21,7 +21,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         titleTextStyle: const TextStyle(
-          fontFamily: 'Figtree',
+          fontFamily: 'Poppins',
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: Colors.white,
@@ -49,7 +49,7 @@ class AppTheme {
             vertical: AppSpacing.md,
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Figtree',
+            fontFamily: 'Poppins',
             fontSize: 16,
             fontWeight: FontWeight.w500,
           ),
@@ -65,7 +65,7 @@ class AppTheme {
             vertical: AppSpacing.md,
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Figtree',
+            fontFamily: 'Poppins',
             fontSize: 16,
             fontWeight: FontWeight.w500,
           ),
@@ -81,7 +81,7 @@ class AppTheme {
   static ThemeData get darkTheme {
     return ThemeData(
       useMaterial3: true,
-      fontFamily: 'Figtree',
+      fontFamily: 'Poppins',
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         brightness: Brightness.dark,
@@ -97,10 +97,13 @@ class AppTheme {
         elevation: 0,
         centerTitle: true,
         titleTextStyle: const TextStyle(
-          fontFamily: 'Figtree',
+          fontFamily: 'Poppins',
           fontSize: 20,
           fontWeight: FontWeight.w600,
           color: Colors.white,
+        ),
+        iconTheme: const IconThemeData(
+          color: AppColors.backgroundDark, // ícones com cor do fundo escuro
         ),
       ),
       cardTheme: CardThemeData(
@@ -127,7 +130,7 @@ class AppTheme {
             vertical: AppSpacing.md,
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Figtree',
+            fontFamily: 'Poppins',
             fontSize: 16,
             fontWeight: FontWeight.w500,
           ),
@@ -143,7 +146,7 @@ class AppTheme {
             vertical: AppSpacing.md,
           ),
           textStyle: const TextStyle(
-            fontFamily: 'Figtree',
+            fontFamily: 'Poppins',
             fontSize: 16,
             fontWeight: FontWeight.w500,
           ),
@@ -157,39 +160,199 @@ class AppTheme {
   }
 
   static const TextTheme _lightTextTheme = TextTheme(
-    displayLarge: TextStyle(fontFamily: 'Figtree', fontSize: 57, fontWeight: FontWeight.w400),
-    displayMedium: TextStyle(fontFamily: 'Figtree', fontSize: 45, fontWeight: FontWeight.w400),
-    displaySmall: TextStyle(fontFamily: 'Figtree', fontSize: 36, fontWeight: FontWeight.w400),
-    headlineLarge: TextStyle(fontFamily: 'Figtree', fontSize: 32, fontWeight: FontWeight.w400),
-    headlineMedium: TextStyle(fontFamily: 'Figtree', fontSize: 28, fontWeight: FontWeight.w400),
-    headlineSmall: TextStyle(fontFamily: 'Figtree', fontSize: 24, fontWeight: FontWeight.w400),
-    titleLarge: TextStyle(fontFamily: 'Figtree', fontSize: 22, fontWeight: FontWeight.w500),
-    titleMedium: TextStyle(fontFamily: 'Figtree', fontSize: 16, fontWeight: FontWeight.w500),
-    titleSmall: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w500),
-    bodyLarge: TextStyle(fontFamily: 'Figtree', fontSize: 16, fontWeight: FontWeight.w400),
-    bodyMedium: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w400),
-    bodySmall: TextStyle(fontFamily: 'Figtree', fontSize: 12, fontWeight: FontWeight.w400),
-    labelLarge: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w500),
-    labelMedium: TextStyle(fontFamily: 'Figtree', fontSize: 12, fontWeight: FontWeight.w500),
-    labelSmall: TextStyle(fontFamily: 'Figtree', fontSize: 11, fontWeight: FontWeight.w500),
+    // Display styles (mantidos para compatibilidade)
+    displayLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 57,
+      fontWeight: FontWeight.w400,
+      height: 1.12,
+    ),
+    displayMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 45,
+      fontWeight: FontWeight.w400,
+      height: 1.16,
+    ),
+    displaySmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 36,
+      fontWeight: FontWeight.w600, // Heading 1 Semibold
+      height: 1.22, // 44/36
+    ),
+    // Headings (baseados no Figma)
+    headlineLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 32,
+      fontWeight: FontWeight.w600, // Heading 2 Semibold
+      height: 1.25, // 40/32
+    ),
+    headlineMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 28,
+      fontWeight: FontWeight.w600,
+      height: 1.14, // 32/28
+    ),
+    headlineSmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 24,
+      fontWeight: FontWeight.w600, // Heading 3 Semibold
+      height: 1.33, // 32/24
+    ),
+    // Titles (baseados no Figma)
+    titleLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 22,
+      fontWeight: FontWeight.w600,
+      height: 1.27, // 28/22
+    ),
+    titleMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+      height: 1.33, // 24/18
+    ),
+    titleSmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.43, // 20/14
+    ),
+    // Body (baseados no Figma)
+    bodyLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      height: 1.5, // 24/16
+    ),
+    bodyMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      height: 1.43, // 20/14
+    ),
+    bodySmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      height: 1.33, // 16/12
+    ),
+    // Labels (baseados no Figma)
+    labelLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.43, // 20/14
+    ),
+    labelMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 12,
+      fontWeight: FontWeight.w600, // Label Medium Semibold
+      height: 1.0, // 100%
+    ),
+    labelSmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 11,
+      fontWeight: FontWeight.w500,
+      height: 1.45, // 16/11
+    ),
   );
 
   static const TextTheme _darkTextTheme = TextTheme(
-    displayLarge: TextStyle(fontFamily: 'Figtree', fontSize: 57, fontWeight: FontWeight.w400),
-    displayMedium: TextStyle(fontFamily: 'Figtree', fontSize: 45, fontWeight: FontWeight.w400),
-    displaySmall: TextStyle(fontFamily: 'Figtree', fontSize: 36, fontWeight: FontWeight.w400),
-    headlineLarge: TextStyle(fontFamily: 'Figtree', fontSize: 32, fontWeight: FontWeight.w400),
-    headlineMedium: TextStyle(fontFamily: 'Figtree', fontSize: 28, fontWeight: FontWeight.w400),
-    headlineSmall: TextStyle(fontFamily: 'Figtree', fontSize: 24, fontWeight: FontWeight.w400),
-    titleLarge: TextStyle(fontFamily: 'Figtree', fontSize: 22, fontWeight: FontWeight.w500),
-    titleMedium: TextStyle(fontFamily: 'Figtree', fontSize: 16, fontWeight: FontWeight.w500),
-    titleSmall: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w500),
-    bodyLarge: TextStyle(fontFamily: 'Figtree', fontSize: 16, fontWeight: FontWeight.w400),
-    bodyMedium: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w400),
-    bodySmall: TextStyle(fontFamily: 'Figtree', fontSize: 12, fontWeight: FontWeight.w400),
-    labelLarge: TextStyle(fontFamily: 'Figtree', fontSize: 14, fontWeight: FontWeight.w500),
-    labelMedium: TextStyle(fontFamily: 'Figtree', fontSize: 12, fontWeight: FontWeight.w500),
-    labelSmall: TextStyle(fontFamily: 'Figtree', fontSize: 11, fontWeight: FontWeight.w500),
+    // Display styles (mantidos para compatibilidade)
+    displayLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 57,
+      fontWeight: FontWeight.w400,
+      height: 1.12,
+    ),
+    displayMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 45,
+      fontWeight: FontWeight.w400,
+      height: 1.16,
+    ),
+    displaySmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 36,
+      fontWeight: FontWeight.w600, // Heading 1 Semibold
+      height: 1.22, // 44/36
+    ),
+    // Headings (baseados no Figma)
+    headlineLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 32,
+      fontWeight: FontWeight.w600, // Heading 2 Semibold
+      height: 1.25, // 40/32
+    ),
+    headlineMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 28,
+      fontWeight: FontWeight.w600,
+      height: 1.14, // 32/28
+    ),
+    headlineSmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 24,
+      fontWeight: FontWeight.w600, // Heading 3 Semibold
+      height: 1.33, // 32/24
+    ),
+    // Titles (baseados no Figma)
+    titleLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 22,
+      fontWeight: FontWeight.w600,
+      height: 1.27, // 28/22
+    ),
+    titleMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 18,
+      fontWeight: FontWeight.w600,
+      height: 1.33, // 24/18
+    ),
+    titleSmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.43, // 20/14
+    ),
+    // Body (baseados no Figma)
+    bodyLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 16,
+      fontWeight: FontWeight.w400,
+      height: 1.5, // 24/16
+    ),
+    bodyMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 14,
+      fontWeight: FontWeight.w400,
+      height: 1.43, // 20/14
+    ),
+    bodySmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      height: 1.33, // 16/12
+    ),
+    // Labels (baseados no Figma)
+    labelLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.43, // 20/14
+    ),
+    labelMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 12,
+      fontWeight: FontWeight.w600, // Label Medium Semibold
+      height: 1.0, // 100%
+    ),
+    labelSmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 11,
+      fontWeight: FontWeight.w500,
+      height: 1.45, // 16/11
+    ),
   );
 }
 
@@ -213,41 +376,100 @@ class AppRadius {
 
 /// Paleta de cores do Figma.
 class AppColors {
-  // Cores de Marca
-  static const Color primary = Color(0xFFE73887);
-  static const Color primaryVariant1 = Color(0xFFB01686);
-  static const Color primaryVariant2 = Color(0xFF6E1F78);
+  // ========== PRIMARY (Verde Água) ==========
+  static const Color primary50 = Color(0xFFE6FAF7);
+  static const Color primary100 = Color(0xFFB3F1E8);
+  static const Color primary200 = Color(0xFF80E8D9);
+  static const Color primary300 = Color(0xFF4DDFCA);
+  static const Color primary400 = Color(0xFF1DD3B0);
+  static const Color primary = Color(0xFF1DD3B0); // 500 - MAIN
+  static const Color primary600 = Color(0xFF17A98D);
+  static const Color primary700 = Color(0xFF127F6A);
+  static const Color primary800 = Color(0xFF0C5547);
+  static const Color primary900 = Color(0xFF062B23);
 
-  // Cores de Superfície - Tema Claro
-  static const Color surfaceLight = Color(0xFFF6F7F9);
-  static const Color surfaceLight2 = Color(0xFFE6EAED);
-  static const Color surfaceLight3 = Color(0xFFD4D8E1);
-  static const Color backgroundLight = surfaceLight;
+  // ========== SECONDARY (Azul) ==========
+  static const Color secondary50 = Color(0xFFE6F0F2);
+  static const Color secondary100 = Color(0xFFB3D4DB);
+  static const Color secondary200 = Color(0xFF80B8C4);
+  static const Color secondary300 = Color(0xFF4D9CAD);
+  static const Color secondary400 = Color(0xFF1A8096);
+  static const Color secondary = Color(0xFF086375); // 500 - MAIN
+  static const Color secondary600 = Color(0xFF064F5E);
+  static const Color secondary700 = Color(0xFF053B46);
+  static const Color secondary800 = Color(0xFF03272F);
+  static const Color secondary900 = Color(0xFF021317);
 
-  // Cores de Superfície - Tema Escuro
-  static const Color backgroundDark = Color(0xFF191B34);
-  static const Color surfaceDark = Color(0xFF31324E);
+  // ========== ERROR (Vermelho) ==========
+  static const Color error50 = Color(0xFFFDE6E7);
+  static const Color error100 = Color(0xFFF9B3B4);
+  static const Color error200 = Color(0xFFF58082);
+  static const Color error300 = Color(0xFFF14D4F);
+  static const Color error400 = Color(0xFFED0C0F);
+  static const Color error = Color(0xFFED0C0F); // 500 - MAIN
+  static const Color error600 = Color(0xFFBE0A0C);
+  static const Color error700 = Color(0xFF8E0709);
+  static const Color error800 = Color(0xFF5F0506);
+  static const Color error900 = Color(0xFF2F0203);
 
-  // Cores Complementares - Tema Claro (originais perfeitas)
-  static const Color info = Color(0xFF0965E0);
-  static const Color infoLight = Color(0xFF019EE3);
-  static const Color success = Color(0xFF00B07F);
-  static const Color error = Color(0xFFD8113C);
-  static const Color warning = Color(0xFFB8BE12);
-  static const Color warningDark = Color(0xFFFE901D);
-  static const Color highlight = Color(0xFFAB0AE4);
+  // ========== WARNING (Amarelo) ==========
+  static const Color warning50 = Color(0xFFFFF5E6);
+  static const Color warning100 = Color(0xFFFEE3B3);
+  static const Color warning200 = Color(0xFFFED180);
+  static const Color warning300 = Color(0xFFFDBF4D);
+  static const Color warning400 = Color(0xFFFDB022);
+  static const Color warning = Color(0xFFFDB022); // 500 - MAIN
+  static const Color warning600 = Color(0xFFCA8D1B);
+  static const Color warning700 = Color(0xFF986A14);
+  static const Color warning800 = Color(0xFF65470E);
+  static const Color warning900 = Color(0xFF332307);
 
-  // Cores Complementares - Variações para Tema Escuro (melhor contraste)
-  static const Color infoDark = Color(0xFF4A9FFF);
-  static const Color infoLightDark = Color(0xFF3DB8F5);
-  static const Color successDark = Color(0xFF2DD4A8);
-  static const Color errorDark = Color(0xFFFF5C7C);
-  static const Color warningDarkMode = Color(0xFFD4DB3A);
-  static const Color warningDarkDark = Color(0xFFFFAA4D);
-  static const Color highlightDark = Color(0xFFC855F0);
+  // ========== SUCCESS (Verde) ==========
+  static const Color success50 = Color(0xFFE9F9F1);
+  static const Color success100 = Color(0xFFBFEFD6);
+  static const Color success200 = Color(0xFF95E5BB);
+  static const Color success300 = Color(0xFF6BDBA0);
+  static const Color success400 = Color(0xFF32D583);
+  static const Color success = Color(0xFF32D583); // 500 - MAIN
+  static const Color success600 = Color(0xFF28AA69);
+  static const Color success700 = Color(0xFF1E804F);
+  static const Color success800 = Color(0xFF145535);
+  static const Color success900 = Color(0xFF0A2B1A);
 
-  // Cores de Texto (usar Get.theme.colorScheme ao invés dessas)
-  static const Color textOnPrimary = Color(0xFFFFFFFF);
+  // ========== NEUTRAL/TEXT ==========
+  static const Color neutralWhite = Color(0xFFFFFFFF);
+  static const Color neutralLoud = Color(0xFF0D0D0D); // texto principal
+  static const Color neutralNormal = Color(0xFF4A4A4A); // texto secundário
+  static const Color neutralMuted = Color(0xFF717171); // texto terciário
+  static const Color neutralSubdued = Color(0xFFA0A0A0); // texto desabilitado
+  static const Color neutralDisabled = Color(
+    0xFFD4D4D4,
+  ); // texto muito desabilitado
+
+  // ========== BACKGROUND ==========
+  static const Color backgroundWhite = Color(0xFFFFFFFF);
+  static const Color backgroundNormal = Color(0xFFF5F5F5); // fundo padrão claro
+  static const Color backgroundSoft = Color(0xFFFAFAFA); // fundo suave
+
+  // ========== BORDER ==========
+  static const Color borderLine = Color(0xFFE0E0E0); // borda padrão
+  static const Color borderDisabled = Color(0xFFF0F0F0); // borda desabilitada
+
+  // ========== ALIASES PARA COMPATIBILIDADE ==========
+  // Tema Claro
+  static const Color surfaceLight = backgroundWhite;
+  static const Color backgroundLight = backgroundWhite;
+
+  // Tema Escuro (especificações customizadas)
+  static const Color backgroundDark = Color(
+    0xFF090C17,
+  ); // fundo escuro customizado
+  static const Color surfaceDark = Color(
+    0xFF1A1D2E,
+  ); // tom mais claro do fundo para cards/inputs
+
+  // Texto
+  static const Color textOnPrimary = neutralWhite;
 }
 
 /// Extensão para acessar ColorScheme via Get.theme.colors
@@ -257,24 +479,34 @@ extension ThemeColors on ThemeData {
 
 /// Extensão para acessar cores semânticas adaptadas ao tema
 extension SemanticColors on ThemeData {
-  /// Retorna a cor info apropriada para o tema atual
-  Color get info => brightness == Brightness.dark ? AppColors.infoDark : AppColors.info;
-  
+  /// Retorna a cor info apropriada para o tema atual (usa Secondary)
+  Color get info => brightness == Brightness.dark
+      ? AppColors.secondary400
+      : AppColors.secondary;
+
   /// Retorna a cor infoLight apropriada para o tema atual
-  Color get infoLight => brightness == Brightness.dark ? AppColors.infoLightDark : AppColors.infoLight;
-  
+  Color get infoLight => brightness == Brightness.dark
+      ? AppColors.secondary300
+      : AppColors.secondary400;
+
   /// Retorna a cor success apropriada para o tema atual
-  Color get success => brightness == Brightness.dark ? AppColors.successDark : AppColors.success;
-  
+  Color get success =>
+      brightness == Brightness.dark ? AppColors.success400 : AppColors.success;
+
   /// Retorna a cor error apropriada para o tema atual
-  Color get error => brightness == Brightness.dark ? AppColors.errorDark : AppColors.error;
-  
+  Color get error =>
+      brightness == Brightness.dark ? AppColors.error400 : AppColors.error;
+
   /// Retorna a cor warning apropriada para o tema atual
-  Color get warning => brightness == Brightness.dark ? AppColors.warningDarkMode : AppColors.warning;
-  
+  Color get warning =>
+      brightness == Brightness.dark ? AppColors.warning400 : AppColors.warning;
+
   /// Retorna a cor warningDark apropriada para o tema atual
-  Color get warningDark => brightness == Brightness.dark ? AppColors.warningDarkDark : AppColors.warningDark;
-  
-  /// Retorna a cor highlight apropriada para o tema atual
-  Color get highlight => brightness == Brightness.dark ? AppColors.highlightDark : AppColors.highlight;
+  Color get warningDark => brightness == Brightness.dark
+      ? AppColors.warning600
+      : AppColors.warning600;
+
+  /// Retorna a cor highlight apropriada para o tema atual (usa Primary)
+  Color get highlight =>
+      brightness == Brightness.dark ? AppColors.primary400 : AppColors.primary;
 }

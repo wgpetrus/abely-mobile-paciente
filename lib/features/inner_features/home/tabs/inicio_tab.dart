@@ -11,6 +11,7 @@ import 'package:abely/features/inner_features/configuracoes/notifications/notifi
 import 'package:abely/features/inner_features/home/tabs/inicio_controller.dart';
 import 'package:abely/core/helpers/appwrite_client.dart';
 import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
+import 'package:abely/design_system_test_view.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
@@ -34,6 +35,7 @@ class InicioTab extends StatelessWidget {
             AbelyAppBar.withActions(
               title: 'Início',
               showBackButton: false,
+              leading: _buildDesignSystemButton(),
               actions: [_buildNotificationIcon()],
             ),
             Expanded(
@@ -185,6 +187,16 @@ class InicioTab extends StatelessWidget {
           },
         ),
       ],
+    );
+  }
+
+  /// Botão para acessar tela de teste do Design System.
+  Widget _buildDesignSystemButton() {
+    return IconButton(
+      icon: const Icon(FluentIcons.wrench_24_regular),
+      color: Get.theme.colorScheme.onPrimary,
+      onPressed: () => Get.to(() => const DesignSystemTestView()),
+      tooltip: 'Design System',
     );
   }
 

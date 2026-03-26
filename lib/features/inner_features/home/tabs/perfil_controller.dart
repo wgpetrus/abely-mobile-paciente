@@ -1,4 +1,5 @@
 import 'package:abely/core/mocks/mock_data.dart';
+import 'package:abely/features/core_features/auth/authenticate/login/login_view.dart';
 import 'package:abely/features/inner_features/perfil/edit/editprofile_binding.dart';
 import 'package:abely/features/inner_features/perfil/edit/editprofile_view.dart';
 import 'package:abely/features/inner_features/perfil/edit/editdocuments_view.dart';
@@ -65,6 +66,12 @@ class PerfilController extends GetxController {
 
   /// Realiza logout do usuário.
   void realizarLogout() {
-    // limpar sessão e navegar para /auth (futura implementação)
+    // TODO: Implementação futura - Limpar sessão
+    // - Limpar GetStorage (idioma pode manter)
+    // - Fazer logout do Firebase Auth
+    // - Limpar cache local se houver
+    
+    // Navegar para Login (limpa pilha de navegação)
+    Get.offAll(() => const LoginView());
   }
 }
