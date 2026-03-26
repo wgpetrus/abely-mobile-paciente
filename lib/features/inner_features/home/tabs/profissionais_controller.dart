@@ -1,6 +1,6 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/medicos/search/searchdoctors_view.dart';
-import 'package:abely/features/inner_features/medicos/profile/doctorprofile_view.dart';
+import 'package:abely/features/inner_features/medicos/busca/buscar_medicos_view.dart';
+import 'package:abely/features/inner_features/medicos/perfil/perfil_medico_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Profissionais.
@@ -198,13 +198,13 @@ class ProfissionaisController extends GetxController {
 
   /// Navega para busca avançada de médicos.
   void navegarParaBuscaAvancada() {
-    Get.to(() => const SearchDoctorsView());
+    Get.to(() => const BuscarMedicosView());
   }
 
   /// Navega para perfil do médico.
   void navegarParaPerfilMedico(String medicoId) {
     Get.to(
-      () => const DoctorProfileView(),
+      () => const PerfilMedicoView(),
       arguments: medicoId,
     );
   }

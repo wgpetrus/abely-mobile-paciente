@@ -1,34 +1,31 @@
 Feature de autenticação do aplicativo Abely.
 
 Objetivo:
-Gerenciar o fluxo completo de autenticação do usuário, desde o primeiro acesso até o login/logout.
+Gerenciar o fluxo completo de autenticação do usuário, desde o primeiro acesso até o login.
 
 Fluxos principais:
 1. Wrapper - verifica estado do usuário e redireciona para tela apropriada
-2. Onboarding - apresentação inicial do app (3 telas, exibido apenas uma vez)
-3. Welcome - tela de escolha entre login/cadastro (exibido apenas na primeira vez)
-4. Login - autenticação com email/senha
-5. Register - cadastro de nova conta
-6. Password Recovery - recuperação de senha por email
+2. Selecionar Idioma - escolha de idioma inicial do app (exibido apenas uma vez)
+3. Autenticar/Entrar - login com email/senha ou redes sociais (Google, Apple, Instagram)
+4. Autenticar/OTP - verificação de código OTP via bottomsheet
 
 Dependências externas:
-- Nenhuma (dados mockados em controllers)
-- Futura integração com Backend Auth
+- Backend Auth (integração futura)
+- Providers sociais: Google, Apple, Instagram/Facebook
 
 Restrições e decisões de arquitetura:
 - Navegação direta com Get.to(), Get.off(), Get.offAll() (não usa rotas nomeadas)
-- Welcome screen aparece apenas uma vez após onboarding
-- Após primeira vez, navegação direta entre Login/Register
-- Wrapper verifica: onboarding visto → autenticado → perfil completo
+- Wrapper verifica: idioma selecionado → autenticado → perfil completo
 - Controllers usam dados mockados (sempre retornam sucesso)
 - Validação apenas no onSubmit, não no onChange
-- Sem back button em Login/Register (navegação interna apenas)
-- Password Recovery é única tela com back button
+- OTP é exibido via bottomsheet (AbelyBottomSheet.simple) após login social
+- Login social abre OTP automaticamente após autenticação
+- Seleção de idioma persiste em SharedPreferences
 
 Estrutura:
 - wrapper/ - tela inicial de verificação de estado
-- onboarding/ - apresentação do app
-- welcome/ - escolha login/cadastro
-- authenticate/ - login, register, password recovery
+- selecionaridioma/ - escolha de idioma inicial
+- autenticar/entrar/ - login com email/senha e social
+- autenticar/otp/ - verificação de código OTP (bottomsheet)
 
-Estado atual: Implementado com dados mockados, pronto para integração com Backend.
+Estado atual: Implementado com dados mockados, pronto para integração com Backend Auth.

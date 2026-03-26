@@ -1,9 +1,9 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/agendamentos/details/appointmentdetails_view.dart';
-import 'package:abely/features/inner_features/consultas/details/consultationdetails_view.dart';
-import 'package:abely/features/inner_features/medicos/profile/doctorprofile_view.dart';
-import 'package:abely/features/inner_features/medicos/search/searchdoctors_view.dart';
-import 'package:abely/features/inner_features/clinica/emergency/emergency_view.dart';
+import 'package:abely/features/inner_features/agendamentos/detalhes/detalhes_agendamento_view.dart';
+import 'package:abely/features/inner_features/consultas/detalhes/detalhes_consulta_view.dart';
+import 'package:abely/features/inner_features/medicos/perfil/perfil_medico_view.dart';
+import 'package:abely/features/inner_features/medicos/busca/buscar_medicos_view.dart';
+import 'package:abely/features/inner_features/clinica/emergencia/emergencia_view.dart';
 import 'package:abely/features/inner_features/home/home_controller.dart';
 import 'package:get/get.dart';
 
@@ -46,12 +46,12 @@ class InicioController extends GetxController {
       
       if (agendamento['status'] == 'concluido') {
         Get.to(
-          () => const ConsultationDetailsView(),
+          () => const DetalhesConsultaView(),
           arguments: agendamento['id'],
         );
       } else {
         Get.to(
-          () => const AppointmentDetailsView(),
+          () => const DetalhesAgendamentoView(),
           arguments: agendamento['id'],
         );
       }
@@ -60,7 +60,7 @@ class InicioController extends GetxController {
 
   /// Navega para página de agendar consulta.
   void navegarParaAgendarConsulta() {
-    Get.to(() => const SearchDoctorsView());
+    Get.to(() => const BuscarMedicosView());
   }
 
   /// Navega para página de histórico.
@@ -71,13 +71,13 @@ class InicioController extends GetxController {
 
   /// Navega para página de emergência.
   void navegarParaEmergencia() {
-    Get.to(() => const EmergencyView());
+    Get.to(() => const EmergenciaView());
   }
 
   /// Navega para perfil do médico.
   void navegarParaPerfilMedico(String medicoId) {
     Get.to(
-      () => const DoctorProfileView(),
+      () => const PerfilMedicoView(),
       arguments: medicoId,
     );
   }

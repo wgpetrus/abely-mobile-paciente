@@ -1,20 +1,32 @@
-Feature: Pagamentos
+Feature de pagamentos no aplicativo Abely.
 
 Objetivo:
-Gerenciar pagamentos de consultas, histórico de transações e confirmações.
+Gerenciar pagamentos de consultas, histórico de transações e confirmações de pagamento.
 
 Fluxos principais:
-- Realizar pagamento de consulta
-- Visualizar detalhes de pagamento específico
-- Consultar histórico de pagamentos
-- Exibir confirmação de pagamento bem-sucedido
+1. Pagamento - realização de pagamento de consulta (seleção de forma de pagamento)
+2. Detalhes - visualização de detalhes de pagamento específico
+3. Histórico - consulta de histórico completo de pagamentos
+4. Sucesso - confirmação visual de pagamento bem-sucedido
 
-Dependências:
-- Nenhum repository próprio ainda (dados mockados)
-- Futura integração com gateway de pagamento
-- Widgets core para UI (AbelyButton, AbelyCard, etc)
+Dependências externas:
+- MockData para dados de pagamentos
+- Futura integração com gateway de pagamento (Stripe, PagSeguro, etc)
+- Widgets core para UI (AbelyButton, AbelyCard, AbelyBadge)
 
-Restrições:
-- Fase MVP: dados mockados, sem integração com backend
-- Foco em UI e navegação funcional
-- Lógica de negócio e integração com gateway será implementada posteriormente
+Restrições e decisões de arquitetura:
+- Dados mockados (sem integração com gateway ainda)
+- Navegação direta com Get.to() (não usa rotas nomeadas)
+- Controllers simples sem binding (Get.put direto na view)
+- Formas de pagamento: Cartão de crédito, Cartão de débito, PIX, Boleto, Pagar na clínica
+- Status de pagamento: pendente, pago, cancelado
+- TODO: Adicionar status de reembolso antes de integrar gateway
+
+Estrutura:
+- pagamento_view.dart - tela principal de pagamento
+- pagamento_controller.dart - gerencia fluxo de pagamento
+- detalhes/ - visualização de detalhes do pagamento
+- historico/ - histórico completo de pagamentos
+- sucesso/ - confirmação de pagamento bem-sucedido
+
+Estado atual: Implementado com dados mockados, aguardando integração com gateway de pagamento.

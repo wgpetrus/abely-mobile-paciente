@@ -7,7 +7,7 @@ import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
-import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
+import 'package:abely/features/inner_features/configuracoes/notificacoes/notificacoes_view.dart';
 import 'package:abely/features/inner_features/home/tabs/inicio_controller.dart';
 import 'package:abely/core/helpers/appwrite_client.dart';
 import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
@@ -210,7 +210,7 @@ class InicioTab extends StatelessWidget {
         IconButton(
           icon: const Icon(FluentIcons.alert_24_regular),
           color: Get.theme.colorScheme.onPrimary,
-          onPressed: () => Get.to(() => const NotificationsView()),
+          onPressed: () => Get.to(() => const NotificacoesView()),
         ),
         if (contagemNaoLidas > 0)
           Positioned(

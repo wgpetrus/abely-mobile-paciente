@@ -549,32 +549,6 @@ class MockData {
         'ultimaAtualizacao': DateTime(2025, 12, 1),
       },
     },
-    'anamnese': {
-      'pergunta1': {
-        'texto': 'Quais sintomas você está sentindo?',
-        'resposta': ['Ansiedade', 'Estresse', 'Insônia'],
-      },
-      'pergunta2': {
-        'texto': 'Você fuma?',
-        'resposta': 'Não',
-      },
-      'pergunta3': {
-        'texto': 'Você consome bebidas alcoólicas?',
-        'resposta': 'Socialmente',
-      },
-      'pergunta4': {
-        'texto': 'Possui histórico familiar de doenças?',
-        'resposta': ['Hipertensão', 'Diabetes'],
-      },
-      'pergunta5': {
-        'texto': 'Pratica atividades físicas regularmente?',
-        'resposta': 'Sim, 3x por semana',
-      },
-      'pergunta6': {
-        'texto': 'Qual o motivo principal da consulta?',
-        'resposta': 'Melhorar qualidade de vida e controlar ansiedade',
-      },
-    },
     'preferencias': {
       'notificacoes': true,
       'lembreteConsulta': true,

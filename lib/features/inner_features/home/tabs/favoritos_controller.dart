@@ -1,6 +1,7 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/medicos/profile/doctorprofile_view.dart';
-import 'package:abely/features/inner_features/agendamentos/schedule/scheduleappointment_view.dart';
+import 'package:abely/features/inner_features/medicos/perfil/perfil_medico_view.dart';
+import 'package:abely/features/inner_features/agendamentos/agendar/agendar_consulta_view.dart';
+import 'package:abely/features/inner_features/home/home_controller.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Favoritos.
@@ -34,7 +35,7 @@ class FavoritosController extends GetxController {
   /// Navega para perfil do médico.
   void navegarParaPerfilMedico(String medicoId) {
     Get.to(
-      () => const DoctorProfileView(),
+      () => const PerfilMedicoView(),
       arguments: medicoId,
     );
   }
@@ -42,19 +43,18 @@ class FavoritosController extends GetxController {
   /// Navega para agendamento de consulta.
   void navegarParaAgendamento(String medicoId) {
     Get.to(
-      () => const ScheduleAppointmentView(),
+      () => const AgendarConsultaView(),
       arguments: medicoId,
     );
   }
 
   /// Navega para aba Profissionais.
   void navegarParaProfissionais() {
-    final homeController = Get.find<dynamic>();
     try {
-      // tenta acessar o método mudarAba do HomeController
+      final homeController = Get.find<HomeController>();
       homeController.mudarAba(1); // índice 1 = aba Profissionais
     } catch (e) {
-      // fallback silencioso se não conseguir acessar
+      // fallback silencioso se HomeController não estiver registrado
     }
   }
 }

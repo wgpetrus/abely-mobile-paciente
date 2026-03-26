@@ -1,8 +1,8 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/agendamentos/reschedule/rescheduleappointment_view.dart';
-import 'package:abely/features/inner_features/agendamentos/details/appointmentdetails_view.dart';
-import 'package:abely/features/inner_features/consultas/details/consultationdetails_view.dart';
-import 'package:abely/features/inner_features/agendamentos/cancel/cancelappointment_view.dart';
+import 'package:abely/features/inner_features/agendamentos/reagendar/reagendar_agendamento_view.dart';
+import 'package:abely/features/inner_features/agendamentos/detalhes/detalhes_agendamento_view.dart';
+import 'package:abely/features/inner_features/consultas/detalhes/detalhes_consulta_view.dart';
+import 'package:abely/features/inner_features/agendamentos/cancelar/cancelar_agendamento_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Agendamentos.
@@ -73,7 +73,7 @@ class AgendamentosController extends GetxController {
     if (agendamento == null) return;
 
     Get.to(
-      () => const RescheduleView(),
+      () => const ReagendarAgendamentoView(),
       arguments: {
         'agendamentoId': agendamentoId,
         'medicoId': agendamento['medicoId'],
@@ -90,13 +90,13 @@ class AgendamentosController extends GetxController {
     if (agendamento['status'] == 'concluido') {
       // Consulta realizada - mostra histórico com prescrições
       Get.to(
-        () => const ConsultationDetailsView(),
+        () => const DetalhesConsultaView(),
         arguments: agendamentoId,
       );
     } else {
       // Agendamento futuro ou cancelado - mostra detalhes do agendamento
       Get.to(
-        () => const AppointmentDetailsView(),
+        () => const DetalhesAgendamentoView(),
         arguments: agendamentoId,
       );
     }
@@ -105,7 +105,7 @@ class AgendamentosController extends GetxController {
   /// Navega para cancelamento do agendamento.
   void navegarParaCancelar(String agendamentoId) {
     Get.to(
-      () => const CancelAppointmentView(),
+      () => const CancelarAgendamentoView(),
       arguments: agendamentoId,
     );
   }

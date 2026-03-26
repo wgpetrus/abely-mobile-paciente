@@ -1,19 +1,26 @@
-Feature: Consultas
+Feature de consultas realizadas no aplicativo Abely.
 
 Objetivo:
-Gerenciar informações de consultas realizadas, incluindo detalhes e receitas médicas.
+Gerenciar informações de consultas já realizadas, incluindo detalhes, prescrições e receitas médicas.
 
 Fluxos principais:
-- Visualizar detalhes de consulta realizada
-- Acessar receitas médicas emitidas pelo profissional
-- Consultar histórico de consultas
+1. Detalhes - visualização completa de consulta realizada (data, médico, observações, prescrição)
+2. Receitas - visualização de receitas médicas emitidas pelo profissional
 
-Dependências:
-- Nenhum repository próprio ainda (dados mockados)
-- Navegação via tabs de home (agendamentos_tab - histórico)
-- Widgets core para UI (AbelyCard, AbelyListTile, etc)
+Dependências externas:
+- MockData para dados de consultas e receitas
+- Navegação via AgendamentosController (tab de agendamentos - histórico)
+- Widgets core para UI (AbelyCard, AbelyListTile, AbelyBadge)
 
-Restrições:
-- Fase MVP: dados mockados, sem integração com backend
-- Foco em UI e navegação funcional
-- Lógica de negócio será implementada posteriormente
+Restrições e decisões de arquitetura:
+- Dados mockados (sem integração com backend ainda)
+- Navegação direta com Get.to() (não usa rotas nomeadas)
+- Controllers simples sem binding (Get.put direto na view)
+- Consultas são agendamentos com status "concluido"
+- Receitas têm validade de 30 dias após emissão
+
+Estrutura:
+- detalhes/ - visualização de detalhes da consulta realizada
+- receitas/ - visualização de receitas médicas (ativas e vencidas)
+
+Estado atual: Implementado com dados mockados, pronto para integração com backend.

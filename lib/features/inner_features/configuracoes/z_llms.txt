@@ -1,19 +1,29 @@
-Feature: Configurações
+Feature de configurações do aplicativo Abely.
 
 Objetivo:
-Gerenciar configurações do aplicativo, notificações e páginas legais/informativas.
+Gerenciar configurações do aplicativo, preferências de notificações e páginas legais/informativas.
 
 Fluxos principais:
-- Ajustar configurações do aplicativo
-- Gerenciar preferências de notificações
-- Acessar páginas legais (sobre, política de privacidade, termos de uso)
+1. Configurações gerais - ajustes de notificações push e email
+2. Notificações - gerenciamento detalhado de preferências de notificações
+3. Páginas legais - sobre, política de privacidade, termos de uso
 
-Dependências:
-- Nenhum repository próprio ainda (dados mockados)
-- Navegação via tabs de home (perfil_tab)
-- Widgets core para UI (AbelySwitch, AbelyListTile, etc)
+Dependências externas:
+- MockData para preferências do usuário
+- Navegação via PerfilController (tab de perfil no home)
+- Widgets core para UI (AbelySwitch, AbelyListTile, AbelyAppBar)
 
-Restrições:
-- Fase MVP: dados mockados, sem persistência de configurações
-- Foco em UI e navegação funcional
-- Lógica de persistência será implementada posteriormente
+Restrições e decisões de arquitetura:
+- Dados mockados (sem persistência real ainda)
+- Navegação direta com Get.to() (não usa rotas nomeadas)
+- Controllers simples sem binding (Get.put direto na view)
+- Configurações salvas temporariamente no MockData
+- Páginas legais são views estáticas (sem controller)
+
+Estrutura:
+- configuracoes_view.dart - tela principal de configurações
+- configuracoes_controller.dart - gerencia estado das configurações
+- notificacoes/ - gerenciamento detalhado de notificações
+- legal/ - páginas estáticas (sobre, política de privacidade, termos de uso)
+
+Estado atual: Implementado com dados mockados, aguardando integração com SharedPreferences para persistência.

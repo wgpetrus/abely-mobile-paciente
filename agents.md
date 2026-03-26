@@ -14,7 +14,6 @@ Arquivos globais de referência:
 - `llms/coments-llms.txt`: padrão de comentários e documentação.
 - `llms/debugs-llms.txt`: fluxo de debug e investigação.
 - `llms/widgets4llms.txt`: catálogo oficial de widgets padrão do projeto (uso e variações).
-- `llms/onboarding-llms.txt`: regras para fluxos de onboarding/setup inicial.
 
 Exemplo de instrução local por área:
 - `lib/core/widgets/z_llms.txt`

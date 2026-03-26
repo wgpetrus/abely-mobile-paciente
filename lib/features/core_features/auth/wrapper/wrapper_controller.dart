@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
-import 'package:abely/features/core_features/auth/selectlanguage/selectlanguage_view.dart';
-import 'package:abely/features/core_features/auth/authenticate/login/login_view.dart';
+import 'package:abely/features/core_features/auth/selecionaridioma/selecionar_idioma_view.dart';
+import 'package:abely/features/core_features/auth/autenticar/entrar/login_view.dart';
 import 'package:abely/features/inner_features/home/home_view.dart';
 
 /// Gerencia o estado e fluxo da tela de wrapper (checkpoint inicial).

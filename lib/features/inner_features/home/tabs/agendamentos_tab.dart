@@ -5,7 +5,7 @@ import 'package:abely/core/widgets/navigation/tabbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
-import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
+import 'package:abely/features/inner_features/configuracoes/notificacoes/notificacoes_view.dart';
 import 'package:abely/features/inner_features/home/tabs/agendamentos_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
@@ -129,7 +129,7 @@ class AgendamentosTab extends StatelessWidget {
         IconButton(
           icon: const Icon(FluentIcons.alert_24_regular),
           color: Get.theme.colorScheme.onPrimary,
-          onPressed: () => Get.to(() => const NotificationsView()),
+          onPressed: () => Get.to(() => const NotificacoesView()),
         ),
         if (contagemNaoLidas > 0)
           Positioned(

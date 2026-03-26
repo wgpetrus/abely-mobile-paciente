@@ -1,12 +1,11 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/core_features/auth/authenticate/login/login_view.dart';
-import 'package:abely/features/inner_features/perfil/edit/editprofile_binding.dart';
-import 'package:abely/features/inner_features/perfil/edit/editprofile_view.dart';
-import 'package:abely/features/inner_features/perfil/edit/editdocuments_view.dart';
-import 'package:abely/features/inner_features/perfil/edit/editanamnesis_view.dart';
-import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
-import 'package:abely/features/inner_features/configuracoes/settings_view.dart';
-import 'package:abely/features/inner_features/configuracoes/legal/about_view.dart';
+import 'package:abely/features/core_features/auth/autenticar/entrar/login_view.dart';
+import 'package:abely/features/inner_features/perfil/editar/editar_perfil_binding.dart';
+import 'package:abely/features/inner_features/perfil/editar/editar_perfil_view.dart';
+import 'package:abely/features/inner_features/perfil/editar/editar_documentos_view.dart';
+import 'package:abely/features/inner_features/configuracoes/notificacoes/notificacoes_view.dart';
+import 'package:abely/features/inner_features/configuracoes/configuracoes_view.dart';
+import 'package:abely/features/inner_features/configuracoes/legal/sobre_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Perfil.
@@ -33,35 +32,29 @@ class PerfilController extends GetxController {
 
   /// Navega para edição de perfil.
   void navegarParaEditarPerfil() {
-    EditProfileBinding().dependencies();
-    Get.to(() => const EditProfileView());
+    EditarPerfilBinding().dependencies();
+    Get.to(() => const EditarPerfilView());
   }
 
   /// Navega para edição de documentos.
   void navegarParaEditarDocumentos() {
-    EditProfileBinding().dependencies();
-    Get.to(() => const EditDocumentsView());
-  }
-
-  /// Navega para edição de anamnese.
-  void navegarParaEditarAnamnese() {
-    EditProfileBinding().dependencies();
-    Get.to(() => const EditAnamnesisView());
+    EditarPerfilBinding().dependencies();
+    Get.to(() => const EditarDocumentosView());
   }
 
   /// Navega para notificações.
   void navegarParaNotificacoes() {
-    Get.to(() => const NotificationsView());
+    Get.to(() => const NotificacoesView());
   }
 
   /// Navega para configurações.
   void navegarParaConfiguracoes() {
-    Get.to(() => const SettingsView());
+    Get.to(() => const ConfiguracoesView());
   }
 
   /// Navega para sobre.
   void navegarParaSobre() {
-    Get.to(() => const AboutView());
+    Get.to(() => const SobreView());
   }
 
   /// Realiza logout do usuário.

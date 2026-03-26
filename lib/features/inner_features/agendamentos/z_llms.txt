@@ -1,21 +1,32 @@
-Feature: Agendamentos
+Feature de agendamentos de consultas no aplicativo Abely.
 
 Objetivo:
 Gerenciar todo o ciclo de vida de agendamentos de consultas médicas, desde a criação até avaliação pós-consulta.
 
 Fluxos principais:
-- Visualizar detalhes de agendamento existente
-- Agendar nova consulta (seleção de data, horário e confirmação)
-- Reagendar consulta existente (seleção de nova data, horário e confirmação)
-- Cancelar agendamento
-- Avaliar consulta realizada e exibir confirmação de avaliação
+1. Agendar - criação de novo agendamento (seleção de médico, data, horário e confirmação)
+2. Detalhes - visualização de informações completas do agendamento
+3. Reagendar - alteração de data/horário de agendamento existente
+4. Cancelar - cancelamento de agendamento com motivo
+5. Avaliação - avaliação de consulta realizada com nota e comentário
 
-Dependências:
-- Nenhum repository próprio ainda (dados mockados)
-- Navegação via tabs de home (agendamentos_tab)
-- Widgets core para UI (AbelyButton, AbelyCalendar, AbelyTimeSlot, etc)
+Dependências externas:
+- MockData para dados de agendamentos e médicos
+- Navegação via AgendamentosController (tab de agendamentos no home)
+- Widgets core para UI (AbelyButton, AbelyCalendar, AbelyTimeSlot, AbelyDialog)
 
-Restrições:
-- Fase MVP: dados mockados, sem integração com backend
-- Foco em UI e navegação funcional
-- Lógica de negócio será implementada posteriormente
+Restrições e decisões de arquitetura:
+- Dados mockados (sem integração com backend ainda)
+- Navegação direta com Get.to() (não usa rotas nomeadas)
+- Controllers simples sem binding (Get.put direto na view)
+- Validação apenas no onSubmit, não no onChange
+- Fluxos multi-etapas usam PageView com controle de página
+
+Estrutura:
+- agendar/ - fluxo de criação de agendamento (3 páginas: data, horário, confirmação)
+- detalhes/ - visualização de detalhes do agendamento
+- reagendar/ - fluxo de reagendamento (3 páginas: data, horário, confirmação)
+- cancelar/ - cancelamento com seleção de motivo
+- avaliacao/ - avaliação pós-consulta e tela de sucesso
+
+Estado atual: Implementado com dados mockados, pronto para integração com backend.

@@ -1,19 +1,27 @@
-Feature: Médicos
+Feature de médicos/profissionais no aplicativo Abely.
 
 Objetivo:
-Permitir busca e visualização de perfis de médicos disponíveis na plataforma.
+Permitir busca, filtragem e visualização de perfis de médicos disponíveis na plataforma.
 
 Fluxos principais:
-- Buscar médicos por nome, especialidade ou filtros
-- Visualizar perfil completo do médico (especialidade, avaliação, horários, etc)
-- Favoritar médico (integração com feature favoritos)
+1. Busca - busca avançada de médicos com filtros (especialidade, avaliação, preço, disponibilidade)
+2. Perfil - visualização completa do perfil do médico (bio, formação, experiência, horários, avaliação)
 
-Dependências:
-- Nenhum repository próprio ainda (dados mockados)
-- Navegação via tabs de home (profissionais_tab)
-- Widgets core para UI (AbelyDoctorCard, AbelySearchBar, AbelyRating, etc)
+Dependências externas:
+- MockData para dados de médicos e especialidades
+- Navegação via ProfissionaisController (tab de profissionais no home)
+- Widgets core para UI (AbelyDoctorCard, AbelySearchBar, AbelyRating, AbelyChip)
 
-Restrições:
-- Fase MVP: dados mockados, sem integração com backend
-- Foco em UI e navegação funcional
-- Lógica de negócio será implementada posteriormente
+Restrições e decisões de arquitetura:
+- Dados mockados (sem integração com backend ainda)
+- Navegação direta com Get.to() (não usa rotas nomeadas)
+- Controllers simples sem binding (Get.put direto na view)
+- Busca e filtros aplicados localmente no MockData
+- Sistema de favoritos integrado com estatísticas do usuário
+- Filtros: especialidade, avaliação mínima, faixa de preço, período de disponibilidade
+
+Estrutura:
+- busca/ - busca avançada com múltiplos filtros
+- perfil/ - visualização completa do perfil do médico
+
+Estado atual: Implementado com dados mockados, pronto para integração com backend.

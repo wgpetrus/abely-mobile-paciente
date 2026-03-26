@@ -1,19 +1,25 @@
-Feature: Clínica
+Feature de informações da clínica no aplicativo Abely.
 
 Objetivo:
-Fornecer informações sobre a clínica, incluindo localização e contatos de emergência.
+Fornecer informações sobre a clínica, incluindo localização, contatos e emergência.
 
 Fluxos principais:
-- Visualizar mapa com localização da clínica
-- Acessar informações de contato de emergência
-- Obter direções para a clínica
+1. Emergência - contatos de emergência 24h da clínica
+2. Mapa - visualização da localização da clínica no mapa
 
-Dependências:
-- Nenhum repository próprio ainda (dados mockados)
-- Futura integração com Google Maps ou similar
-- Widgets core para UI (AbelyCard, AbelyButton, etc)
+Dependências externas:
+- MockData para informações da clínica (endereço, telefones, coordenadas)
+- Futura integração com Google Maps API para mapa interativo
+- Widgets core para UI (AbelyCard, AbelyListTile, AbelyButton)
 
-Restrições:
-- Fase MVP: dados mockados, sem integração com mapas
-- Foco em UI e navegação funcional
-- Integração com serviços de mapas será implementada posteriormente
+Restrições e decisões de arquitetura:
+- Dados mockados (sem integração com mapas ainda)
+- Navegação direta com Get.to() (não usa rotas nomeadas)
+- Controllers simples sem binding (Get.put direto na view)
+- Informações estáticas da clínica centralizadas no MockData
+
+Estrutura:
+- emergencia/ - tela com contatos de emergência da clínica
+- mapa/ - tela com mapa e localização da clínica
+
+Estado atual: Implementado com dados mockados, aguardando integração com Google Maps API.

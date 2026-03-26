@@ -8,14 +8,14 @@ import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/core/controllers/theme_controller.dart';
-import 'package:abely/features/core_features/auth/authenticate/login/login_view.dart';
-import 'package:abely/features/inner_features/configuracoes/notifications/notifications_view.dart';
-import 'package:abely/features/inner_features/pagamentos/history/paymenthistory_view.dart';
-import 'package:abely/features/inner_features/consultas/prescriptions/prescriptions_view.dart';
-import 'package:abely/features/inner_features/configuracoes/legal/privacypolicy_view.dart';
-import 'package:abely/features/inner_features/configuracoes/legal/termsofuse_view.dart';
-import 'package:abely/features/inner_features/clinica/emergency/emergency_view.dart';
-import 'package:abely/features/inner_features/clinica/map/clinicmap_view.dart';
+import 'package:abely/features/core_features/auth/autenticar/entrar/login_view.dart';
+import 'package:abely/features/inner_features/configuracoes/notificacoes/notificacoes_view.dart';
+import 'package:abely/features/inner_features/pagamentos/historico/historico_pagamento_view.dart';
+import 'package:abely/features/inner_features/consultas/receitas/receitas_view.dart';
+import 'package:abely/features/inner_features/configuracoes/legal/politicaprivacidade_view.dart';
+import 'package:abely/features/inner_features/configuracoes/legal/termouso_view.dart';
+import 'package:abely/features/inner_features/clinica/emergencia/emergencia_view.dart';
+import 'package:abely/features/inner_features/clinica/mapa/mapa_clinica_view.dart';
 import 'package:abely/features/inner_features/home/tabs/perfil_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
@@ -91,14 +91,6 @@ class PerfilTab extends StatelessWidget {
 
               AbelyDivider(),
 
-              AbelyListTile(
-                title: 'Anamnese',
-                subtitle: 'Histórico médico',
-                leading: const Icon(FluentIcons.clipboard_text_ltr_24_regular),
-                trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegarParaEditarAnamnese,
-              ),
-
               AbelySpacer.large(),
 
               AbelyListTile(
@@ -106,7 +98,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Ver pagamentos realizados',
                 leading: const Icon(FluentIcons.receipt_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: () => Get.to(() => const PaymentHistoryView()),
+                onTap: () => Get.to(() => const HistoricoPagamentoView()),
               ),
 
               AbelyDivider(),
@@ -116,7 +108,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Receitas médicas digitais',
                 leading: const Icon(FluentIcons.document_text_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: () => Get.to(() => const PrescriptionsView()),
+                onTap: () => Get.to(() => const ReceitasView()),
               ),
 
               AbelyDivider(),
@@ -188,7 +180,7 @@ class PerfilTab extends StatelessWidget {
                   color: Get.theme.colorScheme.error,
                 ),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: () => Get.to(() => const EmergencyView()),
+                onTap: () => Get.to(() => const EmergenciaView()),
               ),
 
               AbelyDivider(),
@@ -198,7 +190,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Endereço e como chegar',
                 leading: const Icon(FluentIcons.location_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: () => Get.to(() => const ClinicMapView()),
+                onTap: () => Get.to(() => const MapaClinicaView()),
               ),
 
               AbelyDivider(),
@@ -218,7 +210,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Termos e condições',
                 leading: const Icon(FluentIcons.document_text_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: () => Get.to(() => const TermsOfUseView()),
+                onTap: () => Get.to(() => const TermosUsoView()),
               ),
 
               AbelyDivider(),
@@ -228,7 +220,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Proteção de dados e LGPD',
                 leading: const Icon(FluentIcons.shield_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: () => Get.to(() => const PrivacyPolicyView()),
+                onTap: () => Get.to(() => const PoliticaPrivacidadeView()),
               ),
 
               AbelySpacer.large(),
@@ -283,7 +275,7 @@ class PerfilTab extends StatelessWidget {
         IconButton(
           icon: const Icon(FluentIcons.alert_24_regular),
           color: Get.theme.colorScheme.onPrimary,
-          onPressed: () => Get.to(() => const NotificationsView()),
+          onPressed: () => Get.to(() => const NotificacoesView()),
         ),
         if (contagemNaoLidas > 0)
           Positioned(
