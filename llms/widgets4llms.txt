@@ -84,9 +84,9 @@ Checklist de simplicidade:
 
 ---
 
-## CATÁLOGO DE WIDGETS (38 componentes)
+## CATÁLOGO DE WIDGETS (50 componentes)
 
-### 1. SCAFFOLD COMPONENTS (7 componentes)
+### 1. SCAFFOLD COMPONENTS (8 componentes)
 Localização: `lib/core/widgets/scaffold/`
 
 #### 1.1 AbelyAppBar
@@ -221,6 +221,40 @@ AbelyDivider()
 AbelyProgressIndicator(
   currentStep: 2,
   totalSteps: 6,
+)
+```
+
+#### 1.8 AbelyHeader
+**Arquivo:** `scaffold/header_widget.dart`
+**Descrição:** Header customizado com avatar, saudação, localização e ícones de ação
+
+**Parâmetros principais:**
+- `userName` (String) - Nome do usuário
+- `userLocation` (String) - Localização do usuário (cidade-estado)
+- `avatarUrl` (String?) - URL do avatar (opcional)
+- `onCalendarTap` (VoidCallback?) - Ação ao tocar no calendário
+- `onNotificationTap` (VoidCallback?) - Ação ao tocar nas notificações
+- `calendarBadgeCount` (int?) - Contador de badge do calendário
+- `notificationBadgeCount` (int?) - Contador de badge das notificações
+
+**Comportamento:**
+- Layout horizontal: Avatar + Saudação/Localização + Ícones de ação
+- Saudação: "Olá 👋 [Nome]" (bodyLarge, bold)
+- Localização: "[Cidade], [Estado]" (bodySmall, cinza)
+- Ícones: Calendário + Notificações (com badges opcionais)
+- Adapta ao tema claro/escuro
+- Altura fixa: ~80px
+
+**Exemplo:**
+```dart
+AbelyHeader(
+  userName: 'Romildo Moura',
+  userLocation: 'Coreaú-CE',
+  avatarUrl: null,
+  onCalendarTap: () => navegarParaCalendario(),
+  onNotificationTap: () => navegarParaNotificacoes(),
+  calendarBadgeCount: 2,
+  notificationBadgeCount: 5,
 )
 ```
 
@@ -647,7 +681,7 @@ AbelySnackbar.error('Erro ao salvar perfil')
 
 ---
 
-### 5. CARD COMPONENTS (6 componentes)
+### 5. CARD COMPONENTS (9 componentes)
 Localização: `lib/core/widgets/cards/`
 
 #### 5.1 AbelyCard
@@ -814,6 +848,135 @@ AbelyBannerCarousel(
 )
 ```
 
+#### 5.7 AbelyHorizontalCard
+**Arquivo:** `cards/appointmentcard_widget.dart`
+**Descrição:** Card horizontal genérico para agendamentos e médicos disponíveis
+
+**Parâmetros principais (appointment):**
+- `doctorName` (String) - Nome do médico
+- `doctorSpecialty` (String) - Especialidade
+- `appointmentType` (String) - Tipo de consulta
+- `doctorImageUrl` (String?) - URL da foto
+- `date` (DateTime) - Data do agendamento
+- `time` (String) - Horário
+- `onTap` (VoidCallback?) - Ação ao tocar no card
+- `onActionTap` (VoidCallback?) - Ação do botão de ação
+
+**Parâmetros principais (doctor):**
+- `doctorName` (String) - Nome do médico
+- `doctorSpecialty` (String) - Especialidade
+- `experience` (String) - Anos de experiência
+- `location` (String) - Localização completa
+- `doctorImageUrl` (String?) - URL da foto
+- `onTap` (VoidCallback?) - Ação ao tocar no card
+- `onActionTap` (VoidCallback?) - Ação do botão de ação
+
+**Variações:**
+- `AbelyHorizontalCard.appointment()` - Card de agendamento com data e horário
+- `AbelyHorizontalCard.doctor()` - Card de médico com localização e experiência
+
+**Comportamento:**
+- Foto do médico (100x140px, bordas arredondadas à esquerda)
+- Nome do médico (headlineLarge, com ellipsis)
+- Especialidade + info secundária (bodyMedium, cinza, com bullet point)
+- Divisor horizontal
+- Informação inferior (data/horário OU localização)
+- Botão de ação (círculo primary com seta, canto superior direito)
+- Largura fixa: 280px
+- Altura fixa: 150px
+
+**Exemplo appointment:**
+```dart
+AbelyHorizontalCard.appointment(
+  doctorName: 'Dr. Alberto Sinisterra',
+  doctorSpecialty: 'Cardiologista',
+  appointmentType: 'Consulta particular',
+  doctorImageUrl: 'https://...',
+  date: DateTime(2026, 5, 25),
+  time: '13:00',
+  onTap: () => verDetalhes(),
+  onActionTap: () => verDetalhes(),
+)
+```
+
+**Exemplo doctor:**
+```dart
+AbelyHorizontalCard.doctor(
+  doctorName: 'Dr. Saif Ababon',
+  doctorSpecialty: 'Cardiologista',
+  experience: '5 anos de experiência',
+  location: 'Av. Robson..., Junco, Sobral - CE',
+  doctorImageUrl: 'https://...',
+  onTap: () => verPerfil(),
+  onActionTap: () => verPerfil(),
+)
+```
+
+#### 5.8 AbelyBannerCard (novo)
+**Arquivo:** `cards/bannercard_widget.dart`
+**Descrição:** Card de banner promocional com gradiente verde água e elementos decorativos
+
+**Parâmetros principais:**
+- `title` (String) - Título do banner
+- `subtitle` (String) - Subtítulo/descrição
+- `buttonText` (String) - Texto do botão
+- `onTap` (VoidCallback?) - Ação ao clicar no banner
+
+**Comportamento:**
+- Gradiente verde água (primary → primary com opacidade)
+- Título grande (displaySmall, branco, bold)
+- Subtítulo (bodyMedium, branco com opacidade)
+- Botão branco com texto verde e seta
+- Elementos decorativos (círculos e pontos com opacidade)
+- Altura fixa: 200px
+- Padding: 24px
+- Border radius: 12px
+
+**Exemplo:**
+```dart
+AbelyBannerCard(
+  title: 'Explore todos os nossos tratamentos',
+  subtitle: 'Serviços de qualidade para seu bem-estar',
+  buttonText: 'Ver tratamentos',
+  onTap: () => navegarParaTratamentos(),
+)
+```
+
+#### 5.9 AbelyAIAssistantCard
+**Arquivo:** `cards/aiassistantcard_widget.dart`
+**Descrição:** Card especial do assistente de IA com efeito de empilhamento
+
+**Parâmetros principais:**
+- `date` (DateTime) - Data da conversa
+- `category` (String) - Categoria do chat (ex: "Saúde")
+- `question` (String) - Pergunta/título do chat
+- `avatarUrl` (String?) - URL do avatar (opcional, usa ícone de bot se null)
+- `messageCount` (int) - Número de novas mensagens
+- `onTap` (VoidCallback?) - Ação ao tocar no card
+- `onSendMessage` (VoidCallback?) - Ação ao tocar no botão
+
+**Comportamento:**
+- Efeito de 3 cards empilhados com profundidade pronunciada
+- Card principal: data, badge de categoria, pergunta, divisor, avatar, contador de mensagens, seta
+- Botão abaixo: "Enviar nova mensagem" (outlined, primary)
+- Altura total: 200px (incluindo empilhamento aprimorado)
+- Border radius: 12px
+- Sombras múltiplas para efeito 3D
+- Espaçamento progressivo entre cards (24px, 12px, 0px)
+- Cores diferenciadas: primary50 (fundo) → backgroundSoft (meio) → neutralWhite (topo)
+
+**Exemplo:**
+```dart
+AbelyAIAssistantCard(
+  date: DateTime(2026, 3, 15),
+  category: 'Saúde',
+  question: 'Como posso melhorar minha qualidade de sono?',
+  messageCount: 3,
+  onTap: () => abrirChat(),
+  onSendMessage: () => novaMensagem(),
+)
+```
+
 ---
 
 ### 6. LIST COMPONENTS (2 componentes)
@@ -863,7 +1026,7 @@ AbelyEmptyState(
 
 ---
 
-### 7. NAVIGATION COMPONENTS (3 componentes)
+### 7. NAVIGATION COMPONENTS (5 componentes)
 Localização: `lib/core/widgets/navigation/`
 
 #### 7.1 AbelyBottomNav
@@ -927,6 +1090,64 @@ AbelyChip(
   label: 'Cardiologista',
   isSelected: filtroSelecionado == 'Cardiologista',
   onTap: () => aplicarFiltro('Cardiologista'),
+)
+```
+
+#### 7.4 AbelyIconGrid
+**Arquivo:** `navigation/icongrid_widget.dart`
+**Descrição:** Widget reutilizável para listas horizontais scrolláveis de ícones circulares com label
+
+**Parâmetros principais:**
+- `items` (List<IconGridItem>) - Lista de itens (ícone + label + onTap opcional)
+- `selectedIndex` (int?) - Índice selecionado (apenas para filtro)
+- `onSelected` (void Function(int)?) - Callback de seleção (apenas para filtro)
+
+**Variações:**
+- `AbelyIconGrid.navigation()` - Ícones clicáveis para navegação (sem estado de seleção)
+- `AbelyIconGrid.filter()` - Ícones selecionáveis para filtrar conteúdo (apenas um selecionado por vez)
+
+**Comportamento:**
+- Lista horizontal scrollável
+- Cada item: ícone circular (80px) + label abaixo
+- Círculo branco (modo claro) / surfaceDark (modo escuro)
+- Ícone primary (verde água)
+- Quando selecionado (filtro): fundo primary + ícone branco
+- Padding horizontal: 12px
+- Espaçamento entre itens: 12px
+
+**Exemplo navigation:**
+```dart
+AbelyIconGrid.navigation(
+  items: [
+    IconGridItem(
+      icon: FluentIcons.stethoscope_24_regular,
+      label: 'Médicos',
+      onTap: () => navegarParaMedicos(),
+    ),
+    IconGridItem(
+      icon: FluentIcons.pill_24_regular,
+      label: 'Farmácias',
+      onTap: () => navegarParaFarmacias(),
+    ),
+  ],
+)
+```
+
+**Exemplo filter:**
+```dart
+AbelyIconGrid.filter(
+  items: [
+    IconGridItem(
+      icon: FluentIcons.heart_24_regular,
+      label: 'Cardiologista',
+    ),
+    IconGridItem(
+      icon: FluentIcons.teddy_24_regular,
+      label: 'Pediatra',
+    ),
+  ],
+  selectedIndex: 0,
+  onSelected: (index) => filtrarPorEspecialidade(index),
 )
 ```
 
@@ -1183,16 +1404,16 @@ import 'package:abely/core/helpers/logger.dart';
 
 | Categoria | Quantidade | Localização |
 |-----------|------------|-------------|
-| Scaffold | 7 | `lib/core/widgets/scaffold/` |
+| Scaffold | 8 | `lib/core/widgets/scaffold/` |
 | Buttons | 3 | `lib/core/widgets/buttons/` |
 | Inputs | 9 | `lib/core/widgets/inputs/` |
 | Dialogs | 3 | `lib/core/widgets/dialogs/` |
-| Cards | 7 | `lib/core/widgets/cards/` |
+| Cards | 9 | `lib/core/widgets/cards/` |
 | Lists | 2 | `lib/core/widgets/lists/` |
-| Navigation | 3 | `lib/core/widgets/navigation/` |
+| Navigation | 5 | `lib/core/widgets/navigation/` |
 | Media | 3 | `lib/core/widgets/media/` |
 | Outros | 2 | `lib/core/widgets/` (raiz) |
-| **TOTAL** | **39** | |
+| **TOTAL** | **50** | |
 
 ---
 
@@ -1233,6 +1454,6 @@ Antes de criar um widget novo:
 
 ---
 
-**Última atualização:** 11/03/2026
-**Total de componentes documentados:** 38
+**Última atualização:** 28/03/2026
+**Total de componentes documentados:** 50
 **Status:** Completo ✓

@@ -88,7 +88,7 @@ class AbelySocialButton extends StatelessWidget {
             SizedBox(width: AppSpacing.md),
             Text(
               text,
-              style: Get.textTheme.titleMedium?.copyWith(
+              style: Get.textTheme.bodyLarge?.copyWith(
                 color: Get.isDarkMode
                     ? AppColors.neutralWhite
                     : AppColors.neutralLoud,
@@ -121,3 +121,6 @@ class AbelySocialButton extends StatelessWidget {
     }
   }
 }
+
+
+

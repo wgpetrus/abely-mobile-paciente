@@ -1,8 +1,8 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/agendamentos/reagendar/reagendar_agendamento_view.dart';
-import 'package:abely/features/inner_features/agendamentos/detalhes/detalhes_agendamento_view.dart';
-import 'package:abely/features/inner_features/consultas/detalhes/detalhes_consulta_view.dart';
-import 'package:abely/features/inner_features/agendamentos/cancelar/cancelar_agendamento_view.dart';
+import 'package:abely/features/core_features/agendamentos/reagendar/reagendar_agendamento_view.dart';
+import 'package:abely/features/core_features/agendamentos/detalhes/detalhes_agendamento_view.dart';
+import 'package:abely/features/core_features/agendamentos/consultas/detalhes/detalhes_consulta_view.dart';
+import 'package:abely/features/core_features/agendamentos/cancelar/cancelar_agendamento_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Agendamentos.

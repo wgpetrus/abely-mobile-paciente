@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:abely/app_theme.dart';
-import 'package:abely/core/controllers/theme_controller.dart';
+import 'package:abely/core/helpers/theme_controller.dart';
 import 'package:abely/features/core_features/auth/wrapper/wrapper_view.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';

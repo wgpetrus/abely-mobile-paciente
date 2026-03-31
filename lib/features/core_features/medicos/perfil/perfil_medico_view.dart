@@ -11,8 +11,8 @@ import 'package:abely/core/widgets/buttons/iconbutton_widget.dart';
 import 'package:abely/core/widgets/media/avatar_widget.dart';
 import 'package:abely/core/widgets/rating_widget.dart';
 import 'package:abely/core/helpers/money_formatter.dart';
-import 'package:abely/features/inner_features/medicos/perfil/perfil_medico_controller.dart';
-import 'package:abely/features/inner_features/agendamentos/avaliacao/avaliar_agendamento_view.dart';
+import 'package:abely/features/core_features/medicos/perfil/perfil_medico_controller.dart';
+import 'package:abely/features/core_features/agendamentos/avaliacao/avaliar_agendamento_view.dart';
 
 /// Tela de perfil detalhado do médico.
 class PerfilMedicoView extends StatelessWidget {

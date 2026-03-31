@@ -10,8 +10,8 @@ import 'package:abely/core/widgets/buttons/iconbutton_widget.dart';
 import 'package:abely/core/widgets/dialogs/bottomsheet_widget.dart';
 import 'package:abely/core/widgets/dialogs/doctorfilters_widget.dart';
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/medicos/busca/buscar_medicos_controller.dart';
-import 'package:abely/features/inner_features/medicos/perfil/perfil_medico_view.dart';
+import 'package:abely/features/core_features/medicos/busca/buscar_medicos_controller.dart';
+import 'package:abely/features/core_features/medicos/perfil/perfil_medico_view.dart';
 
 /// Tela de busca de médicos com filtro em tempo real.
 class BuscarMedicosView extends StatelessWidget {

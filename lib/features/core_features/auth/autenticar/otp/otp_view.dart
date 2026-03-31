@@ -89,8 +89,8 @@ class OtpView extends StatelessWidget {
         // título
         Text(
           'Preencha o código',
-          style: Get.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
+          style: Get.textTheme.headlineLarge?.copyWith(
+            fontWeight: FontWeight.w600,
             color: AppColors.neutralLoud,
           ),
           textAlign: TextAlign.center,
@@ -101,7 +101,7 @@ class OtpView extends StatelessWidget {
         // subtítulo
         Text(
           'Digite o código que enviamos para seu email $email',
-          style: Get.textTheme.bodyMedium?.copyWith(
+          style: Get.textTheme.bodyLarge?.copyWith(
             color: AppColors.neutralMuted,
           ),
           textAlign: TextAlign.center,
@@ -231,3 +231,6 @@ class OtpView extends StatelessWidget {
     );
   }
 }
+
+
+

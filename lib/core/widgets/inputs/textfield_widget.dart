@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/helpers/default_formatters.dart';
 import 'package:abely/app_theme.dart';
 
@@ -81,7 +82,7 @@ class AbelyTextField extends StatefulWidget {
       onChanged: onChanged,
       enabled: enabled,
       keyboardType: TextInputType.emailAddress,
-      prefixIcon: const Icon(Icons.email_rounded, size: 20),
+      prefixIcon: const Icon(FluentIcons.mail_24_regular, size: 20),
     );
   }
 
@@ -116,7 +117,7 @@ class AbelyTextField extends StatefulWidget {
       enabled: enabled,
       keyboardType: TextInputType.phone,
       inputFormatters: [DefaultFormatters.phone],
-      prefixIcon: const Icon(Icons.phone_rounded, size: 20),
+      prefixIcon: const Icon(FluentIcons.phone_24_regular, size: 20),
     );
   }
 
@@ -140,7 +141,7 @@ class AbelyTextField extends StatefulWidget {
       enabled: enabled,
       keyboardType: TextInputType.number,
       inputFormatters: [DefaultFormatters.cpf],
-      prefixIcon: const Icon(Icons.badge_rounded, size: 20),
+      prefixIcon: const Icon(FluentIcons.person_24_regular, size: 20),
     );
   }
 
@@ -164,7 +165,7 @@ class AbelyTextField extends StatefulWidget {
       enabled: enabled,
       keyboardType: TextInputType.number,
       inputFormatters: [DefaultFormatters.cep],
-      prefixIcon: const Icon(Icons.location_on_rounded, size: 20),
+      prefixIcon: const Icon(FluentIcons.location_24_regular, size: 20),
     );
   }
 
@@ -188,7 +189,7 @@ class AbelyTextField extends StatefulWidget {
       enabled: enabled,
       keyboardType: TextInputType.datetime,
       inputFormatters: [DefaultFormatters.date],
-      prefixIcon: const Icon(Icons.calendar_today_rounded, size: 20),
+      prefixIcon: const Icon(FluentIcons.calendar_24_regular, size: 20),
     );
   }
 
@@ -208,12 +209,32 @@ class _AbelyTextFieldState extends State<AbelyTextField> {
       inputFormatters: widget.inputFormatters,
       obscureText: widget.obscureText,
       enabled: widget.enabled,
-      style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
+      style: Get.textTheme.bodyLarge?.copyWith(
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        color: Get.isDarkMode 
+            ? AppColors.neutralWhite 
+            : AppColors.neutralNormal,
+      ),
       decoration: InputDecoration(
         labelText: widget.isRequired && widget.label != null
             ? '${widget.label} *'
             : widget.label,
         hintText: widget.hint,
+        hintStyle: Get.textTheme.bodyLarge?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w300,
+          color: Get.isDarkMode 
+              ? AppColors.neutralSubdued 
+              : AppColors.neutralMuted,
+        ),
+        labelStyle: Get.textTheme.bodyLarge?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w400,
+          color: Get.isDarkMode 
+              ? AppColors.neutralSubdued 
+              : AppColors.neutralMuted,
+        ),
         helperText: widget.helperText,
         prefixIcon: widget.prefixIcon,
         suffixIcon: widget.suffixIcon,
@@ -281,7 +302,7 @@ class _AbelyPasswordFieldWrapper extends AbelyTextField {
   }) : super(
           obscureText: true,
           keyboardType: TextInputType.visiblePassword,
-          prefixIcon: const Icon(Icons.lock_rounded, size: 20),
+          prefixIcon: const Icon(FluentIcons.lock_closed_24_regular, size: 20),
         );
 
   @override
@@ -300,17 +321,37 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
       obscureText: _obscureText,
       enabled: widget.enabled,
       keyboardType: TextInputType.visiblePassword,
-      style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
+      style: Get.textTheme.bodyLarge?.copyWith(
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        color: Get.isDarkMode 
+            ? AppColors.neutralWhite 
+            : AppColors.neutralNormal,
+      ),
       decoration: InputDecoration(
         labelText: widget.isRequired && widget.label != null
             ? '${widget.label} *'
             : widget.label,
         hintText: widget.hint,
+        hintStyle: Get.textTheme.bodyLarge?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w300,
+          color: Get.isDarkMode 
+              ? AppColors.neutralSubdued 
+              : AppColors.neutralMuted,
+        ),
+        labelStyle: Get.textTheme.bodyLarge?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w400,
+          color: Get.isDarkMode 
+              ? AppColors.neutralSubdued 
+              : AppColors.neutralMuted,
+        ),
         helperText: widget.helperText,
-        prefixIcon: const Icon(Icons.lock_rounded, size: 20),
+        prefixIcon: const Icon(FluentIcons.lock_closed_24_regular, size: 20),
         suffixIcon: IconButton(
           icon: Icon(
-            _obscureText ? Icons.visibility_rounded : Icons.visibility_off_rounded,
+            _obscureText ? FluentIcons.eye_24_regular : FluentIcons.eye_off_24_regular,
             size: 20,
           ),
           onPressed: widget.enabled ? () {
@@ -369,4 +410,6 @@ class _AbelyPasswordFieldWrapperState extends State<_AbelyPasswordFieldWrapper> 
     );
   }
 }
+
+
 

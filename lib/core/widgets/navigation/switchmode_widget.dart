@@ -27,10 +27,10 @@ class AbelySwitchMode extends StatelessWidget {
     return Container(
       height: effectiveHeight,
       decoration: BoxDecoration(
-        color: Get.isDarkMode ? AppColors.surfaceDark : AppColors.backgroundSoft,
+        color: Get.isDarkMode ? AppColors.surfaceDark : AppColors.neutralWhite,
         borderRadius: BorderRadius.circular(AppRadius.medium),
         border: Border.all(
-          color: Get.isDarkMode ? AppColors.borderLine.withOpacity(0.2) : AppColors.borderLine,
+          color: Get.isDarkMode ? AppColors.borderLine.withValues(alpha: 0.2) : AppColors.borderLine,
           width: 1,
         ),
       ),

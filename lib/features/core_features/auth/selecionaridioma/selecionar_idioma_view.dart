@@ -29,8 +29,8 @@ class SelectLanguageView extends StatelessWidget {
               Text(
                 'Escolha sua linguagem',
                 textAlign: TextAlign.center,
-                style: Get.textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.bold,
+                style: Get.textTheme.displaySmall?.copyWith(
+                  fontWeight: FontWeight.w600,
                   color: AppColors.neutralLoud,
                 ),
               ),
@@ -41,7 +41,7 @@ class SelectLanguageView extends StatelessWidget {
               Text(
                 'Você poderá alterar o idioma posteriormente nas configurações.',
                 textAlign: TextAlign.center,
-                style: Get.textTheme.bodyMedium?.copyWith(
+                style: Get.textTheme.bodyLarge?.copyWith(
                   color: AppColors.neutralMuted,
                 ),
               ),

@@ -1,6 +1,6 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/medicos/perfil/perfil_medico_view.dart';
-import 'package:abely/features/inner_features/agendamentos/agendar/agendar_consulta_view.dart';
+import 'package:abely/features/core_features/medicos/perfil/perfil_medico_view.dart';
+import 'package:abely/features/core_features/agendamentos/agendar/agendar_consulta_view.dart';
 import 'package:abely/features/inner_features/home/home_controller.dart';
 import 'package:get/get.dart';
 

@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:abely/app_theme.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 /// Item de navegação para AbelyBottomNav.
@@ -12,10 +13,11 @@ class NavigationItem {
   });
 }
 
-/// Barra de navegação inferior padronizada.
+/// Barra de navegação inferior padronizada com ícones circulares.
 ///
-/// Suporta até 5 itens de navegação com ícones e labels.
-/// Destaca o item selecionado baseado no currentIndex.
+/// Design: Ícone dentro de círculo + label embaixo
+/// - Item selecionado: círculo com fundo primary + ícone branco
+/// - Item não selecionado: círculo transparente + ícone cinza
 ///
 /// Exemplo:
 /// ```dart
@@ -28,9 +30,7 @@ class NavigationItem {
 ///     NavigationItem(icon: FluentIcons.heart_24_regular, label: 'Favoritos'),
 ///     NavigationItem(icon: FluentIcons.person_24_regular, label: 'Perfil'),
 ///   ],
-///   onTap: (index) {
-///     // Navegar para a aba selecionada
-///   },
+///   onTap: (index) => controller.mudarTab(index),
 /// )
 /// ```
 class AbelyBottomNav extends StatelessWidget {
@@ -47,32 +47,87 @@ class AbelyBottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return NavigationBar(
-      selectedIndex: currentIndex,
-      onDestinationSelected: onTap,
-      backgroundColor: Get.theme.colorScheme.surface,
-      indicatorColor: Get.theme.colorScheme.primary.withValues(alpha: 0.15),
-      labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-      elevation: 8,
-      shadowColor: Get.theme.colorScheme.shadow.withValues(alpha: 0.1),
-      height: 64,
-      destinations: items
-          .map(
-            (item) => NavigationDestination(
-              icon: Icon(
-                item.icon,
-                size: 22,
-                color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
-              ),
-              selectedIcon: Icon(
-                item.icon,
-                size: 22,
-                color: Get.theme.colorScheme.primary,
-              ),
-              label: item.label,
+    return Container(
+      height: 80,
+      decoration: BoxDecoration(
+        color: Get.isDarkMode ? AppColors.surfaceDark : AppColors.neutralWhite,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.05),
+            blurRadius: 8,
+            offset: const Offset(0, -2),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: List.generate(
+            items.length,
+            (index) => _buildNavItem(
+              item: items[index],
+              isSelected: currentIndex == index,
+              onTap: () => onTap(index),
             ),
-          )
-          .toList(),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildNavItem({
+    required NavigationItem item,
+    required bool isSelected,
+    required VoidCallback onTap,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      behavior: HitTestBehavior.opaque,
+      child: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: AppSpacing.xs,
+          vertical: AppSpacing.xs,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            // Círculo com ícone
+            Container(
+              width: 48,
+              height: 48,
+              decoration: BoxDecoration(
+                color: isSelected
+                    ? Get.theme.colorScheme.primary
+                    : Colors.transparent,
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                item.icon,
+                size: 24,
+                color: isSelected
+                    ? AppColors.neutralWhite
+                    : (Get.isDarkMode
+                        ? AppColors.neutralMuted
+                        : AppColors.neutralNormal),
+              ),
+            ),
+            SizedBox(height: 2),
+            // Label
+            Text(
+              item.label,
+              style: Get.textTheme.labelSmall?.copyWith(
+                color: isSelected
+                    ? Get.theme.colorScheme.primary
+                    : (Get.isDarkMode
+                        ? AppColors.neutralMuted
+                        : AppColors.neutralNormal),
+                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                fontSize: 10,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

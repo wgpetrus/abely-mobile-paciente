@@ -1,6 +1,6 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/medicos/busca/buscar_medicos_view.dart';
-import 'package:abely/features/inner_features/medicos/perfil/perfil_medico_view.dart';
+import 'package:abely/features/core_features/medicos/busca/buscar_medicos_view.dart';
+import 'package:abely/features/core_features/medicos/perfil/perfil_medico_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Profissionais.

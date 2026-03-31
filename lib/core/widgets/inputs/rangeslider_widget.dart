@@ -82,3 +82,6 @@ class AbelyRangeSlider extends StatelessWidget {
     return '${prefix ?? ''}$formattedValue${suffix ?? ''}';
   }
 }
+
+
+

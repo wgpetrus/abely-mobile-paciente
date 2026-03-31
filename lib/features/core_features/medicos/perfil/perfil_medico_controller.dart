@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/agendamentos/agendar/agendar_consulta_view.dart';
+import 'package:abely/features/core_features/agendamentos/agendar/agendar_consulta_view.dart';
 
 /// Gerencia o estado e fluxo da tela de perfil do médico.
 class PerfilMedicoController extends GetxController {

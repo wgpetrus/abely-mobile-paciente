@@ -24,6 +24,10 @@ Estrutura:
 - configuracoes_view.dart - tela principal de configurações
 - configuracoes_controller.dart - gerencia estado das configurações
 - notificacoes/ - gerenciamento detalhado de notificações
-- legal/ - páginas estáticas (sobre, política de privacidade, termos de uso)
+
+Páginas legais (movidas para lib/core/views/legal/):
+- sobre_view.dart - informações sobre o aplicativo
+- politicaprivacidade_view.dart - política de privacidade e LGPD
+- termouso_view.dart - termos e condições de uso
 
 Estado atual: Implementado com dados mockados, aguardando integração com SharedPreferences para persistência.

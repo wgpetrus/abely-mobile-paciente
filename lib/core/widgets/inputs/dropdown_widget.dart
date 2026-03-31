@@ -43,17 +43,37 @@ class AbelyDropdown<T> extends StatelessWidget {
       items: items,
       onChanged: onChanged,
       validator: validator,
-      style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
+      style: Get.textTheme.bodyLarge?.copyWith(
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        color: Get.isDarkMode 
+            ? AppColors.neutralWhite 
+            : AppColors.neutralNormal,
+      ),
       decoration: InputDecoration(
         labelText: isRequired && label != null ? '$label *' : label,
         hintText: hint,
+        hintStyle: Get.textTheme.bodyLarge?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w300,
+          color: Get.isDarkMode 
+              ? AppColors.neutralSubdued 
+              : AppColors.neutralMuted,
+        ),
+        labelStyle: Get.textTheme.bodyLarge?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w400,
+          color: Get.isDarkMode 
+              ? AppColors.neutralSubdued 
+              : AppColors.neutralMuted,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppRadius.medium),
           borderSide: BorderSide(
-            color: Get.theme.colorScheme.outline.withValues(alpha: 0.3),
+            color: AppColors.primary50,
             width: 1.5,
           ),
         ),
@@ -91,3 +111,6 @@ class AbelyDropdown<T> extends StatelessWidget {
     );
   }
 }
+
+
+

@@ -42,7 +42,7 @@ class AbelyLanguageSelector extends StatelessWidget {
                 : Get.isDarkMode
                     ? AppColors.borderLine.withValues(alpha: 0.2)
                     : AppColors.borderLine,
-            width: isSelected ? 2 : 1,
+            width: isSelected ? 1 : 1,
           ),
         ),
         child: Row(
@@ -126,3 +126,4 @@ class AbelyLanguageSelector extends StatelessWidget {
     );
   }
 }
+

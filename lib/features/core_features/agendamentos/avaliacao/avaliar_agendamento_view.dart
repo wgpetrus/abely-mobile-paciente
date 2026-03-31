@@ -13,8 +13,8 @@ import 'package:abely/core/widgets/inputs/textarea_widget.dart';
 import 'package:abely/core/widgets/lists/listtile_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
-import 'package:abely/features/inner_features/agendamentos/avaliacao/avaliar_agendamento_controller.dart';
-import 'package:abely/features/inner_features/agendamentos/avaliacao/sucesso_avaliacao_view.dart';
+import 'package:abely/features/core_features/agendamentos/avaliacao/avaliar_agendamento_controller.dart';
+import 'package:abely/features/core_features/agendamentos/avaliacao/sucesso_avaliacao_view.dart';
 import 'package:intl/intl.dart';
 
 /// Tela de avaliação de consulta

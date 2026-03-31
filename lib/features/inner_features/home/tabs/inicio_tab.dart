@@ -1,18 +1,16 @@
-﻿import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/core/widgets/cards/bannercarousel_widget.dart';
-import 'package:abely/core/widgets/cards/doctor_widget.dart';
-import 'package:abely/core/widgets/cards/nextappointment_widget.dart';
-import 'package:abely/core/widgets/cards/shortcut_widget.dart';
-import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
-import 'package:abely/core/widgets/scaffold/loading_widget.dart';
-import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
-import 'package:abely/core/widgets/scaffold/title_widget.dart';
-import 'package:abely/features/inner_features/configuracoes/notificacoes/notificacoes_view.dart';
+﻿import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/cards/aiassistantcard_widget.dart';
+import 'package:abely/core/widgets/cards/appointmentcard_widget.dart';
+import 'package:abely/core/widgets/cards/bannercard_widget.dart';
+import 'package:abely/core/widgets/inputs/searchbar_widget.dart';
+import 'package:abely/core/widgets/navigation/icongrid_widget.dart';
+import 'package:abely/core/widgets/scaffold/header_widget.dart';
+import 'package:abely/core/helpers/theme_controller.dart';
 import 'package:abely/features/inner_features/home/tabs/inicio_controller.dart';
-import 'package:abely/core/helpers/appwrite_client.dart';
-import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
-import 'package:abely/design_system_test_view.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 
@@ -23,221 +21,397 @@ class InicioTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.find<InicioController>();
+    final themeController = Get.find<ThemeController>();
 
     return Obx(
       () {
-        if (controller.carregando.value) {
-          return AbelyLoading.fullScreen();
-        }
-
-        return Column(
-          children: [
-            AbelyAppBar.withActions(
-              title: 'Início',
-              showBackButton: false,
-              leading: _buildDesignSystemButton(),
-              actions: [_buildNotificationIcon()],
+        // Atualiza status bar após o frame ser renderizado
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          SystemChrome.setSystemUIOverlayStyle(
+            SystemUiOverlayStyle(
+              statusBarColor: themeController.isDark 
+                  ? AppColors.backgroundDark 
+                  : AppColors.primary,
+              statusBarIconBrightness: Brightness.light,
+              statusBarBrightness: Brightness.dark,
             ),
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    AbelySpacer.medium(),
-                    
-                    _buildAppwriteTestButton(),
-                    
-                    AbelySpacer.medium(),
-                    
-              if (controller.proximoAgendamento.value != null &&
-                  controller.medicoProximoAgendamento.value != null)
-                _buildProximoAgendamento(),
+          );
+        });
 
-              if (controller.proximoAgendamento.value != null)
-                AbelySpacer.large(),
-
-              _buildAtalhos(),
-
-              AbelySpacer.large(),
-
-              if (controller.banners.isNotEmpty) _buildBanners(),
-
-              if (controller.banners.isNotEmpty) AbelySpacer.large(),
-
-                    _buildMedicosRecomendados(),
-
-                    AbelySpacer.large(),
-                  ],
+        return Stack(
+      children: [
+        // Conteúdo scrollável com gradient que scrolla junto
+        SafeArea(
+          child: SingleChildScrollView(
+            controller: controller.scrollController,
+            physics: const ClampingScrollPhysics(),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Container com gradient de altura fixa que scrolla junto
+                Container(
+                  height: 450, // Altura fixa do gradient - AJUSTE ESTE VALOR
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        themeController.isDark 
+                            ? AppColors.backgroundDark 
+                            : AppColors.primary,
+                        themeController.isDark 
+                            ? AppColors.backgroundDark 
+                            : AppColors.backgroundNormal,
+                      ],
+                      stops: const [0.0, 1.0],
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Espaço para o header fixo
+                      SizedBox(height: 100),
+                      
+                      // Logo
+                      Center(
+                        child: SvgPicture.asset(
+                          'lib/assets/images/logo/abely-logo.svg',
+                          height: 60,
+                          fit: BoxFit.contain,
+                          colorFilter: ColorFilter.mode(
+                            AppColors.neutralWhite,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.lg),
+                      
+                      // SearchBar
+                      Padding(
+                        padding: EdgeInsets.all(AppSpacing.md),
+                        child: AbelySearchField(
+                          hint: 'Busque o que sua saúde precisa...',
+                          onChanged: (value) => controller.buscar(value),
+                          onSubmit: (value) => controller.realizarBusca(value),
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.md),
+                      
+                      // Acesso rápido
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                        child: Text(
+                          'Acesso rápido',
+                          style: Get.textTheme.bodyLarge?.copyWith(
+                            color: themeController.isDark
+                                ? AppColors.neutralWhite
+                                : AppColors.neutralLoud,
+                          ),
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.md),
+                      AbelyIconGrid.navigation(
+                        items: [
+                          IconGridItem(
+                            icon: FluentIcons.stethoscope_24_regular,
+                            label: 'Médicos',
+                            onTap: () => controller.navegarParaMedicos(),
+                          ),
+                          IconGridItem(
+                            icon: FluentIcons.pill_24_regular,
+                            label: 'Farmácias',
+                            onTap: () => controller.navegarParaFarmacias(),
+                          ),
+                          IconGridItem(
+                            icon: FluentIcons.building_24_regular,
+                            label: 'Clínicas',
+                            onTap: () => controller.navegarParaClinicas(),
+                          ),
+                          IconGridItem(
+                            icon: FluentIcons.heart_pulse_24_regular,
+                            label: 'Minha saúde',
+                            onTap: () => controller.navegarParaMinhaSaude(),
+                          ),
+                          IconGridItem(
+                            icon: FluentIcons.alert_urgent_24_regular,
+                            label: 'Emergência',
+                            onTap: () => controller.navegarParaEmergencia(),
+                          ),
+                          IconGridItem(
+                            icon: FluentIcons.calendar_ltr_24_regular,
+                            label: 'Agendamentos',
+                            onTap: () => controller.navegarParaAgendamentos(),
+                          ),
+                          IconGridItem(
+                            icon: FluentIcons.document_24_regular,
+                            label: 'Exames',
+                            onTap: () => controller.navegarParaExames(),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                
+                // Restante do conteúdo com fundo normal
+                Container(
+                  color: themeController.isDark 
+                      ? AppColors.backgroundDark 
+                      : AppColors.backgroundNormal,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [       
+                      // Próximos agendamentos
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Próximos agendamentos',
+                              style: Get.textTheme.bodyLarge?.copyWith(
+                                color: themeController.isDark
+                                    ? AppColors.neutralWhite
+                                    : AppColors.neutralLoud,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => controller.navegarParaTodosAgendamentos(),
+                              child: Text(
+                                'Ver todos',
+                                style: Get.textTheme.titleMedium?.copyWith(
+                                  color: Get.theme.colorScheme.primary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.md),
+                      SizedBox(
+                        height: 150,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                          clipBehavior: Clip.none,
+                          itemCount: 5,
+                          separatorBuilder: (context, index) =>
+                              SizedBox(width: AppSpacing.md),
+                          itemBuilder: (context, index) {
+                            // Lista de imagens mock variadas
+                            final mockImages = [
+                              'https://i.pravatar.cc/300?img=12',
+                              'https://i.pravatar.cc/300?img=33',
+                              'https://i.pravatar.cc/300?img=14',
+                              'https://i.pravatar.cc/300?img=68',
+                              'https://i.pravatar.cc/300?img=15',
+                            ];
+                            
+                            return AbelyHorizontalCard.appointment(
+                              doctorName: 'Dr. Alberto Sinisterra',
+                              doctorSpecialty: 'Cardiologista',
+                              appointmentType: 'Consulta particular',
+                              doctorImageUrl: mockImages[index],
+                              date: DateTime(2026, 5, 25),
+                              time: '13:00',
+                              onTap: () => controller.navegarParaDetalhesAgendamento(),
+                              onActionTap: () => controller.navegarParaDetalhesAgendamento(),
+                            );
+                          },
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.lg),
+                      
+                      // Banner promocional
+                      AbelyBannerCard(
+                        title: 'Explore todos os nossos tratamentos',
+                        subtitle: 'Serviços de qualidade para seu bem-estar',
+                        buttonText: 'Ver tratamentos',
+                        onTap: () => controller.navegarParaTratamentos(),
+                      ),
+                      SizedBox(height: AppSpacing.lg),
+                      
+                      // Assistente de IA
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Assistente de IA',
+                              style: Get.textTheme.bodyLarge?.copyWith(
+                                color: themeController.isDark
+                                    ? AppColors.neutralWhite
+                                    : AppColors.neutralLoud,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => controller.navegarParaTodosChats(),
+                              child: Text(
+                                'Ver tudo',
+                                style: Get.textTheme.titleMedium?.copyWith(
+                                  color: Get.theme.colorScheme.primary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.md),
+                      AbelyAIAssistantCard(
+                        date: DateTime(2026, 3, 15),
+                        category: 'Saúde',
+                        question: 'Como posso melhorar minha qualidade de sono?',
+                        messageCount: 3,
+                        onTap: () => controller.navegarParaAssistenteIA(),
+                        onSendMessage: () => controller.enviarNovaMensagem(),
+                      ),
+                      SizedBox(height: AppSpacing.lg),
+                      
+                      // Médicos disponíveis
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Médicos disponíveis',
+                              style: Get.textTheme.bodyLarge?.copyWith(
+                                color: themeController.isDark
+                                    ? AppColors.neutralWhite
+                                    : AppColors.neutralLoud,
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => controller.navegarParaTodosMedicos(),
+                              child: Text(
+                                'Ver todos',
+                                style: Get.textTheme.titleMedium?.copyWith(
+                                  color: Get.theme.colorScheme.primary,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.md),
+                      Obx(
+                        () => AbelyIconGrid.filter(
+                          items: [
+                            IconGridItem(
+                              icon: FluentIcons.person_24_regular,
+                              label: 'Geral',
+                            ),
+                            IconGridItem(
+                              icon: FluentIcons.heart_24_regular,
+                              label: 'Cardiologista',
+                            ),
+                            IconGridItem(
+                              icon: FluentIcons.teddy_24_regular,
+                              label: 'Pediatra',
+                            ),
+                            IconGridItem(
+                              icon: FluentIcons.dentist_24_regular,
+                              label: 'Dentista',
+                            ),
+                            IconGridItem(
+                              icon: FluentIcons.brain_circuit_24_regular,
+                              label: 'Neurologista',
+                            ),
+                            IconGridItem(
+                              icon: FluentIcons.eye_24_regular,
+                              label: 'Oftalmologista',
+                            ),
+                            IconGridItem(
+                              icon: FluentIcons.accessibility_24_regular,
+                              label: 'Ortopedista',
+                            ),
+                            IconGridItem(
+                              icon: FluentIcons.person_heart_24_regular,
+                              label: 'Dermatologista',
+                            ),
+                          ],
+                          selectedIndex: controller.especialidadeSelecionada.value,
+                          onSelected: (index) => controller.filtrarPorEspecialidade(index),
+                        ),
+                      ),
+                      SizedBox(height: AppSpacing.lg),
+                      
+                      // TODO: Conectar lista de médicos com filtro de especialidades acima
+                      // Quando especialidade for selecionada, filtrar médicos por especialidade
+                      ListView.separated(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
+                        itemCount: 5,
+                        separatorBuilder: (context, index) =>
+                            SizedBox(height: AppSpacing.md),
+                        itemBuilder: (context, index) {
+                          // Lista de imagens mock variadas para médicos
+                          final mockDoctorImages = [
+                            'https://i.pravatar.cc/300?img=59',
+                            'https://i.pravatar.cc/300?img=17',
+                            'https://i.pravatar.cc/300?img=32',
+                            'https://i.pravatar.cc/300?img=51',
+                            'https://i.pravatar.cc/300?img=60',
+                          ];
+                          
+                          return AbelyHorizontalCard.doctor(
+                            doctorName: 'Dr. Saif Ababon',
+                            doctorSpecialty: 'Cardiologista',
+                            experience: '5 anos de experiência',
+                            location: 'Av. Robson..., Junco, Sobral - CE',
+                            doctorImageUrl: mockDoctorImages[index],
+                            onTap: () => controller.navegarParaPerfilMedico('medico-$index'),
+                            onActionTap: () => controller.navegarParaPerfilMedico('medico-$index'),
+                          );
+                        },
+                      ),
+                      SizedBox(height: AppSpacing.lg),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        
+        // Header com efeito de vidro fosco que aparece no scroll
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: Obx(
+            () => ClipRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(
+                  sigmaX: 10.0 * controller.headerOpacity.value,
+                  sigmaY: 10.0 * controller.headerOpacity.value,
+                ),
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: (themeController.isDark 
+                        ? AppColors.backgroundDark 
+                        : Get.theme.colorScheme.primary)
+                        .withOpacity(0.8 * controller.headerOpacity.value),
+                  ),
+                  child: AbelyHeader(
+                    userName: 'Romildo Moura',
+                    userLocation: 'Coreaú-CE',
+                    avatarUrl: null,
+                    onCalendarTap: () => controller.navegarParaCalendario(),
+                    onNotificationTap: () => controller.navegarParaNotificacoes(),
+                    calendarBadgeCount: 2,
+                    notificationBadgeCount: 5,
+                  ),
                 ),
               ),
             ),
-          ],
-        );
+          ),
+        ),
+      ],
+    );
       },
-    );
-  }
-
-  /// Botão de teste do Appwrite
-  Widget _buildAppwriteTestButton() {
-    return Center(
-      child: ElevatedButton(
-        onPressed: () async {
-          try {
-            await client.ping();
-            AbelySnackbar.success('Ping enviado com sucesso!');
-          } catch (e) {
-            AbelySnackbar.error('Erro ao enviar ping: $e');
-          }
-        },
-        child: const Text('Send a ping'),
-      ),
-    );
-  }
-
-  Widget _buildProximoAgendamento() {
-    final controller = Get.find<InicioController>();
-    final agendamento = controller.proximoAgendamento.value!;
-    final medico = controller.medicoProximoAgendamento.value!;
-
-    return AbelyNextAppointmentCard(
-      doctorName: medico['nome'],
-      doctorSpecialty: medico['especialidade'],
-      doctorImageUrl: medico['imagemUrl'],
-      date: agendamento['data'],
-      time: agendamento['horario'],
-      onTap: controller.navegarParaDetalhesAgendamento,
-    );
-  }
-
-  Widget _buildAtalhos() {
-    final controller = Get.find<InicioController>();
-    return Row(
-      children: [
-        Expanded(
-          child: AbelyShortcutCard(
-            icon: FluentIcons.calendar_24_regular,
-            label: 'Agendar Consulta',
-            onTap: controller.navegarParaAgendarConsulta,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: AbelyShortcutCard(
-            icon: FluentIcons.history_24_regular,
-            label: 'Ver Histórico',
-            onTap: controller.navegarParaHistorico,
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: AbelyShortcutCard(
-            icon: FluentIcons.vehicle_truck_24_regular,
-            label: 'Emergência',
-            onTap: controller.navegarParaEmergencia,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBanners() {
-    final controller = Get.find<InicioController>();
-    return AbelyBannerCarousel(
-      banners: controller.banners,
-      height: 200,
-      onBannerTap: (banner) {
-        // navegação para link do banner se existir
-      },
-    );
-  }
-
-  Widget _buildMedicosRecomendados() {
-    final controller = Get.find<InicioController>();
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        AbelyTitle(
-          text: 'Médicos Recomendados',
-        ),
-        AbelySpacer.medium(),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 0.75,
-          ),
-          itemCount: controller.medicosRecomendados.length,
-          itemBuilder: (context, index) {
-            final medico = controller.medicosRecomendados[index];
-            final isFavorito = MockData.isMedicoFavorito(medico['id']);
-
-            return AbelyDoctorCard(
-              name: medico['nome'],
-              specialty: medico['especialidade'],
-              imageUrl: medico['imagemUrl'],
-              rating: medico['avaliacao'].toDouble(),
-              isFavorite: isFavorito,
-              onTap: () => controller.navegarParaPerfilMedico(medico['id']),
-              onFavoriteTap: () => controller.toggleFavorito(medico['id']),
-            );
-          },
-        ),
-      ],
-    );
-  }
-
-  /// Botão para acessar tela de teste do Design System.
-  Widget _buildDesignSystemButton() {
-    return IconButton(
-      icon: const Icon(FluentIcons.wrench_24_regular),
-      color: Get.theme.colorScheme.onPrimary,
-      onPressed: () => Get.to(() => const DesignSystemTestView()),
-      tooltip: 'Design System',
-    );
-  }
-
-  /// Constrói ícone de notificações com badge de contagem.
-  Widget _buildNotificationIcon() {
-    final contagemNaoLidas = MockData.getContagemNotificacoesNaoLidas();
-    
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        IconButton(
-          icon: const Icon(FluentIcons.alert_24_regular),
-          color: Get.theme.colorScheme.onPrimary,
-          onPressed: () => Get.to(() => const NotificacoesView()),
-        ),
-        if (contagemNaoLidas > 0)
-          Positioned(
-            right: 0,
-            top: 0,
-            child: Container(
-              padding: const EdgeInsets.all(4),
-              decoration: BoxDecoration(
-                color: Get.theme.colorScheme.error,
-                shape: BoxShape.circle,
-              ),
-              constraints: const BoxConstraints(
-                minWidth: 18,
-                minHeight: 18,
-              ),
-              child: Text(
-                contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
-                style: Get.textTheme.bodySmall?.copyWith(
-                  color: Get.theme.colorScheme.onError,
-                  fontSize: 10,
-                  fontWeight: FontWeight.bold,
-                ),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ),
-      ],
     );
   }
 }

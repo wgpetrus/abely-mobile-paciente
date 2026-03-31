@@ -12,20 +12,19 @@ import 'package:abely/core/widgets/cards/card_widget.dart';
 import 'package:abely/core/widgets/lists/listtile_widget.dart';
 import 'package:abely/core/widgets/media/avatar_widget.dart';
 import 'package:abely/core/widgets/badge_widget.dart';
-import 'package:abely/features/inner_features/agendamentos/detalhes/detalhes_agendamento_controller.dart';
-import 'package:abely/features/inner_features/agendamentos/avaliacao/avaliar_agendamento_view.dart';
+import 'package:abely/features/core_features/agendamentos/consultas/detalhes/detalhes_consulta_controller.dart';
 
-/// Tela de detalhes do agendamento.
-class DetalhesAgendamentoView extends StatelessWidget {
-  const DetalhesAgendamentoView({super.key});
+/// Tela de detalhes da consulta realizada (histórico).
+class DetalhesConsultaView extends StatelessWidget {
+  const DetalhesConsultaView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(DetalhesAgendamentoController());
+    final controller = Get.put(DetalhesConsultaController());
 
     return Scaffold(
       appBar: AbelyAppBar.simple(
-        title: 'Detalhes do Agendamento',
+        title: 'Detalhes da Consulta',
         showBackButton: true,
       ),
       body: Obx(() {
@@ -82,28 +81,79 @@ class DetalhesAgendamentoView extends StatelessWidget {
                 ),
                 AbelySpacer.large(),
               ],
-              if (agendamento['status'] == 'agendado') ...[
-                AbelyButton.primary(
-                  text: 'Reagendar',
-                  onPressed: controller.navegarParaReagendar,
-                  fullWidth: true,
+              if (agendamento['prescricao'] != null &&
+                  agendamento['prescricao'].toString().isNotEmpty) ...[
+                AbelyTitle(text: 'Prescrição'),
+                AbelySpacer.small(),
+                AbelyContainer(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            FluentIcons.document_text_24_regular,
+                            size: 20,
+                            color: Get.theme.colorScheme.primary,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Text(
+                              agendamento['prescricao'],
+                              style: Get.textTheme.bodyMedium,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
                 AbelySpacer.medium(),
                 AbelyButton.secondary(
-                  text: 'Cancelar Consulta',
-                  onPressed: controller.navegarParaCancelar,
+                  text: 'Ver Receita',
+                  onPressed: controller.verReceita,
                   fullWidth: true,
                 ),
+                AbelySpacer.large(),
               ],
-              if (agendamento['status'] == 'concluido') ...[
-                AbelyButton.primary(
+              if (agendamento['proximaConsulta'] != null) ...[
+                AbelyTitle(text: 'Próxima Consulta Sugerida'),
+                AbelySpacer.small(),
+                AbelyContainer(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    children: [
+                      Icon(
+                        FluentIcons.calendar_checkmark_24_regular,
+                        size: 20,
+                        color: Get.theme.colorScheme.primary,
+                      ),
+                      const SizedBox(width: 12),
+                      Text(
+                        DateFormat('dd/MM/yyyy', 'pt_BR')
+                            .format(agendamento['proximaConsulta']),
+                        style: Get.textTheme.bodyMedium,
+                      ),
+                    ],
+                  ),
+                ),
+                AbelySpacer.large(),
+              ],
+              if (agendamento['status'] == 'concluido' && 
+                  (agendamento['avaliado'] == null || !agendamento['avaliado'])) ...[
+                AbelyButton.secondary(
                   text: 'Avaliar Consulta',
-                  onPressed: () => Get.to(() => AvaliarAgendamentoView(
-                        appointmentId: agendamento['id'],
-                      )),
+                  onPressed: controller.avaliarConsulta,
                   fullWidth: true,
                 ),
+                AbelySpacer.medium(),
               ],
+              AbelyButton.primary(
+                text: 'Agendar Novamente',
+                onPressed: controller.agendarNovamente,
+                fullWidth: true,
+              ),
             ],
           ),
         );
@@ -175,7 +225,7 @@ class DetalhesAgendamentoView extends StatelessWidget {
       child: Column(
         children: [
           AbelyListTile(
-            title: 'Data',
+            title: 'Data da Consulta',
             subtitle: data,
             leading: Icon(
               FluentIcons.calendar_24_regular,

@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/inner_features/agendamentos/agendar/agendar_consulta_view.dart';
+import 'package:abely/features/core_features/agendamentos/agendar/agendar_consulta_view.dart';
 import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 
 /// Gerencia o estado e fluxo da tela de detalhes da consulta realizada.

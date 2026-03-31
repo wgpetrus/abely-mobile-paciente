@@ -76,9 +76,29 @@ class _AbelySearchFieldState extends State<AbelySearchField> {
       onChanged: widget.onChanged,
       onSubmitted: widget.onSubmit,
       enabled: widget.enabled,
-      style: Get.textTheme.bodyLarge?.copyWith(fontSize: 15),
+      style: Get.textTheme.bodyLarge?.copyWith(
+        fontSize: 15,
+        fontWeight: FontWeight.w400,
+        color: Get.isDarkMode 
+            ? AppColors.neutralWhite 
+            : AppColors.neutralNormal,
+      ),
       decoration: InputDecoration(
         hintText: widget.hint ?? 'Buscar...',
+        hintStyle: Get.textTheme.bodyLarge?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w300,
+          color: Get.isDarkMode 
+              ? AppColors.neutralSubdued 
+              : AppColors.neutralMuted,
+        ),
+        labelStyle: Get.textTheme.bodyLarge?.copyWith(
+          fontSize: 15,
+          fontWeight: FontWeight.w400,
+          color: Get.isDarkMode 
+              ? AppColors.neutralSubdued 
+              : AppColors.neutralMuted,
+        ),
         prefixIcon: const Icon(FluentIcons.search_24_regular, size: 20),
         suffixIcon: _hasText
             ? IconButton(
@@ -126,3 +146,4 @@ class _AbelySearchFieldState extends State<AbelySearchField> {
 /// Alias para compatibilidade com código existente.
 @Deprecated('Use AbelySearchField instead')
 typedef AbelySearchBar = AbelySearchField;
+

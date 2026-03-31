@@ -1,10 +1,9 @@
-﻿import 'package:abely/core/widgets/navigation/bottomnav_widget.dart';
+﻿import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
+import 'package:abely/core/widgets/navigation/bottomnav_widget.dart';
 import 'package:abely/features/inner_features/home/home_binding.dart';
 import 'package:abely/features/inner_features/home/home_controller.dart';
-import 'package:abely/features/inner_features/home/tabs/agendamentos_tab.dart';
-import 'package:abely/features/inner_features/home/tabs/favoritos_tab.dart';
 import 'package:abely/features/inner_features/home/tabs/inicio_tab.dart';
-import 'package:abely/features/inner_features/home/tabs/profissionais_tab.dart';
 import 'package:abely/features/inner_features/home/tabs/perfil_tab.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
@@ -16,12 +15,10 @@ class HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Binding registra todos os controllers automaticamente
     HomeBinding().dependencies();
     
     final controller = Get.find<HomeController>();
 
-    // Verifica se há índice inicial nos argumentos
     if (Get.arguments != null && Get.arguments is Map<String, dynamic>) {
       final args = Get.arguments as Map<String, dynamic>;
       if (args.containsKey('indiceInicial')) {
@@ -31,13 +28,16 @@ class HomeView extends StatelessWidget {
 
     return Obx(
       () => Scaffold(
+        backgroundColor: Get.isDarkMode 
+            ? AppColors.backgroundDark 
+            : AppColors.primary50,
         body: IndexedStack(
           index: controller.indiceAtual.value,
           children: const [
             InicioTab(),
-            ProfissionaisTab(),
-            AgendamentosTab(),
-            FavoritosTab(),
+            SizedBox.shrink(),
+            SizedBox.shrink(),
+            SizedBox.shrink(),
             PerfilTab(),
           ],
         ),
@@ -65,7 +65,13 @@ class HomeView extends StatelessWidget {
               label: 'Perfil',
             ),
           ],
-          onTap: controller.mudarAba,
+          onTap: (index) {
+            if (index == 0 || index == 4) {
+              controller.mudarAba(index);
+            } else {
+              AbelySnackbar.info('Em desenvolvimento');
+            }
+          },
         ),
       ),
     );

@@ -7,7 +7,7 @@ import 'package:abely/core/widgets/navigation/tabbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
-import 'package:abely/features/inner_features/consultas/receitas/receitas_controller.dart';
+import 'package:abely/features/core_features/agendamentos/consultas/receitas/receitas_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';

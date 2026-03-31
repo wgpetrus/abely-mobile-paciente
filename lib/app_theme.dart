@@ -160,198 +160,218 @@ class AppTheme {
   }
 
   static const TextTheme _lightTextTheme = TextTheme(
-    // Display styles (mantidos para compatibilidade)
+    // Heading 1: 32px, Semibold - títulos principais
     displayLarge: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 57,
-      fontWeight: FontWeight.w400,
-      height: 1.12,
+      fontSize: 32,
+      fontWeight: FontWeight.w600,
+      height: 1.25,
     ),
+    // Heading 2: 24px, Semibold - subtítulos de páginas
     displayMedium: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 45,
-      fontWeight: FontWeight.w400,
-      height: 1.16,
+      fontSize: 24,
+      fontWeight: FontWeight.w600,
+      height: 1.33,
     ),
+    // Heading 3: 20px, Semibold - títulos de seções
     displaySmall: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 36,
-      fontWeight: FontWeight.w600, // Heading 1 Semibold
-      height: 1.22, // 44/36
+      fontSize: 20,
+      fontWeight: FontWeight.w600,
+      height: 1.4,
     ),
-    // Headings (baseados no Figma)
+    // Heading 4: 18px, Semibold - nomes em cards
     headlineLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 32,
-      fontWeight: FontWeight.w600, // Heading 2 Semibold
-      height: 1.25, // 40/32
-    ),
-    headlineMedium: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 28,
-      fontWeight: FontWeight.w600,
-      height: 1.14, // 32/28
-    ),
-    headlineSmall: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 24,
-      fontWeight: FontWeight.w600, // Heading 3 Semibold
-      height: 1.33, // 32/24
-    ),
-    // Titles (baseados no Figma)
-    titleLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 22,
-      fontWeight: FontWeight.w600,
-      height: 1.27, // 28/22
-    ),
-    titleMedium: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 18,
       fontWeight: FontWeight.w600,
-      height: 1.33, // 24/18
+      height: 1.33,
     ),
-    titleSmall: TextStyle(
+    // Body 1: 16px, Medium - títulos de seções menores
+    headlineMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.5,
+    ),
+    // Body 2: 14px, Regular - textos secundários
+    headlineSmall: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 14,
-      fontWeight: FontWeight.w600,
-      height: 1.43, // 20/14
+      fontWeight: FontWeight.w400,
+      height: 1.43,
     ),
-    // Body (baseados no Figma)
+    // Label 1: 16px, Medium - labels importantes
+    titleLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.5,
+    ),
+    // Label 2: 14px, Medium - labels de formulários
+    titleMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.43,
+    ),
+    // Body 3: 12px, Regular - textos pequenos
+    titleSmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      height: 1.33,
+    ),
+    // Body 1: 16px, Medium - textos principais
     bodyLarge: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 16,
-      fontWeight: FontWeight.w400,
-      height: 1.5, // 24/16
+      fontWeight: FontWeight.w500,
+      height: 1.5,
     ),
+    // Body 2: 14px, Regular - descrições
     bodyMedium: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 14,
       fontWeight: FontWeight.w400,
-      height: 1.43, // 20/14
+      height: 1.43,
     ),
+    // Body 3: 12px, Regular - legendas
     bodySmall: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 12,
       fontWeight: FontWeight.w400,
-      height: 1.33, // 16/12
+      height: 1.33,
     ),
-    // Labels (baseados no Figma)
+    // Label Mono 1: 16px, Semibold - badges grandes
     labelLarge: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-      height: 1.43, // 20/14
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+      height: 1.5,
     ),
+    // Label Mono 2: 14px, Semibold - badges médios
     labelMedium: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 12,
-      fontWeight: FontWeight.w600, // Label Medium Semibold
-      height: 1.0, // 100%
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.43,
     ),
+    // Label Mono 3: 12px, Semibold - badges pequenos
     labelSmall: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 11,
-      fontWeight: FontWeight.w500,
-      height: 1.45, // 16/11
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      height: 1.33,
     ),
   );
 
   static const TextTheme _darkTextTheme = TextTheme(
-    // Display styles (mantidos para compatibilidade)
+    // Heading 1: 32px, Semibold - títulos principais
     displayLarge: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 57,
-      fontWeight: FontWeight.w400,
-      height: 1.12,
+      fontSize: 32,
+      fontWeight: FontWeight.w600,
+      height: 1.25,
     ),
+    // Heading 2: 24px, Semibold - subtítulos de páginas
     displayMedium: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 45,
-      fontWeight: FontWeight.w400,
-      height: 1.16,
+      fontSize: 24,
+      fontWeight: FontWeight.w600,
+      height: 1.33,
     ),
+    // Heading 3: 20px, Semibold - títulos de seções
     displaySmall: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 36,
-      fontWeight: FontWeight.w600, // Heading 1 Semibold
-      height: 1.22, // 44/36
+      fontSize: 20,
+      fontWeight: FontWeight.w600,
+      height: 1.4,
     ),
-    // Headings (baseados no Figma)
+    // Heading 4: 18px, Semibold - nomes em cards
     headlineLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 32,
-      fontWeight: FontWeight.w600, // Heading 2 Semibold
-      height: 1.25, // 40/32
-    ),
-    headlineMedium: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 28,
-      fontWeight: FontWeight.w600,
-      height: 1.14, // 32/28
-    ),
-    headlineSmall: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 24,
-      fontWeight: FontWeight.w600, // Heading 3 Semibold
-      height: 1.33, // 32/24
-    ),
-    // Titles (baseados no Figma)
-    titleLarge: TextStyle(
-      fontFamily: 'Poppins',
-      fontSize: 22,
-      fontWeight: FontWeight.w600,
-      height: 1.27, // 28/22
-    ),
-    titleMedium: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 18,
       fontWeight: FontWeight.w600,
-      height: 1.33, // 24/18
+      height: 1.33,
     ),
-    titleSmall: TextStyle(
+    // Body 1: 16px, Medium - títulos de seções menores
+    headlineMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.5,
+    ),
+    // Body 2: 14px, Regular - textos secundários
+    headlineSmall: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 14,
-      fontWeight: FontWeight.w600,
-      height: 1.43, // 20/14
+      fontWeight: FontWeight.w400,
+      height: 1.43,
     ),
-    // Body (baseados no Figma)
+    // Label 1: 16px, Medium - labels importantes
+    titleLarge: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 16,
+      fontWeight: FontWeight.w500,
+      height: 1.5,
+    ),
+    // Label 2: 14px, Medium - labels de formulários
+    titleMedium: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 14,
+      fontWeight: FontWeight.w500,
+      height: 1.43,
+    ),
+    // Body 3: 12px, Regular - textos pequenos
+    titleSmall: TextStyle(
+      fontFamily: 'Poppins',
+      fontSize: 12,
+      fontWeight: FontWeight.w400,
+      height: 1.33,
+    ),
+    // Body 1: 16px, Medium - textos principais
     bodyLarge: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 16,
-      fontWeight: FontWeight.w400,
-      height: 1.5, // 24/16
+      fontWeight: FontWeight.w500,
+      height: 1.5,
     ),
+    // Body 2: 14px, Regular - descrições
     bodyMedium: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 14,
       fontWeight: FontWeight.w400,
-      height: 1.43, // 20/14
+      height: 1.43,
     ),
+    // Body 3: 12px, Regular - legendas
     bodySmall: TextStyle(
       fontFamily: 'Poppins',
       fontSize: 12,
       fontWeight: FontWeight.w400,
-      height: 1.33, // 16/12
+      height: 1.33,
     ),
-    // Labels (baseados no Figma)
+    // Label Mono 1: 16px, Semibold - badges grandes
     labelLarge: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 14,
-      fontWeight: FontWeight.w500,
-      height: 1.43, // 20/14
+      fontSize: 16,
+      fontWeight: FontWeight.w600,
+      height: 1.5,
     ),
+    // Label Mono 2: 14px, Semibold - badges médios
     labelMedium: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 12,
-      fontWeight: FontWeight.w600, // Label Medium Semibold
-      height: 1.0, // 100%
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+      height: 1.43,
     ),
+    // Label Mono 3: 12px, Semibold - badges pequenos
     labelSmall: TextStyle(
       fontFamily: 'Poppins',
-      fontSize: 11,
-      fontWeight: FontWeight.w500,
-      height: 1.45, // 16/11
+      fontSize: 12,
+      fontWeight: FontWeight.w600,
+      height: 1.33,
     ),
   );
 }
@@ -448,7 +468,7 @@ class AppColors {
 
   // ========== BACKGROUND ==========
   static const Color backgroundWhite = Color(0xFFFFFFFF);
-  static const Color backgroundNormal = Color(0xFFF5F5F5); // fundo padrão claro
+  static const Color backgroundNormal = Color(0xFFEEF7F5); // fundo padrão claro (#EEF7F5)
   static const Color backgroundSoft = Color(0xFFFAFAFA); // fundo suave
 
   // ========== BORDER ==========

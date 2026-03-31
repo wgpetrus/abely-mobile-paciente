@@ -5,7 +5,7 @@ import 'package:abely/features/inner_features/perfil/editar/editar_perfil_view.d
 import 'package:abely/features/inner_features/perfil/editar/editar_documentos_view.dart';
 import 'package:abely/features/inner_features/configuracoes/notificacoes/notificacoes_view.dart';
 import 'package:abely/features/inner_features/configuracoes/configuracoes_view.dart';
-import 'package:abely/features/inner_features/configuracoes/legal/sobre_view.dart';
+import 'package:abely/core/views/legal/sobre_view.dart';
 import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Perfil.

@@ -113,8 +113,8 @@ class LoginView extends StatelessWidget {
       children: [
         Text(
           'Entre na sua conta',
-          style: Get.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
+          style: Get.textTheme.headlineLarge?.copyWith(
+            fontWeight: FontWeight.w600,
           ),
           textAlign: TextAlign.center,
         ),
@@ -123,7 +123,7 @@ class LoginView extends StatelessWidget {
         
         Text(
           'Leve sua saúde a outro nível - Faça login para continuar',
-          style: Get.textTheme.bodyMedium?.copyWith(
+          style: Get.textTheme.bodyLarge?.copyWith(
             color: AppColors.neutralMuted,
           ),
           textAlign: TextAlign.center,
@@ -218,8 +218,8 @@ class LoginView extends StatelessWidget {
       children: [
         Text(
           'Crie na sua conta',
-          style: Get.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
+          style: Get.textTheme.headlineLarge?.copyWith(
+            fontWeight: FontWeight.w600,
           ),
           textAlign: TextAlign.center,
         ),
@@ -228,7 +228,7 @@ class LoginView extends StatelessWidget {
         
         Text(
           'Crie sua conta para ter acesso a todos os benefícios de fazer parte do Abely',
-          style: Get.textTheme.bodyMedium?.copyWith(
+          style: Get.textTheme.bodyLarge?.copyWith(
             color: AppColors.neutralMuted,
           ),
           textAlign: TextAlign.center,
@@ -267,7 +267,8 @@ class LoginView extends StatelessWidget {
         
         SizedBox(height: AppSpacing.md),
         
-        // TODO: Adicionar seletor de código de país usando country_code_picker_plus
+        // seletor de código de país será adicionado quando integrarmos um package especializado
+        // aguardando definição de quais países suportar além do Brasil
         AbelyTextField.phone(
           label: 'Número de telefone',
           hint: '(12) 34567-8901',
@@ -282,7 +283,8 @@ class LoginView extends StatelessWidget {
         
         SizedBox(height: AppSpacing.md),
         
-        // TODO: Validar idade mínima (ex: maior de 18 anos)
+        // validação de idade mínima será implementada no controller quando definirmos regras de negócio
+        // pendente: definir se idade mínima é 16 ou 18 anos conforme legislação
         Builder(
           builder: (context) => GestureDetector(
             onTap: () => _selecionarDataNascimento(context, controller),
@@ -304,7 +306,8 @@ class LoginView extends StatelessWidget {
         
         SizedBox(height: AppSpacing.md),
         
-        // TODO: Integrar com Google Maps API para busca de endereço
+        // integração com Google Maps API será feita quando tivermos chave de API configurada
+        // por enquanto campo de texto livre até definirmos provider de geolocalização
         AbelyTextField(
           label: 'Endereço',
           hint: 'Digite seu endereço',
