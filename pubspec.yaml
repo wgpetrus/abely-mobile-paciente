@@ -10,7 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   get: ^4.6.6
-  get_storage: ^2.1.1
+  shared_preferences: ^2.3.3
   font_awesome_flutter: ^10.7.0
   fluentui_system_icons: ^1.1.268
   mask_text_input_formatter: ^2.9.0

@@ -1,14 +1,9 @@
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
+import 'package:abely/core/helpers/preferences_helper.dart';
 import 'package:abely/features/core_features/auth/autenticar/entrar/login_view.dart';
 
 /// Gerencia o estado e fluxo da tela de seleção de idioma.
 class SelectLanguageController extends GetxController {
-  // TODO: Avaliar migração de GetStorage para SharedPreferences
-  // GetStorage está sendo usado temporariamente, mas SharedPreferences é o package aprovado
-  // Decisão pendente: manter GetStorage por performance ou migrar para SharedPreferences por padronização
-  final _storage = GetStorage();
-  
   final idioma_selecionado = 0.obs;
   
   // lista de idiomas disponíveis
@@ -42,11 +37,11 @@ class SelectLanguageController extends GetxController {
   Future<void> confirmar_idioma() async {
     final idioma = idiomas[idioma_selecionado.value];
     
-    await _storage.write('idioma_selecionado', idioma['codigo']);
-    await _storage.write('idioma_configurado', true);
+    await PreferencesHelper.salvar_idioma_selecionado(idioma['codigo'] as String);
+    await PreferencesHelper.marcar_idioma_configurado();
     
     // TODO: Integrar com sistema de i18n do GetX para aplicar idioma em todo o app
-    // Aguardando definição de arquivos de tradução: Get.updateLocale(Locale(idioma['codigo']));
+    // Aguardando definição de tradução no app
     
     Get.off(() => const LoginView());
   }

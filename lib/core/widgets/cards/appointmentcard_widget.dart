@@ -20,6 +20,7 @@ class AbelyHorizontalCard extends StatelessWidget {
   final String? bottomRightBadge;
   final VoidCallback? onTap;
   final VoidCallback? onActionTap;
+  final double? width;
 
   const AbelyHorizontalCard({
     super.key,
@@ -31,6 +32,7 @@ class AbelyHorizontalCard extends StatelessWidget {
     this.bottomRightBadge,
     this.onTap,
     this.onActionTap,
+    this.width,
   });
 
   /// Variação para agendamentos.
@@ -43,6 +45,7 @@ class AbelyHorizontalCard extends StatelessWidget {
     required String time,
     VoidCallback? onTap,
     VoidCallback? onActionTap,
+    double? width,
   }) {
     return AbelyHorizontalCard(
       name: doctorName,
@@ -53,6 +56,7 @@ class AbelyHorizontalCard extends StatelessWidget {
       bottomRightBadge: time,
       onTap: onTap,
       onActionTap: onActionTap,
+      width: width,
     );
   }
 
@@ -65,6 +69,7 @@ class AbelyHorizontalCard extends StatelessWidget {
     required String doctorImageUrl,
     VoidCallback? onTap,
     VoidCallback? onActionTap,
+    double? width,
   }) {
     return AbelyHorizontalCard(
       name: doctorName,
@@ -75,6 +80,7 @@ class AbelyHorizontalCard extends StatelessWidget {
       bottomRightBadge: null,
       onTap: onTap,
       onActionTap: onActionTap,
+      width: width,
     );
   }
 
@@ -99,10 +105,12 @@ class AbelyHorizontalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cardWidth = width ?? MediaQuery.of(context).size.width * 0.80;
+    
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 360,
+        width: cardWidth,
         height: 150,
         decoration: BoxDecoration(
           color: Get.isDarkMode

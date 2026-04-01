@@ -14,7 +14,7 @@ enum SocialProvider {
 /// Botão de login social com logo do provedor.
 ///
 /// Widget padronizado para autenticação via redes sociais.
-/// Usa logos do package icons_plus (Brands).
+/// Google e Instagram usam Brand colorido, Apple usa Bootstrap monocromático.
 class AbelySocialButton extends StatelessWidget {
   final SocialProvider provider;
   final String text;
@@ -110,9 +110,12 @@ class AbelySocialButton extends StatelessWidget {
           size: 24,
         );
       case SocialProvider.apple:
-        return Brand(
-          Brands.apple_logo,
+        return Icon(
+          Bootstrap.apple,
           size: 24,
+          color: Get.isDarkMode
+              ? AppColors.neutralWhite
+              : AppColors.neutralLoud,
         );
       case SocialProvider.instagram:
         return Brand(

@@ -29,7 +29,7 @@ Restrições e decisões de arquitetura:
 - Snackbars via SnackbarService, logs via Logger
 - OTP é exibido via bottomsheet após login/signup
 - Fluxo de reenvio OTP com tempo progressivo (30s → 90s → 120s) - TODO implementar
-- Seleção de idioma persiste em GetStorage (TODO: migrar para SharedPreferences)
+- Seleção de idioma persiste via PreferencesHelper (SharedPreferences)
 
 Estrutura:
 - wrapper/ - tela inicial de verificação de estado (usa AuthRepository.esta_autenticado)

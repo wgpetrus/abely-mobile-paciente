@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart' hide Transition;
 import 'package:get/get_navigation/src/routes/transitions_type.dart' as get_transitions;
-import 'package:get_storage/get_storage.dart';
 import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:abely/app_theme.dart';
 import 'package:abely/core/helpers/theme_controller.dart';
+import 'package:abely/core/helpers/preferences_helper.dart';
 import 'package:abely/core/helpers/logger.dart';
 import 'package:abely/features/core_features/auth/helpers/auth_repository.dart';
 import 'package:abely/features/core_features/auth/wrapper/wrapper_view.dart';
@@ -14,7 +14,7 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  await GetStorage.init();
+  await PreferencesHelper.init();
   await dotenv.load(fileName: ".env");
   await initializeDateFormatting('pt_BR', null);
   

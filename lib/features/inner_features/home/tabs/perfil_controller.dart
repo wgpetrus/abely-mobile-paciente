@@ -60,8 +60,8 @@ class PerfilController extends GetxController {
   /// Realiza logout do usuário.
   void realizar_logout() {
     // TODO: Implementação futura - Limpar sessão
-    // - Limpar GetStorage (idioma pode manter)
-    // - Fazer logout do Firebase Auth
+    // - Limpar preferências via PreferencesHelper (idioma pode manter)
+    // - Fazer logout do Amplify Auth (pendente: implementação completa da autenticação aguardando banco de dados)
     // - Limpar cache local se houver
     
     // Navegar para Login (limpa pilha de navegação)

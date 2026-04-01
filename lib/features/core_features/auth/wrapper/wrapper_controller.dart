@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:get_storage/get_storage.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:abely/core/helpers/logger.dart';
+import 'package:abely/core/helpers/preferences_helper.dart';
 import 'package:abely/features/core_features/auth/helpers/auth_repository.dart';
 import 'package:abely/features/core_features/auth/selecionaridioma/selecionar_idioma_view.dart';
 import 'package:abely/features/core_features/auth/autenticar/entrar/login_view.dart';
@@ -16,10 +16,6 @@ import 'package:abely/features/inner_features/home/home_view.dart';
 /// - Tudo completo -> navega para Home
 class WrapperController extends GetxController {
   final _authRepository = AuthRepository();
-  
-  // GetStorage usado temporariamente para persistência de idioma
-  // decisão pendente: migrar para SharedPreferences (package aprovado) ou manter GetStorage por performance
-  final _storage = GetStorage();
   
   /// Verifica se está em modo de desenvolvimento
   bool get _modo_desenvolvimento {
@@ -73,10 +69,7 @@ class WrapperController extends GetxController {
   /// Verifica se idioma já configurado
   /// Retorna true se já configurou, false caso contrário
   Future<bool> _verificar_idioma_configurado() async {
-    // persistência de idioma ainda não implementada
-    // quando implementar, adicionar: _storage.read('idioma_configurado') ?? false
-    final configurado = false;
-    return configurado;
+    return PreferencesHelper.idioma_foi_configurado();
   }
 
   /// Verifica se usuário está autenticado via Amplify
