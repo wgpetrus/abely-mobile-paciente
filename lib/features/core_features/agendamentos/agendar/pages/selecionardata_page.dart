@@ -24,16 +24,16 @@ class SelecionarDataPage extends StatelessWidget {
           AbelySpacer.medium(),
           Expanded(
             child: AbelyCalendar(
-              selectedDate: controller.dataSelecionada.value,
-              availableDates: MockData.datasDisponiveis,
-              onDateSelected: controller.selecionarData,
+              selectedDate: controller.data_selecionada.value,
+              availableDates: MockData.datas_disponiveis,
+              onDateSelected: controller.selecionar_data,
             ),
           ),
           AbelySpacer.large(),
           Obx(() => AbelyButton.primary(
                 text: 'Continuar',
-                onPressed: controller.dataSelecionada.value != null
-                    ? controller.proximaPagina
+                onPressed: controller.data_selecionada.value != null
+                    ? controller.proxima_pagina
                     : null,
                 fullWidth: true,
               )),

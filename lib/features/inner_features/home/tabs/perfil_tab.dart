@@ -8,7 +8,6 @@ import 'package:abely/core/widgets/scaffold/loading_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/scaffold/title_widget.dart';
 import 'package:abely/core/helpers/theme_controller.dart';
-import 'package:abely/features/core_features/auth/autenticar/entrar/login_view.dart';
 import 'package:abely/features/inner_features/configuracoes/notificacoes/notificacoes_view.dart';
 import 'package:abely/features/core_features/pagamentos/historico/historico_pagamento_view.dart';
 import 'package:abely/features/core_features/agendamentos/consultas/receitas/receitas_view.dart';
@@ -37,9 +36,9 @@ class PerfilTab extends StatelessWidget {
         }
 
         final usuario = controller.usuario;
-        final nomeCompleto = usuario['nomeCompleto'] ?? '';
+        final nome_completo = usuario['nome_completo'] ?? '';
         final email = usuario['email'] ?? '';
-        final fotoPerfil = usuario['fotoPerfil'];
+        final foto_perfil = usuario['foto_perfil'];
 
         return Column(
           children: [
@@ -56,15 +55,15 @@ class PerfilTab extends StatelessWidget {
                     AbelySpacer.medium(),
                     
               AbelyAvatar.xlarge(
-                imageUrl: fotoPerfil,
-                name: nomeCompleto,
+                imageUrl: foto_perfil,
+                name: nome_completo,
                 hasBorder: true,
               ),
 
               AbelySpacer.medium(),
 
               AbelyTitle(
-                text: nomeCompleto,
+                text: nome_completo,
                 subtitle: email,
                 alignment: TextAlign.center,
               ),
@@ -76,7 +75,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Editar informações pessoais',
                 leading: const Icon(FluentIcons.person_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegarParaEditarPerfil,
+                onTap: controller.navegar_para_editar_perfil,
               ),
 
               AbelyDivider(),
@@ -86,7 +85,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Gerenciar documentos',
                 leading: const Icon(FluentIcons.card_ui_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegarParaEditarDocumentos,
+                onTap: controller.navegar_para_editar_documentos,
               ),
 
               AbelyDivider(),
@@ -118,7 +117,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Gerenciar notificações',
                 leading: const Icon(FluentIcons.alert_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegarParaNotificacoes,
+                onTap: controller.navegar_para_notificacoes,
               ),
 
               AbelyDivider(),
@@ -128,7 +127,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Preferências do aplicativo',
                 leading: const Icon(FluentIcons.settings_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegarParaConfiguracoes,
+                onTap: controller.navegar_para_configuracoes,
               ),
 
               AbelyDivider(),
@@ -200,7 +199,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Informações do aplicativo',
                 leading: const Icon(FluentIcons.info_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegarParaSobre,
+                onTap: controller.navegar_para_sobre,
               ),
 
               AbelyDivider(),
@@ -233,7 +232,7 @@ class PerfilTab extends StatelessWidget {
                         color: Get.theme.colorScheme.error,
                       ),
                       trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                      onTap: () => _mostrarDialogLogout(context, controller),
+                      onTap: () => _mostrar_dialog_logout(context, controller),
                     ),
 
                     AbelySpacer.xlarge(),
@@ -248,7 +247,7 @@ class PerfilTab extends StatelessWidget {
   }
 
   /// Exibe dialog de confirmação de logout.
-  void _mostrarDialogLogout(
+  void _mostrar_dialog_logout(
       BuildContext context, PerfilController controller) {
     AbelyDialog.show(
       context,
@@ -258,7 +257,7 @@ class PerfilTab extends StatelessWidget {
           // fecha o dialog e aguarda antes de navegar
           Navigator.of(context).pop();
           Future.delayed(const Duration(milliseconds: 100), () {
-            controller.realizarLogout();
+            controller.realizar_logout();
           });
         },
       ),
@@ -267,7 +266,7 @@ class PerfilTab extends StatelessWidget {
 
   /// Constrói ícone de notificações com badge de contagem.
   Widget _buildNotificationIcon() {
-    final contagemNaoLidas = MockData.getContagemNotificacoesNaoLidas();
+    final contagemNaoLidas = MockData.get_contagem_notificacoes_nao_lidas();
     
     return Stack(
       clipBehavior: Clip.none,

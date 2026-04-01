@@ -60,8 +60,8 @@ class SelectLanguageView extends StatelessWidget {
                         language: idioma['nome'] as String,
                         nativeName: idioma['nomeNativo'] as String,
                         flagPath: idioma['flag'] as String,
-                        isSelected: controller.idiomaSelecionado.value == index,
-                        onTap: () => controller.selecionarIdioma(index),
+                        isSelected: controller.idioma_selecionado.value == index,
+                        onTap: () => controller.selecionar_idioma(index),
                       ),
                     );
                   },
@@ -73,7 +73,7 @@ class SelectLanguageView extends StatelessWidget {
               // botão próximo
               AbelyButton.primary(
                 text: 'Próximo',
-                onPressed: () => controller.confirmarIdioma(),
+                onPressed: () => controller.confirmar_idioma(),
                 fullWidth: true,
               ),
             ],

@@ -1063,7 +1063,7 @@ class MockData {
   };
 
   /// Datas disponíveis para agendamento (próximos 30 dias).
-  static List<DateTime> get datasDisponiveis {
+  static List<DateTime> get datas_disponiveis {
     final hoje = DateTime.now();
     return List.generate(
       30,
@@ -1214,7 +1214,7 @@ class MockData {
   }
 
   /// Simula toggle de favorito (retorna novo estado).
-  static bool toggleFavorito(String medicoId) {
+  static bool toggle_favorito(String medicoId) {
     final favoritos =
         usuario['estatisticas']['medicosFavoritos'] as List<dynamic>;
     if (favoritos.contains(medicoId)) {
@@ -1227,7 +1227,7 @@ class MockData {
   }
 
   /// Verifica se médico está nos favoritos.
-  static bool isMedicoFavorito(String medicoId) {
+  static bool is_medico_favorito(String medicoId) {
     final favoritos = usuario['estatisticas']['medicosFavoritos'] as List;
     return favoritos.contains(medicoId);
   }
@@ -1245,18 +1245,18 @@ class MockData {
   }
 
   /// Retorna contagem de notificações não lidas.
-  static int getContagemNotificacoesNaoLidas() {
+  static int get_contagem_notificacoes_nao_lidas() {
     return notificacoes.where((n) => n['lida'] == false).length;
   }
 
   /// Marca notificação como lida.
-  static void marcarNotificacaoComoLida(String id) {
+  static void marcar_notificacao_como_lida(String id) {
     final notificacao = notificacoes.firstWhere((n) => n['id'] == id);
     notificacao['lida'] = true;
   }
 
   /// Marca todas as notificações como lidas.
-  static void marcarTodasNotificacoesComoLidas() {
+  static void marcar_todas_notificacoes_como_lidas() {
     for (var notificacao in notificacoes) {
       notificacao['lida'] = true;
     }

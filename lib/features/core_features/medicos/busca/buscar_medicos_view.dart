@@ -36,14 +36,14 @@ class BuscarMedicosView extends StatelessWidget {
                 Expanded(
                   child: AbelySearchField(
                     hint: 'Buscar por nome ou especialidade',
-                    controller: controller.buscaController,
-                    onChanged: controller.buscarMedicos,
+                    controller: controller.busca_controller,
+                    onChanged: controller.buscar_medicos,
                   ),
                 ),
                 const SizedBox(width: 6),
                 AbelyIconButton(
                   icon: FluentIcons.options_24_regular,
-                  onPressed: () => _abrirFiltros(context),
+                  onPressed: () => _abrir_filtros(context),
                 ),
               ],
             ),
@@ -56,11 +56,11 @@ class BuscarMedicosView extends StatelessWidget {
                 return AbelyLoading.fullScreen();
               }
 
-              if (controller.buscando.value) {
+              if (controller.esta_buscando.value) {
                 return AbelyLoading.inline();
               }
 
-              if (controller.medicosExibidos.isEmpty) {
+              if (controller.medicos_exibidos.isEmpty) {
                 return AbelyEmptyState(
                   icon: FluentIcons.doctor_24_regular,
                   message: 'Nenhum médico encontrado',
@@ -75,24 +75,24 @@ class BuscarMedicosView extends StatelessWidget {
                   mainAxisSpacing: 12,
                   childAspectRatio: 0.75,
                 ),
-                itemCount: controller.medicosExibidos.length,
+                itemCount: controller.medicos_exibidos.length,
                 itemBuilder: (context, index) {
-                  final medico = controller.medicosExibidos[index];
-                  final isFavorito = MockData.isMedicoFavorito(medico['id']);
+                  final medico = controller.medicos_exibidos[index];
+                  final is_favorito = MockData.is_medico_favorito(medico['id']);
 
                   return AbelyDoctorCard(
                     name: medico['nome'],
                     specialty: medico['especialidade'],
                     imageUrl: medico['imagemUrl'],
                     rating: medico['avaliacao'].toDouble(),
-                    isFavorite: isFavorito,
+                    isFavorite: is_favorito,
                     onTap: () => Get.to(
                       () => const PerfilMedicoView(),
-                      arguments: {'medicoId': medico['id']},
+                      arguments: {'medico_id': medico['id']},
                     ),
                     onFavoriteTap: () {
-                      MockData.toggleFavorito(medico['id']);
-                      controller.medicosExibidos.refresh();
+                      MockData.toggle_favorito(medico['id']);
+                      controller.medicos_exibidos.refresh();
                     },
                   );
                 },
@@ -105,7 +105,7 @@ class BuscarMedicosView extends StatelessWidget {
   }
 
   /// Abre o bottom sheet de filtros usando Wolt Modal Sheet.
-  void _abrirFiltros(BuildContext context) {
+  void _abrir_filtros(BuildContext context) {
     final controller = Get.find<BuscarMedicosController>();
     
     AbelyBottomSheet.multiPage(

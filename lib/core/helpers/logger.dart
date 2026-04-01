@@ -20,7 +20,7 @@ class Logger {
   static bool _enabled = kDebugMode;
 
   /// Define se os logs devem ser exibidos.
-  static void setEnabled(bool enabled) {
+  static void set_enabled(bool enabled) {
     _enabled = enabled;
   }
 

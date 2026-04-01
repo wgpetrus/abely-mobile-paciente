@@ -19,17 +19,17 @@ import 'package:intl/intl.dart';
 
 /// Tela de avaliação de consulta
 class AvaliarAgendamentoView extends StatelessWidget {
-  final String appointmentId;
+  final String appointment_id;
 
   const AvaliarAgendamentoView({
     super.key,
-    required this.appointmentId,
+    required this.appointment_id,
   });
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(AvaliarAgendamentoController());
-    controller.carregarDadosConsulta(appointmentId);
+    controller.carregar_dados_consulta(appointment_id);
 
     return Scaffold(
       appBar: AbelyAppBar.simple(
@@ -125,10 +125,10 @@ class AvaliarAgendamentoView extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(5, (index) {
                 final estrela = index + 1;
-                final preenchida = estrela <= controller.avaliacaoGeral.value;
+                final preenchida = estrela <= controller.avaliacao_geral.value;
 
                 return GestureDetector(
-                  onTap: () => controller.avaliacaoGeral.value = estrela,
+                  onTap: () => controller.avaliacao_geral.value = estrela,
                   child: Container(
                     padding: const EdgeInsets.all(8),
                     margin: const EdgeInsets.symmetric(horizontal: 10),
@@ -163,12 +163,12 @@ class AvaliarAgendamentoView extends StatelessWidget {
         AbelySpacer.small(),
         AbelyTextArea(
           hint: 'Compartilhe sua experiência...',
-          controller: controller.comentarioController,
+          controller: controller.comentario_controller,
           maxLines: 5,
         ),
         const SizedBox(height: 6),
         Obx(() => Text(
-              '${controller.comentarioLength.value}/500',
+              '${controller.comentario_length.value}/500',
               style: Get.textTheme.bodySmall?.copyWith(
                 color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
               ),
@@ -276,12 +276,12 @@ class AvaliarAgendamentoView extends StatelessWidget {
 
   Future<void> _enviarAvaliacao(
       AvaliarAgendamentoController controller, BuildContext context) async {
-    if (!controller.validarAvaliacao()) {
+    if (!controller.validar_avaliacao()) {
       AbelySnackbar.warning('Selecione uma avaliação');
       return;
     }
 
-    final sucesso = await controller.enviarAvaliacao();
+    final sucesso = await controller.enviar_avaliacao();
 
     if (sucesso) {
       // Navega para tela de sucesso usando Get.off para substituir a tela atual

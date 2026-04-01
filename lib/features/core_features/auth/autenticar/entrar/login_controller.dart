@@ -1,109 +1,150 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:abely/core/helpers/snackbar_service.dart';
+import 'package:abely/features/core_features/auth/helpers/auth_repository.dart';
 import 'package:abely/features/core_features/auth/autenticar/otp/otp_bottomsheet.dart';
+import 'package:abely/features/inner_features/home/home_view.dart';
 
 /// Gerencia o estado e fluxo da tela de login/signup.
 class LoginController extends GetxController {
-  final modoAtual = 0.obs;
+  final _authRepository = AuthRepository();
   
-  final emailLoginController = TextEditingController();
+  final modo_atual = 0.obs;
   
-  final nomeCompletoController = TextEditingController();
-  final emailSignupController = TextEditingController();
-  final telefoneController = TextEditingController();
-  final dataNascimentoController = TextEditingController();
-  final enderecoController = TextEditingController();
+  final email_login_controller = TextEditingController();
   
-  final formKey = GlobalKey<FormState>();
-  final _carregando = false.obs;
-  bool get carregando => _carregando.value;
+  final nome_completo_controller = TextEditingController();
+  final email_signup_controller = TextEditingController();
+  final telefone_controller = TextEditingController();
+  final data_nascimento_controller = TextEditingController();
+  final endereco_controller = TextEditingController();
+  
+  final form_key = GlobalKey<FormState>();
+  final carregando = false.obs;
+  
+  /// Verifica se está em modo de desenvolvimento
+  bool get modo_desenvolvimento {
+    final dev_mode = dotenv.env['DEV_MODE']?.toLowerCase();
+    return dev_mode == 'true';
+  }
   
   /// Alterna entre modo Login e SignUp
-  void alternarModo(int novoModo) {
-    modoAtual.value = novoModo;
-    formKey.currentState?.reset();
+  void alternar_modo(int novoModo) {
+    modo_atual.value = novoModo;
+    form_key.currentState?.reset();
   }
   
   /// Valida e submete o formulário de login
-  Future<void> aoSubmeterLogin() async {
-    if (!formKey.currentState!.validate()) {
+  Future<void> ao_submeter_login() async {
+    if (!form_key.currentState!.validate()) {
       return;
     }
 
-    _carregando.value = true;
+    carregando.value = true;
 
-    // TODO: Integrar com backend para enviar email e receber código OTP
-    // Aguardando definição da API de autenticação
-    await Future.delayed(const Duration(seconds: 1));
+    final resultado = await _authRepository.login_com_email(
+      email_login_controller.text.trim(),
+    );
 
-    _carregando.value = false;
+    carregando.value = false;
 
-    AbelySnackbar.success('Código enviado para seu email!');
-    
-    if (Get.context != null) {
-      await OtpBottomSheet.show(
-        context: Get.context!,
-        email: emailLoginController.text,
-        modoAtual: 0,
-      );
+    if (resultado.sucesso) {
+      if (resultado.precisaConfirmacao) {
+        SnackbarService.success('Código enviado para seu email!');
+        
+        if (Get.context != null) {
+          await OtpBottomSheet.show(
+            context: Get.context!,
+            email: email_login_controller.text.trim(),
+            modoAtual: 0,
+          );
+        }
+      } else {
+        // login direto sem OTP (caso raro em Custom Auth Flow)
+        // normalmente sempre requer confirmação OTP
+        SnackbarService.success('Login realizado com sucesso!');
+        // backend ainda não retorna informação se perfil está completo
+        // quando implementar, navegar para Home ou Setup conforme perfil
+      }
+    } else {
+      SnackbarService.error(resultado.mensagemErro ?? 'Erro ao fazer login');
     }
   }
   
   /// Valida e submete o formulário de signup
-  Future<void> aoSubmeterSignup() async {
-    if (!formKey.currentState!.validate()) {
+  Future<void> ao_submeter_signup() async {
+    if (!form_key.currentState!.validate()) {
       return;
     }
 
-    _carregando.value = true;
+    carregando.value = true;
 
-    // TODO: Integrar com backend para criar conta e enviar código OTP
-    // Aguardando definição da API de registro
-    await Future.delayed(const Duration(seconds: 1));
+    // Montar atributos do usuário
+    final atributos = <String, String>{
+      'name': nome_completo_controller.text.trim(),
+      'phone_number': telefone_controller.text.trim(),
+      'birthdate': data_nascimento_controller.text.trim(),
+      'address': endereco_controller.text.trim(),
+    };
 
-    _carregando.value = false;
+    final resultado = await _authRepository.registrar_com_email(
+      email_signup_controller.text.trim(),
+      atributos,
+    );
 
-    AbelySnackbar.success('Código enviado para seu email!');
-    
-    if (Get.context != null) {
-      await OtpBottomSheet.show(
-        context: Get.context!,
-        email: emailSignupController.text,
-        modoAtual: 1,
-      );
+    carregando.value = false;
+
+    if (resultado.sucesso) {
+      SnackbarService.success('Código enviado para seu email!');
+      
+      if (Get.context != null) {
+        await OtpBottomSheet.show(
+          context: Get.context!,
+          email: email_signup_controller.text.trim(),
+          modoAtual: 1,
+        );
+      }
+    } else {
+      SnackbarService.error(resultado.mensagemErro ?? 'Erro ao criar conta');
     }
   }
   
   /// Login com Google
-  Future<void> loginComGoogle() async {
-    // TODO: Integrar com backend para login social com Google
-    // Aguardando definição da API de autenticação social
-    AbelySnackbar.info('Login com Google em desenvolvimento');
+  Future<void> login_com_google() async {
+    // backend ainda não configurou provider Google no Cognito
+    // aguardando configuração de OAuth Client ID no console AWS
+    SnackbarService.info('Login com Google em desenvolvimento');
   }
   
   /// Login com Apple
-  Future<void> loginComApple() async {
-    // TODO: Integrar com backend para login social com Apple
-    // Aguardando definição da API de autenticação social
-    AbelySnackbar.info('Login com Apple em desenvolvimento');
+  Future<void> login_com_apple() async {
+    // backend ainda não configurou provider Apple no Cognito
+    // aguardando configuração de Service ID, Team ID e Key ID no console AWS
+    SnackbarService.info('Login com Apple em desenvolvimento');
   }
   
   /// Login com Instagram
-  Future<void> loginComInstagram() async {
-    // TODO: Integrar com backend para login social com Instagram/Facebook
-    // Instagram usa a mesma API do Facebook - aguardando definição
-    AbelySnackbar.info('Login com Instagram em desenvolvimento');
+  Future<void> login_com_instagram() async {
+    // backend ainda não configurou provider Facebook/Instagram no Cognito
+    // aguardando configuração de App ID e App Secret no console AWS
+    // Instagram usa a mesma API do Facebook
+    SnackbarService.info('Login com Instagram em desenvolvimento');
+  }
+
+  /// Modo desenvolvedor - pula autenticação
+  void entrar_modo_desenvolvedor() {
+    Get.offAll(() => const HomeView());
   }
 
   @override
   void onClose() {
-    emailLoginController.dispose();
-    nomeCompletoController.dispose();
-    emailSignupController.dispose();
-    telefoneController.dispose();
-    dataNascimentoController.dispose();
-    enderecoController.dispose();
+    email_login_controller.dispose();
+    nome_completo_controller.dispose();
+    email_signup_controller.dispose();
+    telefone_controller.dispose();
+    data_nascimento_controller.dispose();
+    endereco_controller.dispose();
     super.onClose();
   }
 }

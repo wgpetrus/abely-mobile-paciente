@@ -85,13 +85,13 @@ class DetalhesAgendamentoView extends StatelessWidget {
               if (agendamento['status'] == 'agendado') ...[
                 AbelyButton.primary(
                   text: 'Reagendar',
-                  onPressed: controller.navegarParaReagendar,
+                  onPressed: controller.navegar_para_reagendar,
                   fullWidth: true,
                 ),
                 AbelySpacer.medium(),
                 AbelyButton.secondary(
                   text: 'Cancelar Consulta',
-                  onPressed: controller.navegarParaCancelar,
+                  onPressed: controller.navegar_para_cancelar,
                   fullWidth: true,
                 ),
               ],
@@ -99,7 +99,7 @@ class DetalhesAgendamentoView extends StatelessWidget {
                 AbelyButton.primary(
                   text: 'Avaliar Consulta',
                   onPressed: () => Get.to(() => AvaliarAgendamentoView(
-                        appointmentId: agendamento['id'],
+                        appointment_id: agendamento['id'],
                       )),
                   fullWidth: true,
                 ),

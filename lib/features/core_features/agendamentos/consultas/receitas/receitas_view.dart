@@ -29,11 +29,11 @@ class ReceitasView extends StatelessWidget {
         children: [
           Obx(() => AbelyTabBar(
             tabs: const ['Todas', 'Ativas', 'Vencidas'],
-            currentIndex: controller.abaAtual.value,
+            currentIndex: controller.aba_atual.value,
             onTap: (index) {
-              controller.abaAtual.value = index;
+              controller.aba_atual.value = index;
               final status = ['Todas', 'Ativas', 'Vencidas'][index];
-              controller.filtrarPorStatus(status);
+              controller.filtrar_por_status(status);
             },
           )),
           Expanded(
@@ -72,7 +72,7 @@ class ReceitasView extends StatelessWidget {
     ReceitasController controller,
     Map<String, dynamic> receita,
   ) {
-    final dataEmissao = receita['dataEmissao'] as DateTime;
+    final data_emissao = receita['data_emissao'] as DateTime;
     final validade = receita['validade'] as DateTime;
     final status = receita['status'] as String;
     final medicamentos = receita['medicamentos'] as List;
@@ -122,7 +122,7 @@ class ReceitasView extends StatelessWidget {
               ),
               const SizedBox(width: 6),
               Text(
-                'Emissão: ${DateFormat('dd/MM/yyyy').format(dataEmissao)}',
+                'Emissão: ${DateFormat('dd/MM/yyyy').format(data_emissao)}',
                 style: Get.textTheme.bodySmall,
               ),
               const SizedBox(width: 12),
@@ -205,7 +205,7 @@ class ReceitasView extends StatelessWidget {
               const SizedBox(width: 6),
               AbelyIconButton(
                 icon: FluentIcons.share_24_regular,
-                onPressed: () => controller.compartilharReceita(receita['id']),
+                onPressed: () => controller.compartilhar_receita(receita['id']),
               ),
             ],
           ),

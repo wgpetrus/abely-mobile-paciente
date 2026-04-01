@@ -13,11 +13,11 @@ class MapaClinicaController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    carregarClinica();
+    carregar_clinica();
   }
 
   /// Carrega informações da clínica do MockData.
-  Future<void> carregarClinica() async {
+  Future<void> carregar_clinica() async {
     carregando.value = true;
     
     // Simula carregamento com delay
@@ -28,17 +28,17 @@ class MapaClinicaController extends GetxController {
   }
 
   /// Simula abertura do Google Maps com a localização da clínica.
-  void abrirGoogleMaps() {
+  void abrir_google_maps() {
     AbelySnackbar.info('Abrindo Google Maps...');
   }
 
   /// Simula cópia do endereço da clínica para a área de transferência.
-  void copiarEndereco() {
+  void copiar_endereco() {
     AbelySnackbar.success('Endereço copiado!');
   }
 
   /// Simula ligação para a clínica.
-  void ligarClinica() {
+  void ligar_clinica() {
     AbelySnackbar.info('Ligando para a clínica...');
   }
 }

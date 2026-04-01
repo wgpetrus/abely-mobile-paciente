@@ -12,18 +12,18 @@ class CancelarAgendamentoController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    final agendamentoId = Get.arguments as String?;
+    final agendamento_id = Get.arguments as String?;
     
-    if (agendamentoId != null) {
-      agendamento.value = MockData.getAgendamentoById(agendamentoId);
+    if (agendamento_id != null) {
+      agendamento.value = MockData.getAgendamentoById(agendamento_id);
       if (agendamento.value != null) {
-        medico.value = MockData.getMedicoById(agendamento.value!['medicoId']);
+        medico.value = MockData.getMedicoById(agendamento.value!['medico_id']);
       }
     }
   }
 
   /// Cancela o agendamento.
-  Future<void> cancelarAgendamento(BuildContext context) async {
+  Future<void> cancelar_agendamento(BuildContext context) async {
     carregando.value = true;
     
     // Simula cancelamento
@@ -32,7 +32,7 @@ class CancelarAgendamentoController extends GetxController {
     // TODO: Implementar reembolso automático ao cancelar consulta paga
     // Quando: Antes de integrar com gateway de pagamento real
     // O que fazer:
-    // 1. Verificar se agendamento tem pagamento associado (buscar por agendamentoId em MockData.pagamentos)
+    // 1. Verificar se agendamento tem pagamento associado (buscar por agendamento_id em MockData.pagamentos)
     // 2. Se tiver pagamento com status 'pago', iniciar processo de reembolso automaticamente
     // 3. Atualizar status do pagamento para 'reembolso_em_andamento'
     // 4. Registrar data de solicitação de reembolso

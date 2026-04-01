@@ -4,53 +4,53 @@ import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 
 /// Gerencia o estado e fluxo da tela de configurações.
 class ConfiguracoesController extends GetxController {
-  final notificacoesPush = false.obs;
-  final notificacoesEmail = false.obs;
+  final notificacoes_push = false.obs;
+  final notificacoes_email = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    carregarConfiguracoes();
+    carregar_configuracoes();
   }
 
   /// Carrega configurações do mock data.
-  void carregarConfiguracoes() {
+  void carregar_configuracoes() {
     final preferencias = MockData.usuario['preferencias'] as Map<String, dynamic>;
-    notificacoesPush.value = preferencias['notificacoes'] ?? false;
-    notificacoesEmail.value = preferencias['emailMarketing'] ?? false;
+    notificacoes_push.value = preferencias['notificacoes'] ?? false;
+    notificacoes_email.value = preferencias['emailMarketing'] ?? false;
   }
 
   /// Alterna notificações push.
-  void alternarNotificacoesPush(bool valor) {
-    notificacoesPush.value = valor;
-    salvarConfiguracao('notificacoes', valor);
+  void alternar_notificacoes_push(bool valor) {
+    notificacoes_push.value = valor;
+    salvar_configuracao('notificacoes', valor);
   }
 
   /// Alterna notificações email.
-  void alternarNotificacoesEmail(bool valor) {
-    notificacoesEmail.value = valor;
-    salvarConfiguracao('emailMarketing', valor);
+  void alternar_notificacoes_email(bool valor) {
+    notificacoes_email.value = valor;
+    salvar_configuracao('emailMarketing', valor);
   }
 
   /// Salva configuração no mock data.
-  void salvarConfiguracao(String chave, dynamic valor) {
+  void salvar_configuracao(String chave, dynamic valor) {
     final preferencias = MockData.usuario['preferencias'] as Map<String, dynamic>;
     preferencias[chave] = valor;
     AbelySnackbar.success('Configuração salva com sucesso');
   }
 
   /// Navega para seleção de idioma (futuro).
-  void navegarParaIdioma() {
+  void navegar_para_idioma() {
     AbelySnackbar.info('Seleção de idioma em breve');
   }
 
   /// Navega para seleção de tema (futuro).
-  void navegarParaTema() {
+  void navegar_para_tema() {
     AbelySnackbar.info('Seleção de tema em breve');
   }
 
   /// Navega para configurações de privacidade (futuro).
-  void navegarParaPrivacidade() {
+  void navegar_para_privacidade() {
     AbelySnackbar.info('Configurações de privacidade em breve');
   }
 }

@@ -10,7 +10,6 @@ import 'package:abely/features/inner_features/home/tabs/agendamentos_controller.
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 
 /// Aba Agendamentos da tela principal.
 class AgendamentosTab extends StatelessWidget {
@@ -41,8 +40,8 @@ class AgendamentosTab extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: AbelyTabBar(
                 tabs: controller.abas,
-                currentIndex: controller.abaAtual.value,
-                onTap: controller.mudarAba,
+                currentIndex: controller.aba_atual.value,
+                onTap: controller.mudar_aba,
               ),
             ),
 
@@ -50,18 +49,18 @@ class AgendamentosTab extends StatelessWidget {
 
             // lista de agendamentos
             Expanded(
-              child: controller.agendamentosExibidos.isEmpty
+              child: controller.agendamentos_exibidos.isEmpty
                   ? _buildEmptyState()
                   : ListView.separated(
                       padding: const EdgeInsets.all(12),
-                      itemCount: controller.agendamentosExibidos.length,
+                      itemCount: controller.agendamentos_exibidos.length,
                       separatorBuilder: (context, index) =>
                           AbelySpacer.medium(),
                       itemBuilder: (context, index) {
                         final agendamento =
-                            controller.agendamentosExibidos[index];
+                            controller.agendamentos_exibidos[index];
                         final medico = controller
-                            .getMedicoDoAgendamento(agendamento['medicoId']);
+                            .obter_medico_do_agendamento(agendamento['medicoId']);
 
                         if (medico == null) return const SizedBox.shrink();
 
@@ -73,13 +72,13 @@ class AgendamentosTab extends StatelessWidget {
                           time: agendamento['horario'],
                           status: agendamento['status'],
                           onTap: () => controller
-                              .navegarParaDetalhes(agendamento['id']),
+                              .navegar_para_detalhes(agendamento['id']),
                           onCancelTap: agendamento['status'] == 'agendado'
-                              ? () => controller.navegarParaCancelar(agendamento['id'])
+                              ? () => controller.navegar_para_cancelar(agendamento['id'])
                               : null,
                           onRescheduleTap: agendamento['status'] == 'agendado'
                               ? () => controller
-                                  .navegarParaReagendar(agendamento['id'])
+                                  .navegar_para_reagendar(agendamento['id'])
                               : null,
                         );
                       },
@@ -94,7 +93,7 @@ class AgendamentosTab extends StatelessWidget {
   /// Constrói estado vazio contextual por aba.
   Widget _buildEmptyState() {
     final controller = Get.find<AgendamentosController>();
-    switch (controller.abaAtual.value) {
+    switch (controller.aba_atual.value) {
       case 0: // Próximos
         return AbelyEmptyState(
           icon: FluentIcons.calendar_checkmark_24_regular,
@@ -121,7 +120,7 @@ class AgendamentosTab extends StatelessWidget {
 
   /// Constrói ícone de notificações com badge de contagem.
   Widget _buildNotificationIcon() {
-    final contagemNaoLidas = MockData.getContagemNotificacoesNaoLidas();
+    final contagem_nao_lidas = MockData.get_contagem_notificacoes_nao_lidas();
     
     return Stack(
       clipBehavior: Clip.none,
@@ -131,7 +130,7 @@ class AgendamentosTab extends StatelessWidget {
           color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificacoesView()),
         ),
-        if (contagemNaoLidas > 0)
+        if (contagem_nao_lidas > 0)
           Positioned(
             right: 0,
             top: 0,
@@ -146,7 +145,7 @@ class AgendamentosTab extends StatelessWidget {
                 minHeight: 18,
               ),
               child: Text(
-                contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
+                contagem_nao_lidas > 99 ? '99+' : contagem_nao_lidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
                   color: Get.theme.colorScheme.onError,
                   fontSize: 10,

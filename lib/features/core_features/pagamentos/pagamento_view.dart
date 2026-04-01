@@ -31,7 +31,7 @@ class PagamentoView extends StatelessWidget {
     
     // Definir dados do agendamento se fornecidos
     if (agendamento != null) {
-      controller.definirAgendamento(agendamento!);
+      controller.definir_agendamento(agendamento!);
     }
 
     return Scaffold(
@@ -167,16 +167,16 @@ class PagamentoView extends StatelessWidget {
     return Obx(() => AbelyRadio<String>(
       label: metodo,
       value: metodo,
-      groupValue: controller.formaPagamentoSelecionada.value,
+      groupValue: controller.forma_pagamento_selecionada.value,
       onChanged: (valor) {
-        controller.formaPagamentoSelecionada.value = valor;
+        controller.forma_pagamento_selecionada.value = valor;
       },
     ));
   }
 
   Widget _buildCamposEspecificos(PagamentoController controller) {
     return Obx(() {
-      final metodo = controller.formaPagamentoSelecionada.value;
+      final metodo = controller.forma_pagamento_selecionada.value;
 
       if (metodo == null) {
         return const SizedBox.shrink();
@@ -285,7 +285,7 @@ class PagamentoView extends StatelessWidget {
         AbelyTextField(
           label: 'N�mero do Cart�o',
           hint: '0000 0000 0000 0000',
-          controller: controller.numeroCartaoController,
+          controller: controller.numero_cartao_controller,
           keyboardType: TextInputType.number,
           inputFormatters: [DefaultFormatters.creditCard],
         ),
@@ -293,7 +293,7 @@ class PagamentoView extends StatelessWidget {
         AbelyTextField(
           label: 'Nome no Cart�o',
           hint: 'Como est� impresso no cart�o',
-          controller: controller.nomeCartaoController,
+          controller: controller.nome_cartao_controller,
           keyboardType: TextInputType.name,
         ),
         AbelySpacer.medium(),
@@ -303,7 +303,7 @@ class PagamentoView extends StatelessWidget {
               child: AbelyTextField(
                 label: 'Validade',
                 hint: 'MM/AA',
-                controller: controller.validadeController,
+                controller: controller.validade_controller,
                 keyboardType: TextInputType.number,
                 inputFormatters: [DefaultFormatters.cardExpiry],
               ),
@@ -313,7 +313,7 @@ class PagamentoView extends StatelessWidget {
               child: AbelyTextField(
                 label: 'CVV',
                 hint: '000',
-                controller: controller.cvvController,
+                controller: controller.cvv_controller,
                 keyboardType: TextInputType.number,
                 inputFormatters: [DefaultFormatters.cardCvv],
               ),
@@ -323,9 +323,9 @@ class PagamentoView extends StatelessWidget {
         AbelySpacer.medium(),
         Obx(() => AbelyCheckbox(
           label: 'Salvar cart�o para pr�ximas compras',
-          value: controller.salvarCartao.value,
+          value: controller.salvar_cartao.value,
           onChanged: (valor) {
-            controller.salvarCartao.value = valor ?? false;
+            controller.salvar_cartao.value = valor ?? false;
           },
         )),
       ],
@@ -425,7 +425,7 @@ class PagamentoView extends StatelessWidget {
   }
 
   Future<void> _aoConfirmar(BuildContext context, PagamentoController controller) async {
-    final sucesso = await controller.confirmarPagamento();
+    final sucesso = await controller.confirmar_pagamento();
 
     if (!sucesso) {
       AbelySnackbar.warning('Preencha todos os campos obrigatórios');

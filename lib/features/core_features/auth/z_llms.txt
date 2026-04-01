@@ -1,31 +1,64 @@
 Feature de autenticação do aplicativo Abely.
 
 Objetivo:
-Gerenciar o fluxo completo de autenticação do usuário, desde o primeiro acesso até o login.
+Gerenciar o fluxo completo de autenticação do usuário usando AWS Amplify Cognito, desde o primeiro acesso até o login.
 
 Fluxos principais:
-1. Wrapper - verifica estado do usuário e redireciona para tela apropriada
+1. Wrapper - verifica estado do usuário (idioma, autenticação, perfil) e redireciona para tela apropriada
 2. Selecionar Idioma - escolha de idioma inicial do app (exibido apenas uma vez)
-3. Autenticar/Entrar - login com email/senha ou redes sociais (Google, Apple, Instagram)
+3. Autenticar/Entrar - login passwordless (sem senha) com email + OTP, ou redes sociais (Google, Apple, Instagram)
 4. Autenticar/OTP - verificação de código OTP via bottomsheet
 
+Integração AWS Amplify Cognito:
+- Repository pattern: AuthRepository centraliza toda integração com Amplify
+- Custom Auth Flow: autenticação passwordless (apenas email + OTP, sem senha)
+- Backend envia OTP via Lambda triggers
+- Sessão gerenciada automaticamente pelo Amplify (tokens, refresh, armazenamento seguro)
+- Inicialização no main.dart antes de runApp()
+
 Dependências externas:
-- Backend Auth (integração futura)
-- Providers sociais: Google, Apple, Instagram/Facebook
+- AWS Amplify Cognito (amplify_flutter, amplify_auth_cognito)
+- Backend AWS: User Pool, Lambda triggers para OTP, providers sociais
+- Variáveis de ambiente (.env): AMPLIFY_USER_POOL_ID, AMPLIFY_APP_CLIENT_ID, AMPLIFY_REGION
 
 Restrições e decisões de arquitetura:
 - Navegação direta com Get.to(), Get.off(), Get.offAll() (não usa rotas nomeadas)
-- Wrapper verifica: idioma selecionado → autenticado → perfil completo
-- Controllers usam dados mockados (sempre retornam sucesso)
+- Wrapper verifica: idioma selecionado → autenticado (via Amplify) → perfil completo
+- Controllers NÃO acessam Amplify diretamente, sempre via AuthRepository
 - Validação apenas no onSubmit, não no onChange
-- OTP é exibido via bottomsheet (AbelyBottomSheet.simple) após login social
-- Login social abre OTP automaticamente após autenticação
-- Seleção de idioma persiste em SharedPreferences
+- Snackbars via SnackbarService, logs via Logger
+- OTP é exibido via bottomsheet após login/signup
+- Fluxo de reenvio OTP com tempo progressivo (30s → 90s → 120s) - TODO implementar
+- Seleção de idioma persiste em GetStorage (TODO: migrar para SharedPreferences)
 
 Estrutura:
-- wrapper/ - tela inicial de verificação de estado
+- wrapper/ - tela inicial de verificação de estado (usa AuthRepository.esta_autenticado)
 - selecionaridioma/ - escolha de idioma inicial
-- autenticar/entrar/ - login com email/senha e social
-- autenticar/otp/ - verificação de código OTP (bottomsheet)
+- autenticar/entrar/ - login passwordless e social (usa AuthRepository)
+- autenticar/otp/ - verificação de código OTP (usa AuthRepository.confirmar_codigo)
+- helpers/auth_repository.dart - centraliza integração com Amplify
+- helpers/auth_resultado.dart - model de resultado padronizado
+- helpers/erro_tradutor.dart - traduz erros do Amplify para português
 
-Estado atual: Implementado com dados mockados, pronto para integração com Backend Auth.
+Métodos do AuthRepository:
+- inicializar_amplify() - inicializa Amplify (chamado no main.dart)
+- registrar_com_email(email, atributos) - signup com Custom Auth Flow
+- login_com_email(email) - login passwordless (envia OTP)
+- confirmar_codigo(email, codigo) - valida OTP
+- login_com_google() - TODO: aguardando configuração do backend
+- login_com_apple() - TODO: aguardando configuração do backend
+- login_com_facebook() - TODO: aguardando configuração do backend (Instagram usa Facebook API)
+- sair() - logout
+- esta_autenticado() - verifica sessão ativa
+- obter_usuario_atual() - retorna AuthUser se autenticado
+
+TODOs pendentes:
+- Backend fornecer amplify_outputs.json ou credenciais de configuração
+- Implementar login com Google (provider configurado no backend)
+- Implementar login com Apple (aguardando backend)
+- Implementar login com Instagram/Facebook (aguardando backend)
+- Implementar reenvio de código OTP com tempo progressivo
+- Implementar verificação de perfil completo (integrar com PerfilRepository)
+- Decidir comportamento em caso de erro crítico na inicialização do Amplify
+
+Estado atual: Integração base completa, aguardando configuração do backend para testes reais.

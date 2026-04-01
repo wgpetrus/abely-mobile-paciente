@@ -21,14 +21,14 @@ class AbelyDoctorFilters {
   ///
   /// O controller deve ter os seguintes observables e métodos:
   /// - especialidadeSelecionada (RxString)
-  /// - avaliacaoMinima (RxDouble)
-  /// - faixaPrecoMin, faixaPrecoMax (RxDouble)
-  /// - diaSemana, periodo (Rx<String?>)
-  /// - selecionarEspecialidade(String)
-  /// - selecionarAvaliacaoMinima(double)
-  /// - selecionarFaixaPreco(double, double)
-  /// - selecionarDiaSemana(String?)
-  /// - selecionarPeriodo(String?)
+  /// - avaliacao_minima (RxDouble)
+  /// - faixa_preco_min, faixa_preco_max (RxDouble)
+  /// - dia_semana, periodo (Rx<String?>)
+  /// - selecionar_especialidade(String)
+  /// - selecionar_avaliacao_minima(double)
+  /// - selecionar_faixa_preco(double, double)
+  /// - selecionar_dia_semana(String?)
+  /// - selecionar_periodo(String?)
   /// - aplicarFiltros()
   /// - limparFiltros()
   static WoltModalSheetPage buildPage(
@@ -78,7 +78,7 @@ class AbelyDoctorFilters {
                       isSelected: controller.especialidadeSelecionada.value ==
                           especialidade,
                       onTap: () =>
-                          controller.selecionarEspecialidade(especialidade),
+                          controller.selecionar_especialidade(especialidade),
                     );
                   }).toList(),
                 )),
@@ -103,9 +103,9 @@ class AbelyDoctorFilters {
                     final value = item['value'] as double;
                     return AbelyChip(
                       label: label,
-                      isSelected: controller.avaliacaoMinima.value == value,
+                      isSelected: controller.avaliacao_minima.value == value,
                       onTap: () =>
-                          controller.selecionarAvaliacaoMinima(value),
+                          controller.selecionar_avaliacao_minima(value),
                     );
                   }).toList(),
                 )),
@@ -121,11 +121,11 @@ class AbelyDoctorFilters {
                   min: 0,
                   max: 1000,
                   values: RangeValues(
-                    controller.faixaPrecoMin.value,
-                    controller.faixaPrecoMax.value,
+                    controller.faixa_preco_min.value,
+                    controller.faixa_preco_max.value,
                   ),
                   onChanged: (values) {
-                    controller.selecionarFaixaPreco(values.start, values.end);
+                    controller.selecionar_faixa_preco(values.start, values.end);
                   },
                   prefix: 'R\$ ',
                   divisions: 20,
@@ -159,8 +159,8 @@ class AbelyDoctorFilters {
                     const DropdownMenuItem(
                         value: 'Sábado', child: Text('Sábado')),
                   ],
-                  value: controller.diaSemana.value,
-                  onChanged: controller.selecionarDiaSemana,
+                  value: controller.dia_semana.value,
+                  onChanged: controller.selecionar_dia_semana,
                 )),
 
             SizedBox(height: AppSpacing.md),
@@ -179,7 +179,7 @@ class AbelyDoctorFilters {
                         value: 'Noite', child: Text('Noite (18:00-22:00)')),
                   ],
                   value: controller.periodo.value,
-                  onChanged: controller.selecionarPeriodo,
+                  onChanged: controller.selecionar_periodo,
                 )),
 
             const SizedBox(height: 32),

@@ -4,15 +4,15 @@ import 'package:abely/core/mocks/mock_data.dart';
 
 /// Gerencia o estado e fluxo da tela de avaliação de consulta
 class AvaliarAgendamentoController extends GetxController {
-  final appointmentId = ''.obs;
-  final avaliacaoGeral = 0.obs;
-  final comentarioController = TextEditingController();
+  final appointment_id = ''.obs;
+  final avaliacao_geral = 0.obs;
+  final comentario_controller = TextEditingController();
   final pontualidade = 0.obs;
   final atencao = 0.obs;
   final ambiente = 0.obs;
   final recomendaria = false.obs;
   final carregando = false.obs;
-  final comentarioLength = 0.obs;
+  final comentario_length = 0.obs;
 
   Map<String, dynamic>? _agendamento;
   Map<String, dynamic>? _medico;
@@ -23,38 +23,38 @@ class AvaliarAgendamentoController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    comentarioController.addListener(_atualizarContador);
+    comentario_controller.addListener(_atualizar_contador);
   }
 
-  void _atualizarContador() {
-    comentarioLength.value = comentarioController.text.length;
+  void _atualizar_contador() {
+    comentario_length.value = comentario_controller.text.length;
   }
 
   /// Carrega os dados da consulta do MockData
-  Future<void> carregarDadosConsulta(String id) async {
+  Future<void> carregar_dados_consulta(String id) async {
     carregando.value = true;
-    appointmentId.value = id;
+    appointment_id.value = id;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
     _agendamento = MockData.getAgendamentoById(id);
     
     if (_agendamento != null) {
-      final medicoId = _agendamento!['medicoId'] as String;
-      _medico = MockData.getMedicoById(medicoId);
+      final medico_id = _agendamento!['medico_id'] as String;
+      _medico = MockData.getMedicoById(medico_id);
     }
 
     carregando.value = false;
   }
 
   /// Valida se a avaliação geral foi preenchida
-  bool validarAvaliacao() {
-    return avaliacaoGeral.value > 0;
+  bool validar_avaliacao() {
+    return avaliacao_geral.value > 0;
   }
 
   /// Simula o envio da avaliação
-  Future<bool> enviarAvaliacao() async {
-    if (!validarAvaliacao()) {
+  Future<bool> enviar_avaliacao() async {
+    if (!validar_avaliacao()) {
       return false;
     }
 
@@ -74,7 +74,7 @@ class AvaliarAgendamentoController extends GetxController {
 
   @override
   void onClose() {
-    comentarioController.dispose();
+    comentario_controller.dispose();
     super.onClose();
   }
 }

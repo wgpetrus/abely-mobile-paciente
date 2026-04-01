@@ -12,61 +12,61 @@ import 'package:get/get.dart';
 /// Gerencia o estado e fluxo da aba Início.
 class InicioController extends GetxController {
   final carregando = true.obs;
-  final proximoAgendamento = Rxn<Map<String, dynamic>>();
-  final medicoProximoAgendamento = Rxn<Map<String, dynamic>>();
+  final proximo_agendamento = Rxn<Map<String, dynamic>>();
+  final medico_proximo_agendamento = Rxn<Map<String, dynamic>>();
   final banners = <Map<String, dynamic>>[].obs;
-  final medicosRecomendados = <Map<String, dynamic>>[].obs;
+  final medicos_recomendados = <Map<String, dynamic>>[].obs;
 
   // Controle de scroll e opacidade do header
-  final scrollController = ScrollController();
-  final headerOpacity = 0.0.obs;
+  final scroll_controller = ScrollController();
+  final header_opacity = 0.0.obs;
   static const double _scrollThreshold = 80.0;
 
   @override
   void onInit() {
     super.onInit();
-    scrollController.addListener(_atualizarOpacidadeHeader);
-    carregarDados();
+    scroll_controller.addListener(_atualizar_opacidade_header);
+    carregar_dados();
   }
 
   /// Atualiza opacidade do header baseado no scroll.
-  void _atualizarOpacidadeHeader() {
-    final offset = scrollController.offset;
-    final novaOpacidade = (offset / _scrollThreshold).clamp(0.0, 1.0);
-    headerOpacity.value = novaOpacidade;
+  void _atualizar_opacidade_header() {
+    final offset = scroll_controller.offset;
+    final nova_opacidade = (offset / _scrollThreshold).clamp(0.0, 1.0);
+    header_opacity.value = nova_opacidade;
   }
 
   @override
   void onClose() {
-    scrollController.dispose();
+    scroll_controller.dispose();
     super.onClose();
   }
 
   /// Carrega dados mockados para a tela inicial.
-  Future<void> carregarDados() async {
+  Future<void> carregar_dados() async {
     carregando.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
-    proximoAgendamento.value = MockData.getProximoAgendamento();
-    if (proximoAgendamento.value != null) {
-      medicoProximoAgendamento.value =
-          MockData.getMedicoById(proximoAgendamento.value!['medicoId']);
+    proximo_agendamento.value = MockData.getProximoAgendamento();
+    if (proximo_agendamento.value != null) {
+      medico_proximo_agendamento.value =
+          MockData.getMedicoById(proximo_agendamento.value!['medicoId']);
     }
 
     banners.value = MockData.banners;
-    medicosRecomendados.value = MockData.getMedicosRecomendados();
+    medicos_recomendados.value = MockData.getMedicosRecomendados();
 
     carregando.value = false;
   }
 
   /// Navega para calendário.
-  void navegarParaCalendario() {
+  void navegar_para_calendario() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para notificações.
-  void navegarParaNotificacoes() {
+  void navegar_para_notificacoes() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
@@ -76,71 +76,71 @@ class InicioController extends GetxController {
   }
 
   /// Realiza busca ao submeter.
-  void realizarBusca(String query) {
+  void realizar_busca(String query) {
     AbelySnackbar.info('Busca: $query');
   }
 
   /// Navega para médicos.
-  void navegarParaMedicos() {
+  void navegar_para_medicos() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para farmácias.
-  void navegarParaFarmacias() {
+  void navegar_para_farmacias() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para clínicas.
-  void navegarParaClinicas() {
+  void navegar_para_clinicas() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para minha saúde.
-  void navegarParaMinhaSaude() {
+  void navegar_para_minha_saude() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para exames.
-  void navegarParaExames() {
+  void navegar_para_exames() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para agendamentos.
-  void navegarParaAgendamentos() {
+  void navegar_para_agendamentos() {
     final homeController = Get.find<HomeController>();
-    homeController.mudarAba(2);
+    homeController.mudar_aba(2);
   }
 
   /// Navega para todos os agendamentos.
-  void navegarParaTodosAgendamentos() {
+  void navegar_para_todos_agendamentos() {
     final homeController = Get.find<HomeController>();
-    homeController.mudarAba(2);
+    homeController.mudar_aba(2);
   }
 
   /// Navega para tratamentos.
-  void navegarParaTratamentos() {
+  void navegar_para_tratamentos() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para assistente de IA.
-  void navegarParaAssistenteIA() {
+  void navegar_para_assistente_ia() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para todos os chats do assistente.
-  void navegarParaTodosChats() {
+  void navegar_para_todos_chats() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Envia nova mensagem para o assistente.
-  void enviarNovaMensagem() {
+  void enviar_nova_mensagem() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 
   /// Navega para detalhes do próximo agendamento baseado no status.
-  void navegarParaDetalhesAgendamento() {
-    if (proximoAgendamento.value != null) {
-      final agendamento = proximoAgendamento.value!;
+  void navegar_para_detalhes_agendamento() {
+    if (proximo_agendamento.value != null) {
+      final agendamento = proximo_agendamento.value!;
       
       if (agendamento['status'] == 'concluido') {
         Get.to(
@@ -157,23 +157,23 @@ class InicioController extends GetxController {
   }
 
   /// Navega para página de agendar consulta.
-  void navegarParaAgendarConsulta() {
+  void navegar_para_agendar_consulta() {
     Get.to(() => const BuscarMedicosView());
   }
 
   /// Navega para página de histórico.
-  void navegarParaHistorico() {
+  void navegar_para_historico() {
     final homeController = Get.find<HomeController>();
-    homeController.mudarAba(2);
+    homeController.mudar_aba(2);
   }
 
   /// Navega para página de emergência.
-  void navegarParaEmergencia() {
+  void navegar_para_emergencia() {
     Get.to(() => const EmergenciaView());
   }
 
   /// Navega para perfil do médico.
-  void navegarParaPerfilMedico(String medicoId) {
+  void navegar_para_perfil_medico(String medicoId) {
     Get.to(
       () => const PerfilMedicoView(),
       arguments: medicoId,
@@ -181,31 +181,31 @@ class InicioController extends GetxController {
   }
 
   /// Toggle favorito do médico.
-  void toggleFavorito(String medicoId) {
-    final novoEstado = MockData.toggleFavorito(medicoId);
+  void toggle_favorito(String medicoId) {
+    final novo_estado = MockData.toggle_favorito(medicoId);
     
-    final index = medicosRecomendados
+    final index = medicos_recomendados
         .indexWhere((medico) => medico['id'] == medicoId);
     if (index != -1) {
-      medicosRecomendados[index] = {
-        ...medicosRecomendados[index],
-        'isFavorito': novoEstado,
+      medicos_recomendados[index] = {
+        ...medicos_recomendados[index],
+        'isFavorito': novo_estado,
       };
-      medicosRecomendados.refresh();
+      medicos_recomendados.refresh();
     }
   }
 
   /// Filtro de especialidades
-  final especialidadeSelecionada = 0.obs;
+  final especialidade_selecionada = 0.obs;
 
   /// Filtra médicos por especialidade.
-  void filtrarPorEspecialidade(int index) {
-    especialidadeSelecionada.value = index;
+  void filtrar_por_especialidade(int index) {
+    especialidade_selecionada.value = index;
     // Aqui virá a lógica de filtrar médicos quando a lista for implementada
   }
 
   /// Navega para todos os médicos.
-  void navegarParaTodosMedicos() {
+  void navegar_para_todos_medicos() {
     AbelySnackbar.info('Em desenvolvimento');
   }
 }

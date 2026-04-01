@@ -7,20 +7,20 @@ class DetalhesAgendamentoController extends GetxController {
   final carregando = false.obs;
   final agendamento = Rxn<Map<String, dynamic>>();
   final medico = Rxn<Map<String, dynamic>>();
-  final agendamentoId = ''.obs;
+  final agendamento_id = ''.obs;
 
   @override
   void onInit() {
     super.onInit();
     final id = Get.arguments as String?;
     if (id != null) {
-      carregarDetalhes(id);
+      carregar_detalhes(id);
     }
   }
 
   /// Carrega detalhes do agendamento do MockData.
-  Future<void> carregarDetalhes(String id) async {
-    agendamentoId.value = id;
+  Future<void> carregar_detalhes(String id) async {
+    agendamento_id.value = id;
     carregando.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
@@ -28,33 +28,33 @@ class DetalhesAgendamentoController extends GetxController {
     agendamento.value = MockData.getAgendamentoById(id);
     
     if (agendamento.value != null) {
-      final medicoId = agendamento.value!['medicoId'] as String;
-      medico.value = MockData.getMedicoById(medicoId);
+      final medico_id = agendamento.value!['medico_id'] as String;
+      medico.value = MockData.getMedicoById(medico_id);
     }
 
     carregando.value = false;
   }
 
   /// Navega para reagendamento.
-  void navegarParaReagendar() {
+  void navegar_para_reagendar() {
     if (agendamento.value == null || medico.value == null) return;
 
     Get.to(
       () => const ReagendarAgendamentoView(),
       arguments: {
-        'agendamentoId': agendamentoId.value,
-        'medicoId': medico.value!['id'],
+        'agendamento_id': agendamento_id.value,
+        'medico_id': medico.value!['id'],
       },
     );
   }
 
   /// Navega para cancelamento (callback para view).
-  void navegarParaCancelar() {
+  void navegar_para_cancelar() {
     // view vai chamar Get.to() com CancelarAgendamentoView
   }
 
   /// Navega para avaliação (callback para view).
-  void navegarParaAvaliar() {
+  void navegar_para_avaliar() {
     // view vai chamar Get.to() com AvaliarAgendamentoView
   }
 }

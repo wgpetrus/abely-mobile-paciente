@@ -9,46 +9,46 @@ class DetalhesConsultaController extends GetxController {
   final Rx<Map<String, dynamic>?> agendamento = Rx<Map<String, dynamic>?>(null);
   final Rx<Map<String, dynamic>?> medico = Rx<Map<String, dynamic>?>(null);
 
-  String? agendamentoId;
+  String? agendamento_id;
 
   @override
   void onInit() {
     super.onInit();
-    agendamentoId = Get.arguments as String?;
-    if (agendamentoId != null) {
-      carregarConsulta();
+    agendamento_id = Get.arguments as String?;
+    if (agendamento_id != null) {
+      carregar_consulta();
     }
   }
 
   /// Carrega dados da consulta realizada e médico associado.
-  void carregarConsulta() {
+  void carregar_consulta() {
     carregando.value = true;
 
-    final agendamentoData = MockData.getAgendamentoById(agendamentoId!);
-    if (agendamentoData != null) {
-      agendamento.value = agendamentoData;
-      final medicoData = MockData.getMedicoById(agendamentoData['medicoId']);
-      medico.value = medicoData;
+    final agendamento_data = MockData.getAgendamentoById(agendamento_id!);
+    if (agendamento_data != null) {
+      agendamento.value = agendamento_data;
+      final medico_data = MockData.getMedicoById(agendamento_data['medico_id']);
+      medico.value = medico_data;
     }
 
     carregando.value = false;
   }
 
   /// Navega para agendamento com o mesmo médico.
-  void agendarNovamente() {
+  void agendar_novamente() {
     if (medico.value == null) return;
 
     Get.to(() => const AgendarConsultaView(), arguments: medico.value!['id']);
   }
 
   /// Abre avaliação da consulta (implementação futura).
-  void avaliarConsulta() {
+  void avaliar_consulta() {
     // TODO: Implementar tela de avaliação
     AbelySnackbar.info('Funcionalidade de avaliação será implementada em breve');
   }
 
   /// Visualiza receita completa (implementação futura).
-  void verReceita() {
+  void ver_receita() {
     // TODO: Implementar visualização de receita
     AbelySnackbar.info('Visualização de receita será implementada em breve');
   }

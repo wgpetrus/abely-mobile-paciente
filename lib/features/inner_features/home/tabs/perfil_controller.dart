@@ -16,11 +16,11 @@ class PerfilController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    carregarPerfil();
+    carregar_perfil();
   }
 
   /// Carrega dados do perfil do usuário do mock data.
-  Future<void> carregarPerfil() async {
+  Future<void> carregar_perfil() async {
     carregando.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
@@ -31,34 +31,34 @@ class PerfilController extends GetxController {
   }
 
   /// Navega para edição de perfil.
-  void navegarParaEditarPerfil() {
+  void navegar_para_editar_perfil() {
     EditarPerfilBinding().dependencies();
     Get.to(() => const EditarPerfilView());
   }
 
   /// Navega para edição de documentos.
-  void navegarParaEditarDocumentos() {
+  void navegar_para_editar_documentos() {
     EditarPerfilBinding().dependencies();
     Get.to(() => const EditarDocumentosView());
   }
 
   /// Navega para notificações.
-  void navegarParaNotificacoes() {
+  void navegar_para_notificacoes() {
     Get.to(() => const NotificacoesView());
   }
 
   /// Navega para configurações.
-  void navegarParaConfiguracoes() {
+  void navegar_para_configuracoes() {
     Get.to(() => const ConfiguracoesView());
   }
 
   /// Navega para sobre.
-  void navegarParaSobre() {
+  void navegar_para_sobre() {
     Get.to(() => const SobreView());
   }
 
   /// Realiza logout do usuário.
-  void realizarLogout() {
+  void realizar_logout() {
     // TODO: Implementação futura - Limpar sessão
     // - Limpar GetStorage (idioma pode manter)
     // - Fazer logout do Firebase Auth

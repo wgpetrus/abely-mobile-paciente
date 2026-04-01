@@ -13,7 +13,6 @@ import 'package:abely/features/inner_features/home/tabs/profissionais_controller
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 
 /// Aba Profissionais da tela principal.
 class ProfissionaisTab extends StatelessWidget {
@@ -47,14 +46,14 @@ class ProfissionaisTab extends StatelessWidget {
                   Expanded(
                     child: AbelySearchField(
                       hint: 'Buscar médicos',
-                      onChanged: controller.atualizarBusca,
-                      onSubmit: (_) => controller.navegarParaBuscaAvancada(),
+                      onChanged: controller.atualizar_busca,
+                      onSubmit: (_) => controller.navegar_para_busca_avancada(),
                     ),
                   ),
                   const SizedBox(width: 12),
                   AbelyIconButton(
                     icon: FluentIcons.options_24_regular,
-                    onPressed: () => _abrirFiltros(context, controller),
+                    onPressed: () => _abrir_filtros(context, controller),
                   ),
                 ],
               ),
@@ -64,12 +63,12 @@ class ProfissionaisTab extends StatelessWidget {
 
             // grid de médicos
             Expanded(
-              child: controller.medicosExibidos.isEmpty
+              child: controller.medicos_exibidos.isEmpty
                   ? AbelyEmptyState(
                       icon: FluentIcons.doctor_24_regular,
                       message: 'Nenhum médico encontrado',
                       actionText: 'Limpar filtros',
-                      onActionTap: controller.limparFiltros,
+                      onActionTap: controller.limpar_filtros,
                     )
                   : GridView.builder(
                       padding: const EdgeInsets.all(12),
@@ -80,22 +79,22 @@ class ProfissionaisTab extends StatelessWidget {
                         mainAxisSpacing: 12,
                         childAspectRatio: 0.75,
                       ),
-                      itemCount: controller.medicosExibidos.length,
+                      itemCount: controller.medicos_exibidos.length,
                       itemBuilder: (context, index) {
-                        final medico = controller.medicosExibidos[index];
-                        final isFavorito =
-                            MockData.isMedicoFavorito(medico['id']);
+                        final medico = controller.medicos_exibidos[index];
+                        final is_favorito =
+                            MockData.is_medico_favorito(medico['id']);
 
                         return AbelyDoctorCard(
                           name: medico['nome'],
                           specialty: medico['especialidade'],
                           imageUrl: medico['imagemUrl'],
                           rating: medico['avaliacao'].toDouble(),
-                          isFavorite: isFavorito,
+                          isFavorite: is_favorito,
                           onTap: () =>
-                              controller.navegarParaPerfilMedico(medico['id']),
+                              controller.navegar_para_perfil_medico(medico['id']),
                           onFavoriteTap: () =>
-                              controller.toggleFavorito(medico['id']),
+                              controller.toggle_favorito(medico['id']),
                         );
                       },
                     ),
@@ -107,7 +106,7 @@ class ProfissionaisTab extends StatelessWidget {
   }
 
   /// Abre bottom sheet de filtros avançados.
-  void _abrirFiltros(BuildContext context, ProfissionaisController controller) {
+  void _abrir_filtros(BuildContext context, ProfissionaisController controller) {
     AbelyBottomSheet.multiPage(
       context: context,
       pages: [
@@ -118,7 +117,7 @@ class ProfissionaisTab extends StatelessWidget {
 
   /// Constrói ícone de notificações com badge de contagem.
   Widget _buildNotificationIcon() {
-    final contagemNaoLidas = MockData.getContagemNotificacoesNaoLidas();
+    final contagem_nao_lidas = MockData.get_contagem_notificacoes_nao_lidas();
     
     return Stack(
       clipBehavior: Clip.none,
@@ -128,7 +127,7 @@ class ProfissionaisTab extends StatelessWidget {
           color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificacoesView()),
         ),
-        if (contagemNaoLidas > 0)
+        if (contagem_nao_lidas > 0)
           Positioned(
             right: 0,
             top: 0,
@@ -143,7 +142,7 @@ class ProfissionaisTab extends StatelessWidget {
                 minHeight: 18,
               ),
               child: Text(
-                contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
+                contagem_nao_lidas > 99 ? '99+' : contagem_nao_lidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
                   color: Get.theme.colorScheme.onError,
                   fontSize: 10,

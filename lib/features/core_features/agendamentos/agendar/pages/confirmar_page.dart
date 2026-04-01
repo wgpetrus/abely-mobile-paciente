@@ -40,13 +40,13 @@ class ConfirmarPage extends StatelessWidget {
               Expanded(
                 child: AbelyButton.secondary(
                   text: 'Voltar',
-                  onPressed: controller.paginaAnterior,
+                  onPressed: controller.pagina_anterior,
                 ),
               ),
               SizedBox(width: 12),
               Expanded(
                 child: Obx(() => AbelyButton.primary(
-                      text: controller.agendamentoId.value.isNotEmpty
+                      text: controller.agendamento_id.value.isNotEmpty
                           ? 'Confirmar Reagendamento'
                           : 'Confirmar',
                       onPressed: () => _confirmarAgendamento(context, controller),
@@ -71,9 +71,9 @@ class ConfirmarPage extends StatelessWidget {
             style: Get.textTheme.titleMedium,
           ),
           AbelySpacer.medium(),
-          _buildSummaryRow('Data', DateFormat('dd/MM/yyyy').format(controller.dataSelecionada.value!)),
+          _buildSummaryRow('Data', DateFormat('dd/MM/yyyy').format(controller.data_selecionada.value!)),
           AbelySpacer.small(),
-          _buildSummaryRow('Horário', controller.horarioSelecionado.value),
+          _buildSummaryRow('Horário', controller.horario_selecionado.value),
           AbelySpacer.small(),
           _buildSummaryRow('Valor', 'R\$ ${controller.medico.value!['precoConsulta'].toStringAsFixed(2)}'),
         ],
@@ -101,10 +101,10 @@ class ConfirmarPage extends StatelessWidget {
 
   Future<void> _confirmarAgendamento(
       BuildContext context, AgendarConsultaController controller) async {
-    final isReagendamento = controller.agendamentoId.value.isNotEmpty;
+    final esta_reagendando = controller.agendamento_id.value.isNotEmpty;
     
-    if (isReagendamento) {
-      await controller.confirmarReagendamento();
+    if (esta_reagendando) {
+      await controller.confirmar_reagendamento();
 
       if (context.mounted) {
         await AbelyDialog.show(
@@ -124,8 +124,8 @@ class ConfirmarPage extends StatelessWidget {
         'medicoNome': medico['nome'],
         'medicoFoto': medico['imagemUrl'],
         'especialidade': medico['especialidade'],
-        'data': DateFormat('dd/MM/yyyy').format(controller.dataSelecionada.value!),
-        'hora': controller.horarioSelecionado.value,
+        'data': DateFormat('dd/MM/yyyy').format(controller.data_selecionada.value!),
+        'hora': controller.horario_selecionado.value,
         'valor': medico['precoConsulta'],
       };
 

@@ -92,7 +92,7 @@ class CancelarAgendamentoView extends StatelessWidget {
                   Expanded(
                     child: Obx(() => AbelyButton.primary(
                           text: 'Sim, cancelar',
-                          onPressed: () => controller.cancelarAgendamento(context),
+                          onPressed: () => controller.cancelar_agendamento(context),
                           isLoading: controller.carregando.value,
                         )),
                   ),

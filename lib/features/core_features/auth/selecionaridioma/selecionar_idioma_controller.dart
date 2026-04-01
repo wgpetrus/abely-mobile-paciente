@@ -9,7 +9,7 @@ class SelectLanguageController extends GetxController {
   // Decisão pendente: manter GetStorage por performance ou migrar para SharedPreferences por padronização
   final _storage = GetStorage();
   
-  final idiomaSelecionado = 0.obs;
+  final idioma_selecionado = 0.obs;
   
   // lista de idiomas disponíveis
   final idiomas = [
@@ -34,13 +34,13 @@ class SelectLanguageController extends GetxController {
   ];
   
   /// Seleciona um idioma pelo índice
-  void selecionarIdioma(int indice) {
-    idiomaSelecionado.value = indice;
+  void selecionar_idioma(int indice) {
+    idioma_selecionado.value = indice;
   }
   
   /// Salva o idioma selecionado e navega para Login
-  Future<void> confirmarIdioma() async {
-    final idioma = idiomas[idiomaSelecionado.value];
+  Future<void> confirmar_idioma() async {
+    final idioma = idiomas[idioma_selecionado.value];
     
     await _storage.write('idioma_selecionado', idioma['codigo']);
     await _storage.write('idioma_configurado', true);

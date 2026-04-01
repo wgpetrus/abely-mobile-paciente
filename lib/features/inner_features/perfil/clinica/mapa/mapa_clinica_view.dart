@@ -1,6 +1,5 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
@@ -162,7 +161,7 @@ class MapaClinicaView extends StatelessWidget {
                               ),
                               SizedBox(height: 4),
                               ...clinica['horarioFuncionamento'].entries.map<Widget>((entry) {
-                                final dia = _formatarDiaSemana(entry.key);
+                                final dia = _formatar_dia_semana(entry.key);
                                 final horario = entry.value;
                                 return Text(
                                   '$dia: $horario',
@@ -183,7 +182,7 @@ class MapaClinicaView extends StatelessWidget {
               // Botões de ação
               AbelyButton.primary(
                 text: 'Abrir no Google Maps',
-                onPressed: controller.abrirGoogleMaps,
+                onPressed: controller.abrir_google_maps,
                 fullWidth: true,
               ),
 
@@ -191,7 +190,7 @@ class MapaClinicaView extends StatelessWidget {
 
               AbelyButton.secondary(
                 text: 'Copiar Endereço',
-                onPressed: controller.copiarEndereco,
+                onPressed: controller.copiar_endereco,
                 fullWidth: true,
               ),
 
@@ -199,7 +198,7 @@ class MapaClinicaView extends StatelessWidget {
 
               AbelyButton.text(
                 text: 'Ligar para a Clínica',
-                onPressed: controller.ligarClinica,
+                onPressed: controller.ligar_clinica,
               ),
 
               AbelySpacer.large(),
@@ -211,7 +210,7 @@ class MapaClinicaView extends StatelessWidget {
   }
 
   /// Formata o nome do dia da semana para exibição.
-  String _formatarDiaSemana(String dia) {
+  String _formatar_dia_semana(String dia) {
     switch (dia) {
       case 'segunda':
         return 'Segunda-feira';

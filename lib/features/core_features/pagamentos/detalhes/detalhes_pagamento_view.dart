@@ -34,7 +34,7 @@ class DetalhesPagamentoView extends StatelessWidget {
     
     // Carrega detalhes ao entrar na tela
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.carregarDetalhes(paymentId);
+      controller.carregar_detalhes(paymentId);
     });
 
     return Scaffold(
@@ -77,7 +77,7 @@ class DetalhesPagamentoView extends StatelessWidget {
 
   Widget _buildStatusCard(BuildContext context, Map<String, dynamic> pagamento) {
     final status = pagamento['status'] as String;
-    final valorTotal = pagamento['valorTotal'] as double;
+    final valor_total = pagamento['valor_total'] as double;
 
     IconData statusIcon;
     Color statusColor;
@@ -148,7 +148,7 @@ class DetalhesPagamentoView extends StatelessWidget {
             
             // Valor em destaque
             Text(
-              MoneyFormatter.format(valorTotal),
+              MoneyFormatter.format(valor_total),
               style: Get.textTheme.headlineLarge?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Get.theme.colorScheme.primary,
@@ -161,15 +161,15 @@ class DetalhesPagamentoView extends StatelessWidget {
   }
 
   Widget _buildConsultaSection(BuildContext context, Map<String, dynamic> pagamento) {
-    final medicoId = pagamento['medicoId'] as String;
-    final medico = MockData.getMedicoById(medicoId);
+    final medico_id = pagamento['medico_id'] as String;
+    final medico = MockData.getMedicoById(medico_id);
 
     if (medico == null) {
       return const SizedBox.shrink();
     }
 
-    final agendamentoId = pagamento['agendamentoId'] as String;
-    final agendamento = MockData.getAgendamentoById(agendamentoId);
+    final agendamento_id = pagamento['agendamento_id'] as String;
+    final agendamento = MockData.getAgendamentoById(agendamento_id);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -219,9 +219,9 @@ class DetalhesPagamentoView extends StatelessWidget {
   }
 
   Widget _buildPagamentoSection(BuildContext context, Map<String, dynamic> pagamento) {
-    final formaPagamento = pagamento['formaPagamento'] as String;
-    final dataPagamento = pagamento['dataPagamento'] as DateTime?;
-    final numeroTransacao = pagamento['numeroTransacao'] as String?;
+    final forma_pagamento = pagamento['forma_pagamento'] as String;
+    final data_pagamento = pagamento['data_pagamento'] as DateTime?;
+    final numero_transacao = pagamento['numero_transacao'] as String?;
     final status = pagamento['status'] as String;
 
     return Column(
@@ -235,19 +235,19 @@ class DetalhesPagamentoView extends StatelessWidget {
             children: [
               AbelyListTile(
                 title: 'Forma de Pagamento',
-                subtitle: formaPagamento,
-                leading: Icon(_getPaymentIcon(formaPagamento)),
+                subtitle: forma_pagamento,
+                leading: Icon(_getPaymentIcon(forma_pagamento)),
               ),
-              if (dataPagamento != null)
+              if (data_pagamento != null)
                 AbelyListTile(
                   title: 'Data do Pagamento',
-                  subtitle: _formatDate(dataPagamento),
+                  subtitle: _formatDate(data_pagamento),
                   leading: const Icon(FluentIcons.calendar_24_regular),
                 ),
-              if (numeroTransacao != null)
+              if (numero_transacao != null)
                 AbelyListTile(
                   title: 'Número da Transação',
-                  subtitle: numeroTransacao,
+                  subtitle: numero_transacao,
                   leading: const Icon(FluentIcons.number_symbol_24_regular),
                 ),
               AbelyListTile(
@@ -266,7 +266,7 @@ class DetalhesPagamentoView extends StatelessWidget {
     final valor = pagamento['valor'] as double;
     final taxas = pagamento['taxas'] as double? ?? 0.0;
     final descontos = pagamento['descontos'] as double? ?? 0.0;
-    final valorTotal = pagamento['valorTotal'] as double;
+    final valor_total = pagamento['valor_total'] as double;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -289,7 +289,7 @@ class DetalhesPagamentoView extends StatelessWidget {
               AbelySpacer.small(),
               const AbelyDivider(),
               AbelySpacer.small(),
-              _buildValorRow('Total', valorTotal, isTotal: true),
+              _buildValorRow('Total', valor_total, isTotal: true),
             ],
           ),
         ),
@@ -331,7 +331,7 @@ class DetalhesPagamentoView extends StatelessWidget {
           text: 'Baixar Recibo',
           fullWidth: true,
           onPressed: () {
-            controller.baixarRecibo();
+            controller.baixar_recibo();
             AbelySnackbar.info('Download do recibo iniciado');
           },
         ),
@@ -357,15 +357,15 @@ class DetalhesPagamentoView extends StatelessWidget {
         cancelText: 'Cancelar',
         onConfirm: () async {
           Get.back();
-          await controller.confirmarReembolso();
+          await controller.confirmar_reembolso();
           AbelySnackbar.success('Solicitação de reembolso enviada com sucesso!');
         },
       ),
     );
   }
 
-  IconData _getPaymentIcon(String formaPagamento) {
-    switch (formaPagamento.toLowerCase()) {
+  IconData _getPaymentIcon(String forma_pagamento) {
+    switch (forma_pagamento.toLowerCase()) {
       case 'pix':
         return FluentIcons.qr_code_24_regular;
       case 'cartão de crédito':

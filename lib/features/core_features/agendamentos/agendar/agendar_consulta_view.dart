@@ -38,15 +38,15 @@ class AgendarConsultaView extends StatelessWidget {
             Padding(
               padding: EdgeInsets.all(12),
               child: AbelyProgressIndicator(
-                currentStep: controller.paginaAtual.value + 1,
+                currentStep: controller.pagina_atual.value + 1,
                 totalSteps: 3,
               ),
             ),
             Expanded(
               child: PageView(
-                controller: controller.pageController,
+                controller: controller.page_controller,
                 physics: NeverScrollableScrollPhysics(), // Navegação apenas por botões
-                onPageChanged: (index) => controller.paginaAtual.value = index,
+                onPageChanged: (index) => controller.pagina_atual.value = index,
                 children: [
                   SelecionarDataPage(),
                   SelecionarHoraPage(),

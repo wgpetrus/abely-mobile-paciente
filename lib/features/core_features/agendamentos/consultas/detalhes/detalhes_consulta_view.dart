@@ -112,7 +112,7 @@ class DetalhesConsultaView extends StatelessWidget {
                 AbelySpacer.medium(),
                 AbelyButton.secondary(
                   text: 'Ver Receita',
-                  onPressed: controller.verReceita,
+                  onPressed: controller.ver_receita,
                   fullWidth: true,
                 ),
                 AbelySpacer.large(),
@@ -144,14 +144,14 @@ class DetalhesConsultaView extends StatelessWidget {
                   (agendamento['avaliado'] == null || !agendamento['avaliado'])) ...[
                 AbelyButton.secondary(
                   text: 'Avaliar Consulta',
-                  onPressed: controller.avaliarConsulta,
+                  onPressed: controller.avaliar_consulta,
                   fullWidth: true,
                 ),
                 AbelySpacer.medium(),
               ],
               AbelyButton.primary(
                 text: 'Agendar Novamente',
-                onPressed: controller.agendarNovamente,
+                onPressed: controller.agendar_novamente,
                 fullWidth: true,
               ),
             ],

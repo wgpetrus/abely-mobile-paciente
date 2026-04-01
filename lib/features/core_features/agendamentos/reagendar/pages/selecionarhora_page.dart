@@ -32,12 +32,12 @@ class ReagendarSelecionarHoraPage extends StatelessWidget {
                 child: Wrap(
                   spacing: 12,
                   runSpacing: 12,
-                  children: controller.horariosDisponiveis.map((horario) {
+                  children: controller.horarios_disponiveis.map((horario) {
                     return Obx(() => AbelyTimeSlot(
                           time: horario,
-                          isSelected: controller.horarioSelecionado.value == horario,
+                          isSelected: controller.horario_selecionado.value == horario,
                           isAvailable: true,
-                          onTap: () => controller.selecionarHorario(horario),
+                          onTap: () => controller.selecionar_horario(horario),
                         ));
                   }).toList(),
                 ),
@@ -50,15 +50,15 @@ class ReagendarSelecionarHoraPage extends StatelessWidget {
               Expanded(
                 child: AbelyButton.secondary(
                   text: 'Voltar',
-                  onPressed: controller.paginaAnterior,
+                  onPressed: controller.pagina_anterior,
                 ),
               ),
               SizedBox(width: 12),
               Expanded(
                 child: Obx(() => AbelyButton.primary(
                       text: 'Continuar',
-                      onPressed: controller.horarioSelecionado.value.isNotEmpty
-                          ? controller.proximaPagina
+                      onPressed: controller.horario_selecionado.value.isNotEmpty
+                          ? controller.proxima_pagina
                           : null,
                     )),
               ),

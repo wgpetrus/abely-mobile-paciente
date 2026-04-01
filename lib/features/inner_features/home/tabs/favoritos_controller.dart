@@ -7,33 +7,33 @@ import 'package:get/get.dart';
 /// Gerencia o estado e fluxo da aba Favoritos.
 class FavoritosController extends GetxController {
   final carregando = true.obs;
-  final medicosFavoritos = <Map<String, dynamic>>[].obs;
+  final medicos_favoritos = <Map<String, dynamic>>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-    carregarFavoritos();
+    carregar_favoritos();
   }
 
   /// Carrega médicos favoritos do mock data.
-  Future<void> carregarFavoritos() async {
+  Future<void> carregar_favoritos() async {
     carregando.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
-    medicosFavoritos.value = MockData.getMedicosFavoritos();
+    medicos_favoritos.value = MockData.getMedicosFavoritos();
 
     carregando.value = false;
   }
 
   /// Remove médico dos favoritos.
-  void removerFavorito(String medicoId) {
-    MockData.toggleFavorito(medicoId);
-    medicosFavoritos.value = MockData.getMedicosFavoritos();
+  void remover_favorito(String medicoId) {
+    MockData.toggle_favorito(medicoId);
+    medicos_favoritos.value = MockData.getMedicosFavoritos();
   }
 
   /// Navega para perfil do médico.
-  void navegarParaPerfilMedico(String medicoId) {
+  void navegar_para_perfil_medico(String medicoId) {
     Get.to(
       () => const PerfilMedicoView(),
       arguments: medicoId,
@@ -41,7 +41,7 @@ class FavoritosController extends GetxController {
   }
 
   /// Navega para agendamento de consulta.
-  void navegarParaAgendamento(String medicoId) {
+  void navegar_para_agendamento(String medicoId) {
     Get.to(
       () => const AgendarConsultaView(),
       arguments: medicoId,
@@ -49,10 +49,10 @@ class FavoritosController extends GetxController {
   }
 
   /// Navega para aba Profissionais.
-  void navegarParaProfissionais() {
+  void navegar_para_profissionais() {
     try {
       final homeController = Get.find<HomeController>();
-      homeController.mudarAba(1); // índice 1 = aba Profissionais
+      homeController.mudar_aba(1); // índice 1 = aba Profissionais
     } catch (e) {
       // fallback silencioso se HomeController não estiver registrado
     }

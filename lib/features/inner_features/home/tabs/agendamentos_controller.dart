@@ -8,54 +8,54 @@ import 'package:get/get.dart';
 /// Gerencia o estado e fluxo da aba Agendamentos.
 class AgendamentosController extends GetxController {
   final carregando = true.obs;
-  final abaAtual = 0.obs;
-  final agendamentosExibidos = <Map<String, dynamic>>[].obs;
+  final aba_atual = 0.obs;
+  final agendamentos_exibidos = <Map<String, dynamic>>[].obs;
 
   final abas = ['Próximos', 'Histórico', 'Cancelados'];
 
   @override
   void onInit() {
     super.onInit();
-    carregarAgendamentos();
+    carregar_agendamentos();
   }
 
   /// Carrega agendamentos do mock data.
-  Future<void> carregarAgendamentos() async {
+  Future<void> carregar_agendamentos() async {
     carregando.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
-    _filtrarPorAba();
+    _filtrar_por_aba();
 
     carregando.value = false;
   }
 
   /// Muda aba e filtra agendamentos.
-  void mudarAba(int indice) {
-    abaAtual.value = indice;
-    _filtrarPorAba();
+  void mudar_aba(int indice) {
+    aba_atual.value = indice;
+    _filtrar_por_aba();
   }
 
   /// Filtra agendamentos por aba selecionada.
-  void _filtrarPorAba() {
-    switch (abaAtual.value) {
+  void _filtrar_por_aba() {
+    switch (aba_atual.value) {
       case 0: // Próximos
-        agendamentosExibidos.value =
+        agendamentos_exibidos.value =
             MockData.getAgendamentosByStatus('agendado');
         break;
       case 1: // Histórico
-        agendamentosExibidos.value =
+        agendamentos_exibidos.value =
             MockData.getAgendamentosByStatus('concluido');
         break;
       case 2: // Cancelados
-        agendamentosExibidos.value =
+        agendamentos_exibidos.value =
             MockData.getAgendamentosByStatus('cancelado');
         break;
     }
   }
 
   /// Cancela agendamento.
-  Future<void> cancelarAgendamento(String agendamentoId) async {
+  Future<void> cancelar_agendamento(String agendamentoId) async {
     final agendamento = MockData.getAgendamentoById(agendamentoId);
     if (agendamento != null) {
       agendamento['status'] = 'cancelado';
@@ -63,12 +63,12 @@ class AgendamentosController extends GetxController {
       agendamento['canceladoPor'] = 'Paciente';
       agendamento['dataCancelamento'] = DateTime.now();
 
-      _filtrarPorAba();
+      _filtrar_por_aba();
     }
   }
 
   /// Navega para reagendamento.
-  void navegarParaReagendar(String agendamentoId) {
+  void navegar_para_reagendar(String agendamentoId) {
     final agendamento = MockData.getAgendamentoById(agendamentoId);
     if (agendamento == null) return;
 
@@ -82,7 +82,7 @@ class AgendamentosController extends GetxController {
   }
 
   /// Navega para detalhes do agendamento ou consulta baseado no status.
-  void navegarParaDetalhes(String agendamentoId) {
+  void navegar_para_detalhes(String agendamentoId) {
     final agendamento = MockData.getAgendamentoById(agendamentoId);
     if (agendamento == null) return;
 
@@ -103,7 +103,7 @@ class AgendamentosController extends GetxController {
   }
 
   /// Navega para cancelamento do agendamento.
-  void navegarParaCancelar(String agendamentoId) {
+  void navegar_para_cancelar(String agendamentoId) {
     Get.to(
       () => const CancelarAgendamentoView(),
       arguments: agendamentoId,
@@ -111,7 +111,7 @@ class AgendamentosController extends GetxController {
   }
 
   /// Retorna médico do agendamento.
-  Map<String, dynamic>? getMedicoDoAgendamento(String medicoId) {
+  Map<String, dynamic>? obter_medico_do_agendamento(String medicoId) {
     return MockData.getMedicoById(medicoId);
   }
 }

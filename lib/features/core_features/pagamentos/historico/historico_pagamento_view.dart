@@ -36,7 +36,7 @@ class HistoricoPagamentoView extends StatelessWidget {
                 return AbelyLoading.fullScreen();
               }
 
-              if (controller.pagamentosExibidos.isEmpty) {
+              if (controller.pagamentos_exibidos.isEmpty) {
                 return AbelyEmptyState(
                   icon: FluentIcons.receipt_24_regular,
                   message: 'Nenhum pagamento encontrado',
@@ -56,11 +56,11 @@ class HistoricoPagamentoView extends StatelessWidget {
     return Obx(
       () => AbelyTabBar(
         tabs: const ['Todos', 'Pagos', 'Pendentes', 'Cancelados'],
-        currentIndex: controller.abaAtual.value,
+        currentIndex: controller.aba_atual.value,
         onTap: (index) {
-          controller.abaAtual.value = index;
+          controller.aba_atual.value = index;
           final status = ['Todos', 'Pagos', 'Pendentes', 'Cancelados'][index];
-          controller.filtrarPorStatus(status);
+          controller.filtrar_por_status(status);
         },
       ),
     );
@@ -70,9 +70,9 @@ class HistoricoPagamentoView extends StatelessWidget {
   Widget _buildPaymentList(HistoricoPagamentoController controller) {
     return ListView.builder(
       padding: const EdgeInsets.all(12),
-      itemCount: controller.pagamentosExibidos.length,
+      itemCount: controller.pagamentos_exibidos.length,
       itemBuilder: (context, index) {
-        final pagamento = controller.pagamentosExibidos[index];
+        final pagamento = controller.pagamentos_exibidos[index];
         return _buildPaymentCard(pagamento);
       },
     );
@@ -80,15 +80,15 @@ class HistoricoPagamentoView extends StatelessWidget {
 
   /// Constrói card de pagamento individual.
   Widget _buildPaymentCard(Map<String, dynamic> pagamento) {
-    final medicoId = pagamento['medicoId'] as String;
-    final medico = MockData.getMedicoById(medicoId);
-    final medicoNome = medico?['nome'] ?? 'Médico não encontrado';
+    final medico_id = pagamento['medico_id'] as String;
+    final medico = MockData.getMedicoById(medico_id);
+    final medico_nome = medico?['nome'] ?? 'Médico não encontrado';
     final especialidade = medico?['especialidade'] ?? '';
 
     final valor = pagamento['valor'] as double;
     final status = pagamento['status'] as String;
-    final formaPagamento = pagamento['formaPagamento'] as String;
-    final dataPagamento = pagamento['dataPagamento'] as DateTime?;
+    final forma_pagamento = pagamento['forma_pagamento'] as String;
+    final data_pagamento = pagamento['data_pagamento'] as DateTime?;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -101,7 +101,7 @@ class HistoricoPagamentoView extends StatelessWidget {
           child: Row(
             children: [
               // ícone do método de pagamento
-              _buildPaymentMethodIcon(formaPagamento),
+              _buildPaymentMethodIcon(forma_pagamento),
               
               const SizedBox(width: 12),
               
@@ -112,7 +112,7 @@ class HistoricoPagamentoView extends StatelessWidget {
                   children: [
                     // data do pagamento (destacada)
                     Text(
-                      _formatarData(dataPagamento),
+                      _formatar_data(data_pagamento),
                       style: Get.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Get.theme.colorScheme.primary,
@@ -123,7 +123,7 @@ class HistoricoPagamentoView extends StatelessWidget {
                     
                     // nome do médico
                     Text(
-                      medicoNome,
+                      medico_nome,
                       style: Get.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.w600,
                       ),
@@ -174,11 +174,11 @@ class HistoricoPagamentoView extends StatelessWidget {
   }
 
   /// Constrói ícone do método de pagamento.
-  Widget _buildPaymentMethodIcon(String formaPagamento) {
+  Widget _buildPaymentMethodIcon(String forma_pagamento) {
     IconData icone;
     Color cor;
 
-    switch (formaPagamento.toLowerCase()) {
+    switch (forma_pagamento.toLowerCase()) {
       case 'pix':
         icone = FluentIcons.qr_code_24_regular;
         cor = Get.theme.colorScheme.secondary;
@@ -231,7 +231,7 @@ class HistoricoPagamentoView extends StatelessWidget {
   }
 
   /// Formata data para exibição.
-  String _formatarData(DateTime? data) {
+  String _formatar_data(DateTime? data) {
     if (data == null) {
       return 'Data não disponível';
     }

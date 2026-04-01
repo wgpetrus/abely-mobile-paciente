@@ -9,11 +9,11 @@ class NotificacoesController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    carregarNotificacoes();
+    carregar_notificacoes();
   }
 
   /// Carrega notificações do mock data.
-  void carregarNotificacoes() {
+  void carregar_notificacoes() {
     carregando.value = true;
     
     // simula delay de carregamento
@@ -24,10 +24,10 @@ class NotificacoesController extends GetxController {
   }
 
   /// Marca notificação como lida e navega para página relevante.
-  void aoTocarNotificacao(Map<String, dynamic> notificacao) {
+  void ao_tocar_notificacao(Map<String, dynamic> notificacao) {
     // marca como lida
     if (notificacao['lida'] == false) {
-      MockData.marcarNotificacaoComoLida(notificacao['id']);
+      MockData.marcar_notificacao_como_lida(notificacao['id']);
       notificacao['lida'] = true;
       notificacoes.refresh();
     }
@@ -52,8 +52,8 @@ class NotificacoesController extends GetxController {
   }
 
   /// Marca todas as notificações como lidas.
-  void marcarTodasComoLidas() {
-    MockData.marcarTodasNotificacoesComoLidas();
+  void marcar_todas_como_lidas() {
+    MockData.marcar_todas_notificacoes_como_lidas();
     for (var notificacao in notificacoes) {
       notificacao['lida'] = true;
     }

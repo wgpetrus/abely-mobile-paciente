@@ -28,10 +28,10 @@ class PerfilMedicoView extends StatelessWidget {
         showBackButton: true,
         actions: [
           Obx(() => AbelyIconButton(
-                icon: controller.isFavorito.value
+                icon: controller.esta_favoritado.value
                     ? FluentIcons.heart_24_filled
                     : FluentIcons.heart_24_regular,
-                onPressed: controller.toggleFavorito,
+                onPressed: controller.toggle_favorito,
               )),
         ],
       ),
@@ -267,7 +267,7 @@ class PerfilMedicoView extends StatelessWidget {
               // Botão de agendar
               AbelyButton.primary(
                 text: 'Agendar Consulta',
-                onPressed: controller.agendarConsulta,
+                onPressed: controller.agendar_consulta,
                 fullWidth: true,
               ),
 
@@ -282,7 +282,7 @@ class PerfilMedicoView extends StatelessWidget {
                 onPressed: () {
                   // Usa ID de agendamento mockado para teste
                   Get.to(() => const AvaliarAgendamentoView(
-                        appointmentId: '6',
+                        appointment_id: '6',
                       ));
                 },
                 fullWidth: true,

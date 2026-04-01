@@ -9,7 +9,6 @@ import 'package:abely/features/inner_features/home/tabs/favoritos_controller.dar
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
-import 'package:abely/app_theme.dart';
 
 /// Aba Favoritos da tela principal.
 class FavoritosTab extends StatelessWidget {
@@ -25,7 +24,7 @@ class FavoritosTab extends StatelessWidget {
           return AbelyLoading.fullScreen();
         }
 
-        if (controller.medicosFavoritos.isEmpty) {
+        if (controller.medicos_favoritos.isEmpty) {
           return Column(
             children: [
               AbelyAppBar.withActions(
@@ -38,7 +37,7 @@ class FavoritosTab extends StatelessWidget {
                   icon: FluentIcons.heart_24_regular,
                   message: 'Nenhum favorito ainda',
                   actionText: 'Explorar médicos',
-                  onActionTap: controller.navegarParaProfissionais,
+                  onActionTap: controller.navegar_para_profissionais,
                 ),
               ),
             ],
@@ -65,9 +64,9 @@ class FavoritosTab extends StatelessWidget {
                   mainAxisSpacing: 12,
                   childAspectRatio: 0.75,
                 ),
-                itemCount: controller.medicosFavoritos.length,
+                itemCount: controller.medicos_favoritos.length,
                 itemBuilder: (context, index) {
-                  final medico = controller.medicosFavoritos[index];
+                  final medico = controller.medicos_favoritos[index];
 
                   return AbelyDoctorCard(
                     name: medico['nome'],
@@ -76,9 +75,9 @@ class FavoritosTab extends StatelessWidget {
                     rating: medico['avaliacao'].toDouble(),
                     isFavorite: true,
                     onTap: () =>
-                        controller.navegarParaPerfilMedico(medico['id']),
+                        controller.navegar_para_perfil_medico(medico['id']),
                     onFavoriteTap: () =>
-                        controller.removerFavorito(medico['id']),
+                        controller.remover_favorito(medico['id']),
                   );
                 },
               ),
@@ -91,7 +90,7 @@ class FavoritosTab extends StatelessWidget {
 
   /// Constrói ícone de notificações com badge de contagem.
   Widget _buildNotificationIcon() {
-    final contagemNaoLidas = MockData.getContagemNotificacoesNaoLidas();
+    final contagem_nao_lidas = MockData.get_contagem_notificacoes_nao_lidas();
     
     return Stack(
       clipBehavior: Clip.none,
@@ -101,7 +100,7 @@ class FavoritosTab extends StatelessWidget {
           color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificacoesView()),
         ),
-        if (contagemNaoLidas > 0)
+        if (contagem_nao_lidas > 0)
           Positioned(
             right: 0,
             top: 0,
@@ -116,7 +115,7 @@ class FavoritosTab extends StatelessWidget {
                 minHeight: 18,
               ),
               child: Text(
-                contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
+                contagem_nao_lidas > 99 ? '99+' : contagem_nao_lidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
                   color: Get.theme.colorScheme.onError,
                   fontSize: 10,

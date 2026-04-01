@@ -4,84 +4,84 @@ import 'package:abely/core/mocks/mock_data.dart';
 
 /// Gerencia o estado e fluxo da tela de busca de médicos.
 class BuscarMedicosController extends GetxController {
-  final buscaController = TextEditingController();
+  final busca_controller = TextEditingController();
   final medicos = <Map<String, dynamic>>[].obs;
-  final medicosExibidos = <Map<String, dynamic>>[].obs;
+  final medicos_exibidos = <Map<String, dynamic>>[].obs;
   final carregando = true.obs;
-  final buscando = false.obs;
+  final esta_buscando = false.obs;
 
   // Estado dos filtros
-  final especialidadeSelecionada = 'Todos'.obs;
-  final avaliacaoMinima = 0.0.obs;
-  final faixaPrecoMin = 0.0.obs;
-  final faixaPrecoMax = 1000.0.obs;
-  final diaSemana = Rx<String?>(null);
+  final especialidade_selecionada = 'Todos'.obs;
+  final avaliacao_minima = 0.0.obs;
+  final faixa_preco_min = 0.0.obs;
+  final faixa_preco_max = 1000.0.obs;
+  final dia_semana = Rx<String?>(null);
   final periodo = Rx<String?>(null);
 
   @override
   void onInit() {
     super.onInit();
-    _carregarMedicos();
+    _carregar_medicos();
   }
 
   @override
   void onClose() {
-    buscaController.dispose();
+    busca_controller.dispose();
     super.onClose();
   }
 
   /// Carrega lista completa de médicos.
-  void _carregarMedicos() {
+  void _carregar_medicos() {
     carregando.value = true;
     medicos.value = MockData.medicos;
-    medicosExibidos.value = MockData.medicos;
+    medicos_exibidos.value = MockData.medicos;
     carregando.value = false;
   }
 
   /// Filtra médicos por nome ou especialidade instantaneamente.
-  void buscarMedicos(String query) {
+  void buscar_medicos(String query) {
     if (query.isEmpty) {
-      medicosExibidos.value = medicos;
+      medicos_exibidos.value = medicos;
       return;
     }
 
-    medicosExibidos.value = MockData.buscarMedicosPorNome(query);
+    medicos_exibidos.value = MockData.buscarMedicosPorNome(query);
   }
 
   /// Navega para perfil do médico.
-  void navegarParaPerfil(String medicoId) {
+  void navegar_para_perfil(String medico_id) {
     Get.back();
     // Navegação para PerfilMedicoView será feita pela view
   }
 
   /// Seleciona especialidade para filtro.
-  void selecionarEspecialidade(String especialidade) {
-    especialidadeSelecionada.value = especialidade;
+  void selecionar_especialidade(String especialidade) {
+    especialidade_selecionada.value = especialidade;
   }
 
   /// Seleciona avaliação mínima para filtro.
-  void selecionarAvaliacaoMinima(double avaliacao) {
-    avaliacaoMinima.value = avaliacao;
+  void selecionar_avaliacao_minima(double avaliacao) {
+    avaliacao_minima.value = avaliacao;
   }
 
   /// Seleciona faixa de preço para filtro.
-  void selecionarFaixaPreco(double min, double max) {
-    faixaPrecoMin.value = min;
-    faixaPrecoMax.value = max;
+  void selecionar_faixa_preco(double min, double max) {
+    faixa_preco_min.value = min;
+    faixa_preco_max.value = max;
   }
 
   /// Seleciona dia da semana para filtro.
-  void selecionarDiaSemana(String? dia) {
-    diaSemana.value = dia;
+  void selecionar_dia_semana(String? dia) {
+    dia_semana.value = dia;
   }
 
   /// Seleciona período para filtro.
-  void selecionarPeriodo(String? periodoSelecionado) {
+  void selecionar_periodo(String? periodoSelecionado) {
     periodo.value = periodoSelecionado;
   }
 
   /// Aplica filtros selecionados à lista de médicos.
-  Future<void> aplicarFiltros() async {
+  Future<void> aplicar_filtros() async {
     carregando.value = true;
 
     // Simular delay de processamento
@@ -90,39 +90,39 @@ class BuscarMedicosController extends GetxController {
     var resultado = List<Map<String, dynamic>>.from(medicos);
 
     // Filtro por especialidade
-    if (especialidadeSelecionada.value != 'Todos') {
+    if (especialidade_selecionada.value != 'Todos') {
       resultado = resultado.where((medico) {
-        return medico['especialidade'] == especialidadeSelecionada.value;
+        return medico['especialidade'] == especialidade_selecionada.value;
       }).toList();
     }
 
     // Filtro por avaliação mínima
-    if (avaliacaoMinima.value > 0) {
+    if (avaliacao_minima.value > 0) {
       resultado = resultado.where((medico) {
-        return medico['avaliacao'] >= avaliacaoMinima.value;
+        return medico['avaliacao'] >= avaliacao_minima.value;
       }).toList();
     }
 
     // Filtro por faixa de preço
     resultado = resultado.where((medico) {
       final preco = medico['precoConsulta'] as double;
-      return preco >= faixaPrecoMin.value && preco <= faixaPrecoMax.value;
+      return preco >= faixa_preco_min.value && preco <= faixa_preco_max.value;
     }).toList();
 
     // Filtro por disponibilidade de período
     if (periodo.value != null) {
       resultado = resultado.where((medico) {
         final horarios = medico['horariosDisponiveis'] as List<dynamic>;
-        return _verificarDisponibilidadePeriodo(horarios, periodo.value!);
+        return _verificar_disponibilidade_periodo(horarios, periodo.value!);
       }).toList();
     }
 
-    medicosExibidos.value = resultado;
+    medicos_exibidos.value = resultado;
     carregando.value = false;
   }
 
   /// Verifica se há horários disponíveis no período selecionado.
-  bool _verificarDisponibilidadePeriodo(List<dynamic> horarios, String periodoSelecionado) {
+  bool _verificar_disponibilidade_periodo(List<dynamic> horarios, String periodoSelecionado) {
     for (final horario in horarios) {
       final hora = int.parse(horario.toString().split(':')[0]);
       
@@ -138,13 +138,13 @@ class BuscarMedicosController extends GetxController {
   }
 
   /// Limpa todos os filtros e restaura valores padrão.
-  void limparFiltros() {
-    especialidadeSelecionada.value = 'Todos';
-    avaliacaoMinima.value = 0.0;
-    faixaPrecoMin.value = 0.0;
-    faixaPrecoMax.value = 1000.0;
-    diaSemana.value = null;
+  void limpar_filtros() {
+    especialidade_selecionada.value = 'Todos';
+    avaliacao_minima.value = 0.0;
+    faixa_preco_min.value = 0.0;
+    faixa_preco_max.value = 1000.0;
+    dia_semana.value = null;
     periodo.value = null;
-    medicosExibidos.value = medicos;
+    medicos_exibidos.value = medicos;
   }
 }

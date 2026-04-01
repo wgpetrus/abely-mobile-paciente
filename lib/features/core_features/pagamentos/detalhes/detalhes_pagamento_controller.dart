@@ -5,11 +5,11 @@ import 'package:abely/core/mocks/mock_data.dart';
 class DetalhesPagamentoController extends GetxController {
   final pagamento = Rx<Map<String, dynamic>?>(null);
   final carregando = false.obs;
-  final paymentId = ''.obs;
+  final payment_id = ''.obs;
 
   /// Carrega detalhes do pagamento do MockData
-  Future<void> carregarDetalhes(String id) async {
-    paymentId.value = id;
+  Future<void> carregar_detalhes(String id) async {
+    payment_id.value = id;
     carregando.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
@@ -20,17 +20,17 @@ class DetalhesPagamentoController extends GetxController {
   }
 
   /// Simula download do recibo
-  void baixarRecibo() {
+  void baixar_recibo() {
     // Callback para view exibir snackbar
   }
 
   /// Callback para view exibir dialog de confirmação de reembolso
-  void solicitarReembolso() {
+  void solicitar_reembolso() {
     // View gerencia dialog
   }
 
   /// Simula solicitação de reembolso
-  Future<void> confirmarReembolso() async {
+  Future<void> confirmar_reembolso() async {
     carregando.value = true;
 
     await Future.delayed(const Duration(seconds: 1));

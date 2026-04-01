@@ -33,7 +33,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
                   if (controller.medico.value != null)
                     _buildDoctorCard(controller.medico.value!),
                   AbelySpacer.large(),
-                  if (controller.agendamentoAtual.value != null)
+                  if (controller.agendamento_atual.value != null)
                     _buildRescheduleComparison(controller),
                 ],
               ),
@@ -45,7 +45,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
               Expanded(
                 child: AbelyButton.secondary(
                   text: 'Voltar',
-                  onPressed: controller.paginaAnterior,
+                  onPressed: controller.pagina_anterior,
                 ),
               ),
               SizedBox(width: 12),
@@ -101,7 +101,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
   }
 
   Widget _buildRescheduleComparison(AgendarConsultaController controller) {
-    final agendamentoAtual = controller.agendamentoAtual.value!;
+    final agendamento_atual = controller.agendamento_atual.value!;
     
     return AbelyCard(
       hasShadow: true,
@@ -115,16 +115,16 @@ class ReagendarConfirmarPage extends StatelessWidget {
           AbelySpacer.medium(),
           _buildComparisonSection(
             'Data atual',
-            DateFormat('dd/MM/yyyy').format(agendamentoAtual['data']),
+            DateFormat('dd/MM/yyyy').format(agendamento_atual['data']),
             'Nova data',
-            DateFormat('dd/MM/yyyy').format(controller.dataSelecionada.value!),
+            DateFormat('dd/MM/yyyy').format(controller.data_selecionada.value!),
           ),
           AbelySpacer.small(),
           _buildComparisonSection(
             'Horário atual',
-            agendamentoAtual['horario'],
+            agendamento_atual['horario'],
             'Novo horário',
-            controller.horarioSelecionado.value,
+            controller.horario_selecionado.value,
           ),
         ],
       ),
@@ -191,7 +191,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
 
   Future<void> _confirmarReagendamento(
       BuildContext context, AgendarConsultaController controller) async {
-    await controller.confirmarReagendamento();
+    await controller.confirmar_reagendamento();
 
     if (context.mounted) {
       await AbelyDialog.show(

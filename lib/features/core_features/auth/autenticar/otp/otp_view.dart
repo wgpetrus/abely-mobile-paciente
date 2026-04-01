@@ -33,8 +33,8 @@ class OtpView extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
             child: Obx(() => AbelySwitchMode(
               options: const ['Entrar', 'Cadastrar-se'],
-              selectedIndex: controller.modoAtual.value,
-              onChanged: (index) => controller.modoAtual.value = index,
+              selectedIndex: controller.modo_atual.value,
+              onChanged: (index) => controller.modo_atual.value = index,
             )),
           ),
           
@@ -139,8 +139,8 @@ class OtpView extends StatelessWidget {
         // botão "Entrar" ou "Cadastrar-se"
         Obx(
           () => AbelyButton.primary(
-            text: controller.modoAtual.value == 0 ? 'Entrar' : 'Cadastrar-se',
-            onPressed: controller.verificarCodigo,
+            text: controller.modo_atual.value == 0 ? 'Entrar' : 'Cadastrar-se',
+            onPressed: controller.verificar_codigo,
             fullWidth: true,
           ),
         ),
@@ -158,9 +158,9 @@ class OtpView extends StatelessWidget {
                 ),
                 children: [
                   TextSpan(
-                    text: controller.canResend.value
+                    text: controller.pode_reenviar.value
                         ? 'Reenviar'
-                        : 'Reenviar em ${controller.resendCounter.value}s',
+                        : 'Reenviar em ${controller.resend_counter.value}s',
                     style: TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w500,
@@ -177,7 +177,7 @@ class OtpView extends StatelessWidget {
 
   /// Campo Pinput (5 dígitos separados) - largura total
   Widget _buildPinput(OtpController controller) {
-    final defaultPinTheme = PinTheme(
+    final default_pin_theme = PinTheme(
       width: 64,
       height: 64,
       textStyle: Get.textTheme.headlineMedium?.copyWith(
@@ -196,8 +196,8 @@ class OtpView extends StatelessWidget {
       ),
     );
 
-    final focusedPinTheme = defaultPinTheme.copyWith(
-      decoration: defaultPinTheme.decoration?.copyWith(
+    final focused_pin_theme = default_pin_theme.copyWith(
+      decoration: default_pin_theme.decoration?.copyWith(
         border: Border.all(
           color: AppColors.primary,
           width: 2,
@@ -205,8 +205,8 @@ class OtpView extends StatelessWidget {
       ),
     );
 
-    final submittedPinTheme = defaultPinTheme.copyWith(
-      decoration: defaultPinTheme.decoration?.copyWith(
+    final submitted_pin_theme = default_pin_theme.copyWith(
+      decoration: default_pin_theme.decoration?.copyWith(
         color: AppColors.primary50,
         border: Border.all(
           color: AppColors.primary,
@@ -218,15 +218,15 @@ class OtpView extends StatelessWidget {
     return Pinput(
       length: 5,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      defaultPinTheme: defaultPinTheme,
-      focusedPinTheme: focusedPinTheme,
-      submittedPinTheme: submittedPinTheme,
+      defaultPinTheme: default_pin_theme,
+      focusedPinTheme: focused_pin_theme,
+      submittedPinTheme: submitted_pin_theme,
       showCursor: true,
       onChanged: (value) {
-        controller.otpCode.value = value;
+        controller.otp_code.value = value;
       },
       onCompleted: (value) {
-        controller.otpCode.value = value;
+        controller.otp_code.value = value;
       },
     );
   }

@@ -9,11 +9,11 @@ class EmergenciaController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    carregarContatos();
+    carregar_contatos();
   }
 
   /// Carrega os contatos de emergência do MockData.
-  void carregarContatos() {
+  void carregar_contatos() {
     contatos.value = MockData.getContatosEmergencia();
   }
 
@@ -23,7 +23,7 @@ class EmergenciaController extends GetxController {
   }
 
   /// Simula abertura do WhatsApp para o telefone informado.
-  void abrirWhatsApp(String telefone) {
+  void abrir_whatsapp(String telefone) {
     AbelySnackbar.info('Abrindo WhatsApp...');
   }
 }

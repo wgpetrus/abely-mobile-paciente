@@ -27,7 +27,7 @@ class EditarPerfilView extends StatelessWidget {
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(12),
           child: Form(
-            key: controller.formKey,
+            key: controller.form_key,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -41,8 +41,8 @@ class EditarPerfilView extends StatelessWidget {
                 // Dados pessoais
                 AbelyTextField(
                   label: 'Nome completo',
-                  controller: controller.nomeCompletoController,
-                  validator: controller.validarCampoObrigatorio,
+                  controller: controller.nome_completo_controller,
+                  validator: controller.validar_campo_obrigatorio,
                   isRequired: true,
                 ),
                 
@@ -50,24 +50,24 @@ class EditarPerfilView extends StatelessWidget {
                 
                 AbelyTextField.cpf(
                   label: 'CPF',
-                  controller: controller.cpfController,
-                  validator: controller.validarCpf,
+                  controller: controller.cpf_controller,
+                  validator: controller.validar_cpf,
                 ),
                 
                 AbelySpacer.medium(),
                 
                 AbelyTextField.date(
                   label: 'Data de nascimento',
-                  controller: controller.dataNascimentoController,
-                  validator: controller.validarData,
+                  controller: controller.data_nascimento_controller,
+                  validator: controller.validar_data,
                 ),
                 
                 AbelySpacer.medium(),
                 
                 AbelyTextField.phone(
                   label: 'Telefone',
-                  controller: controller.telefoneController,
-                  validator: controller.validarTelefone,
+                  controller: controller.telefone_controller,
+                  validator: controller.validar_telefone,
                 ),
                 
                 AbelySpacer.medium(),
@@ -93,8 +93,8 @@ class EditarPerfilView extends StatelessWidget {
                       child: Text('Prefiro não informar'),
                     ),
                   ],
-                  value: controller.generoSelecionado.value,
-                  onChanged: (valor) => controller.generoSelecionado.value = valor,
+                  value: controller.genero_selecionado.value,
+                  onChanged: (valor) => controller.genero_selecionado.value = valor,
                   validator: (valor) {
                     if (valor == null) {
                       return 'Selecione o gênero';
@@ -114,16 +114,16 @@ class EditarPerfilView extends StatelessWidget {
                 
                 AbelyTextField.cep(
                   label: 'CEP',
-                  controller: controller.cepController,
-                  validator: controller.validarCep,
+                  controller: controller.cep_controller,
+                  validator: controller.validar_cep,
                 ),
                 
                 AbelySpacer.medium(),
                 
                 AbelyTextField(
                   label: 'Rua',
-                  controller: controller.ruaController,
-                  validator: controller.validarCampoObrigatorio,
+                  controller: controller.rua_controller,
+                  validator: controller.validar_campo_obrigatorio,
                   isRequired: true,
                 ),
                 
@@ -131,8 +131,8 @@ class EditarPerfilView extends StatelessWidget {
                 
                 AbelyTextField(
                   label: 'Bairro',
-                  controller: controller.bairroController,
-                  validator: controller.validarCampoObrigatorio,
+                  controller: controller.bairro_controller,
+                  validator: controller.validar_campo_obrigatorio,
                   isRequired: true,
                 ),
                 
@@ -144,8 +144,8 @@ class EditarPerfilView extends StatelessWidget {
                       flex: 2,
                       child: AbelyTextField(
                         label: 'Número',
-                        controller: controller.numeroController,
-                        validator: controller.validarCampoObrigatorio,
+                        controller: controller.numero_controller,
+                        validator: controller.validar_campo_obrigatorio,
                         isRequired: true,
                         keyboardType: TextInputType.number,
                       ),
@@ -155,7 +155,7 @@ class EditarPerfilView extends StatelessWidget {
                       flex: 3,
                       child: AbelyTextField(
                         label: 'Complemento',
-                        controller: controller.complementoController,
+                        controller: controller.complemento_controller,
                       ),
                     ),
                   ],
@@ -169,8 +169,8 @@ class EditarPerfilView extends StatelessWidget {
                       flex: 1,
                       child: AbelyTextField(
                         label: 'UF',
-                        controller: controller.ufController,
-                        validator: controller.validarCampoObrigatorio,
+                        controller: controller.uf_controller,
+                        validator: controller.validar_campo_obrigatorio,
                         isRequired: true,
                       ),
                     ),
@@ -179,8 +179,8 @@ class EditarPerfilView extends StatelessWidget {
                       flex: 3,
                       child: AbelyTextField(
                         label: 'Cidade',
-                        controller: controller.cidadeController,
-                        validator: controller.validarCampoObrigatorio,
+                        controller: controller.cidade_controller,
+                        validator: controller.validar_campo_obrigatorio,
                         isRequired: true,
                       ),
                     ),
@@ -194,7 +194,7 @@ class EditarPerfilView extends StatelessWidget {
                   text: 'Salvar',
                   onPressed: controller.carregando.value
                       ? null
-                      : controller.salvarInformacoesPessoais,
+                      : controller.salvar_informacoes_pessoais,
                   isLoading: controller.carregando.value,
                   fullWidth: true,
                 )),

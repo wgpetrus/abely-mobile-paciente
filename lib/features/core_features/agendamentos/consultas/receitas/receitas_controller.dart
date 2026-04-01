@@ -6,17 +6,17 @@ import 'package:get/get.dart';
 class ReceitasController extends GetxController {
   final receitas = <Map<String, dynamic>>[].obs;
   final carregando = false.obs;
-  final abaAtual = 0.obs;
-  final statusFiltro = 'Todas'.obs;
+  final aba_atual = 0.obs;
+  final status_filtro = 'Todas'.obs;
 
   @override
   void onInit() {
     super.onInit();
-    carregarReceitas();
+    carregar_receitas();
   }
 
   /// Carrega receitas do MockData com simulação de delay.
-  Future<void> carregarReceitas() async {
+  Future<void> carregar_receitas() async {
     carregando.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
@@ -27,34 +27,34 @@ class ReceitasController extends GetxController {
   }
 
   /// Filtra receitas por status.
-  void filtrarPorStatus(String status) {
-    statusFiltro.value = status;
+  void filtrar_por_status(String status) {
+    status_filtro.value = status;
 
     if (status == 'Todas') {
       receitas.value = MockData.receitas;
     } else {
       // Mapear plural para singular conforme MockData
-      final statusMap = {
+      final status_map = {
         'Ativas': 'ativa',
         'Vencidas': 'vencida',
       };
-      final statusMockData = statusMap[status] ?? status.toLowerCase();
-      receitas.value = MockData.getReceitasByStatus(statusMockData);
+      final status_mock_data = status_map[status] ?? status.toLowerCase();
+      receitas.value = MockData.getReceitasByStatus(status_mock_data);
     }
   }
 
   /// Verifica se receita está ativa ou vencida baseado na validade.
-  bool verificarValidade(DateTime validade) {
+  bool verificar_validade(DateTime validade) {
     return validade.isAfter(DateTime.now());
   }
 
   /// Simula visualização de receita em PDF.
-  void visualizarReceita(String id) {
+  void visualizar_receita(String id) {
     AbelySnackbar.info('Visualização de PDF será implementada em breve');
   }
 
   /// Simula compartilhamento de receita.
-  void compartilharReceita(String id) {
+  void compartilhar_receita(String id) {
     AbelySnackbar.success('Receita compartilhada!');
   }
 }

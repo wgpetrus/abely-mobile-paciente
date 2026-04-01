@@ -46,14 +46,14 @@ class NotificacoesView extends StatelessWidget {
 
             return AbelyListTile(
               title: notificacao['titulo'],
-              subtitle: '${notificacao['mensagem']}\n${_formatarData(data)}',
-              leading: _obterIcone(notificacao['tipo']),
+              subtitle: '${notificacao['mensagem']}\n${_formatar_data(data)}',
+              leading: _obter_icone(notificacao['tipo']),
               trailing: lida
                   ? null
                   : AbelyBadge.info(
                       text: 'Nova',
                     ),
-              onTap: () => controller.aoTocarNotificacao(notificacao),
+              onTap: () => controller.ao_tocar_notificacao(notificacao),
             );
           },
         );
@@ -62,7 +62,7 @@ class NotificacoesView extends StatelessWidget {
   }
 
   /// Formata data da notificação.
-  String _formatarData(DateTime data) {
+  String _formatar_data(DateTime data) {
     final agora = DateTime.now();
     final diferenca = agora.difference(data);
 
@@ -78,7 +78,7 @@ class NotificacoesView extends StatelessWidget {
   }
 
   /// Retorna ícone baseado no tipo de notificação.
-  Widget _obterIcone(String tipo) {
+  Widget _obter_icone(String tipo) {
     IconData icone;
     
     switch (tipo) {

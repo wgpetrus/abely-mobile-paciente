@@ -8,92 +8,92 @@ import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 /// Controller único para os dois fluxos de edição.
 class EditarPerfilController extends GetxController {
   // Controllers de informações pessoais
-  final nomeCompletoController = TextEditingController();
-  final cpfController = TextEditingController();
-  final dataNascimentoController = TextEditingController();
-  final telefoneController = TextEditingController();
+  final nome_completo_controller = TextEditingController();
+  final cpf_controller = TextEditingController();
+  final data_nascimento_controller = TextEditingController();
+  final telefone_controller = TextEditingController();
   
   // Controllers de endereço
-  final cepController = TextEditingController();
-  final ruaController = TextEditingController();
-  final bairroController = TextEditingController();
-  final numeroController = TextEditingController();
-  final complementoController = TextEditingController();
-  final ufController = TextEditingController();
-  final cidadeController = TextEditingController();
+  final cep_controller = TextEditingController();
+  final rua_controller = TextEditingController();
+  final bairro_controller = TextEditingController();
+  final numero_controller = TextEditingController();
+  final complemento_controller = TextEditingController();
+  final uf_controller = TextEditingController();
+  final cidade_controller = TextEditingController();
   
   // Valores selecionados
-  final generoSelecionado = Rx<String?>(null);
+  final genero_selecionado = Rx<String?>(null);
   
   // Estado de carregamento
   final carregando = false.obs;
   
   // Chave do formulário
-  final formKey = GlobalKey<FormState>();
+  final form_key = GlobalKey<FormState>();
   
   // Documentos
-  final documentoFrenteUrl = Rx<String?>(null);
-  final documentoVersoUrl = Rx<String?>(null);
-  final fazendoUploadFrente = false.obs;
-  final fazendoUploadVerso = false.obs;
-  final progressoUploadFrente = 0.0.obs;
-  final progressoUploadVerso = 0.0.obs;
+  final documento_frente_url = Rx<String?>(null);
+  final documento_verso_url = Rx<String?>(null);
+  final fazendo_upload_frente = false.obs;
+  final fazendo_upload_verso = false.obs;
+  final progresso_upload_frente = 0.0.obs;
+  final progresso_upload_verso = 0.0.obs;
   
   @override
   void onInit() {
     super.onInit();
-    carregarDadosUsuario();
+    carregar_dados_usuario();
   }
   
   @override
   void onClose() {
-    nomeCompletoController.dispose();
-    cpfController.dispose();
-    dataNascimentoController.dispose();
-    telefoneController.dispose();
-    cepController.dispose();
-    ruaController.dispose();
-    bairroController.dispose();
-    numeroController.dispose();
-    complementoController.dispose();
-    ufController.dispose();
-    cidadeController.dispose();
+    nome_completo_controller.dispose();
+    cpf_controller.dispose();
+    data_nascimento_controller.dispose();
+    telefone_controller.dispose();
+    cep_controller.dispose();
+    rua_controller.dispose();
+    bairro_controller.dispose();
+    numero_controller.dispose();
+    complemento_controller.dispose();
+    uf_controller.dispose();
+    cidade_controller.dispose();
     super.onClose();
   }
   
   /// Carrega dados do usuário do mock para preencher os campos.
-  void carregarDadosUsuario() {
+  void carregar_dados_usuario() {
     final usuario = MockData.usuario;
     
     // Informações pessoais
-    nomeCompletoController.text = usuario['nomeCompleto'] ?? '';
-    cpfController.text = usuario['cpf'] ?? '';
-    dataNascimentoController.text = _formatarData(usuario['dataNascimento']);
-    telefoneController.text = usuario['telefone'] ?? '';
-    generoSelecionado.value = usuario['genero'];
+    nome_completo_controller.text = usuario['nomeCompleto'] ?? '';
+    cpf_controller.text = usuario['cpf'] ?? '';
+    data_nascimento_controller.text = _formatar_data(usuario['dataNascimento']);
+    telefone_controller.text = usuario['telefone'] ?? '';
+    genero_selecionado.value = usuario['genero'];
     
     // Endereço
     final endereco = usuario['endereco'] as Map<String, dynamic>?;
     if (endereco != null) {
-      cepController.text = endereco['cep'] ?? '';
-      ruaController.text = endereco['rua'] ?? '';
-      bairroController.text = endereco['bairro'] ?? '';
-      numeroController.text = endereco['numero'] ?? '';
-      complementoController.text = endereco['complemento'] ?? '';
-      ufController.text = endereco['uf'] ?? '';
-      cidadeController.text = endereco['cidade'] ?? '';
+      cep_controller.text = endereco['cep'] ?? '';
+      rua_controller.text = endereco['rua'] ?? '';
+      bairro_controller.text = endereco['bairro'] ?? '';
+      numero_controller.text = endereco['numero'] ?? '';
+      complemento_controller.text = endereco['complemento'] ?? '';
+      uf_controller.text = endereco['uf'] ?? '';
+      cidade_controller.text = endereco['cidade'] ?? '';
     }
     
     // Documentos
     final documentos = usuario['documentos'] as Map<String, dynamic>?;
     if (documentos != null) {
-      documentoFrenteUrl.value = documentos['documentoFrente'];
-      documentoVersoUrl.value = documentos['documentoVerso'];
+      documento_frente_url.value = documentos['documentoFrente'];
+      documento_verso_url.value = documentos['documentoVerso'];
     }
   }
   
   /// Formata DateTime para string DD/MM/YYYY.
-  String _formatarData(dynamic data) {
+  String _formatar_data(dynamic data) {
     if (data == null) return '';
     if (data is! DateTime) return '';
     
@@ -105,7 +105,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Converte string de data DD/MM/YYYY para DateTime.
-  DateTime? _parseData(String dataStr) {
+  DateTime? _parse_data(String dataStr) {
     if (dataStr.isEmpty || dataStr.length != 10) return null;
     
     try {
@@ -123,8 +123,8 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Valida e salva informações pessoais.
-  Future<void> salvarInformacoesPessoais() async {
-    if (!formKey.currentState!.validate()) {
+  Future<void> salvar_informacoes_pessoais() async {
+    if (!form_key.currentState!.validate()) {
       return;
     }
     
@@ -134,20 +134,20 @@ class EditarPerfilController extends GetxController {
     await Future.delayed(const Duration(milliseconds: 500));
     
     // Salva dados no mock do usuário
-    MockData.usuario['nomeCompleto'] = nomeCompletoController.text;
-    MockData.usuario['cpf'] = cpfController.text;
-    MockData.usuario['dataNascimento'] = _parseData(dataNascimentoController.text);
-    MockData.usuario['telefone'] = telefoneController.text;
-    MockData.usuario['genero'] = generoSelecionado.value;
+    MockData.usuario['nomeCompleto'] = nome_completo_controller.text;
+    MockData.usuario['cpf'] = cpf_controller.text;
+    MockData.usuario['dataNascimento'] = _parse_data(data_nascimento_controller.text);
+    MockData.usuario['telefone'] = telefone_controller.text;
+    MockData.usuario['genero'] = genero_selecionado.value;
     
     MockData.usuario['endereco'] = {
-      'cep': cepController.text,
-      'rua': ruaController.text,
-      'bairro': bairroController.text,
-      'numero': numeroController.text,
-      'complemento': complementoController.text,
-      'uf': ufController.text,
-      'cidade': cidadeController.text,
+      'cep': cep_controller.text,
+      'rua': rua_controller.text,
+      'bairro': bairro_controller.text,
+      'numero': numero_controller.text,
+      'complemento': complemento_controller.text,
+      'uf': uf_controller.text,
+      'cidade': cidade_controller.text,
     };
     
     carregando.value = false;
@@ -157,7 +157,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de campo obrigatório.
-  String? validarCampoObrigatorio(String? valor) {
+  String? validar_campo_obrigatorio(String? valor) {
     if (valor == null || valor.trim().isEmpty) {
       return 'Campo obrigatório';
     }
@@ -165,7 +165,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de CPF (formato básico).
-  String? validarCpf(String? valor) {
+  String? validar_cpf(String? valor) {
     if (valor == null || valor.isEmpty) {
       return 'CPF obrigatório';
     }
@@ -181,7 +181,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de data (formato básico).
-  String? validarData(String? valor) {
+  String? validar_data(String? valor) {
     if (valor == null || valor.isEmpty) {
       return 'Data obrigatória';
     }
@@ -190,7 +190,7 @@ class EditarPerfilController extends GetxController {
       return 'Data inválida';
     }
     
-    final data = _parseData(valor);
+    final data = _parse_data(valor);
     if (data == null) {
       return 'Data inválida';
     }
@@ -204,7 +204,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de telefone (formato básico).
-  String? validarTelefone(String? valor) {
+  String? validar_telefone(String? valor) {
     if (valor == null || valor.isEmpty) {
       return 'Telefone obrigatório';
     }
@@ -220,7 +220,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de CEP (formato básico).
-  String? validarCep(String? valor) {
+  String? validar_cep(String? valor) {
     if (valor == null || valor.isEmpty) {
       return 'CEP obrigatório';
     }
@@ -236,39 +236,39 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Simula upload de documento frente.
-  Future<void> uploadDocumentoFrente() async {
-    fazendoUploadFrente.value = true;
-    progressoUploadFrente.value = 0.0;
+  Future<void> upload_documento_frente() async {
+    fazendo_upload_frente.value = true;
+    progresso_upload_frente.value = 0.0;
     
     // Simula progresso de upload
     for (var i = 0; i <= 100; i += 10) {
       await Future.delayed(const Duration(milliseconds: 100));
-      progressoUploadFrente.value = i / 100;
+      progresso_upload_frente.value = i / 100;
     }
     
     // Simula URL do documento após upload
-    documentoFrenteUrl.value = 'https://storage.mock.com/documentos/frente_${DateTime.now().millisecondsSinceEpoch}.jpg';
-    fazendoUploadFrente.value = false;
+    documento_frente_url.value = 'https://storage.mock.com/documentos/frente_${DateTime.now().millisecondsSinceEpoch}.jpg';
+    fazendo_upload_frente.value = false;
   }
   
   /// Simula upload de documento verso.
-  Future<void> uploadDocumentoVerso() async {
-    fazendoUploadVerso.value = true;
-    progressoUploadVerso.value = 0.0;
+  Future<void> upload_documento_verso() async {
+    fazendo_upload_verso.value = true;
+    progresso_upload_verso.value = 0.0;
     
     // Simula progresso de upload
     for (var i = 0; i <= 100; i += 10) {
       await Future.delayed(const Duration(milliseconds: 100));
-      progressoUploadVerso.value = i / 100;
+      progresso_upload_verso.value = i / 100;
     }
     
     // Simula URL do documento após upload
-    documentoVersoUrl.value = 'https://storage.mock.com/documentos/verso_${DateTime.now().millisecondsSinceEpoch}.jpg';
-    fazendoUploadVerso.value = false;
+    documento_verso_url.value = 'https://storage.mock.com/documentos/verso_${DateTime.now().millisecondsSinceEpoch}.jpg';
+    fazendo_upload_verso.value = false;
   }
   
   /// Salva documentos.
-  Future<void> salvarDocumentos() async {
+  Future<void> salvar_documentos() async {
     carregando.value = true;
     
     // Simula delay de salvamento
@@ -276,8 +276,8 @@ class EditarPerfilController extends GetxController {
     
     // Salva URLs dos documentos no mock do usuário
     MockData.usuario['documentos'] = {
-      'documentoFrente': documentoFrenteUrl.value,
-      'documentoVerso': documentoVersoUrl.value,
+      'documentoFrente': documento_frente_url.value,
+      'documentoVerso': documento_verso_url.value,
       'tipoDocumento': 'RG',
       'numeroDocumento': MockData.usuario['documentos']?['numeroDocumento'] ?? '',
     };

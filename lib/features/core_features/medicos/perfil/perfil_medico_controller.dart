@@ -4,56 +4,56 @@ import 'package:abely/features/core_features/agendamentos/agendar/agendar_consul
 
 /// Gerencia o estado e fluxo da tela de perfil do médico.
 class PerfilMedicoController extends GetxController {
-  final medicoId = ''.obs;
+  final medico_id = ''.obs;
   final medico = Rx<Map<String, dynamic>?>(null);
   final carregando = true.obs;
-  final isFavorito = false.obs;
+  final esta_favoritado = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    _carregarDadosMedico();
+    _carregar_dados_medico();
   }
 
   /// Carrega dados do médico por ID.
-  void _carregarDadosMedico() {
+  void _carregar_dados_medico() {
     carregando.value = true;
 
     // Obter ID do médico dos argumentos de navegação
     final args = Get.arguments;
     if (args != null) {
-      // aceita tanto String direta quanto Map com 'medicoId'
+      // aceita tanto String direta quanto Map com 'medico_id'
       if (args is String) {
-        medicoId.value = args;
-      } else if (args is Map && args.containsKey('medicoId')) {
-        medicoId.value = args['medicoId'];
+        medico_id.value = args;
+      } else if (args is Map && args.containsKey('medico_id')) {
+        medico_id.value = args['medico_id'];
       }
     }
 
     // Carregar dados do médico
-    medico.value = MockData.getMedicoById(medicoId.value);
+    medico.value = MockData.getMedicoById(medico_id.value);
 
     // Verificar se está nos favoritos
     if (medico.value != null) {
-      isFavorito.value = MockData.isMedicoFavorito(medicoId.value);
+      esta_favoritado.value = MockData.is_medico_favorito(medico_id.value);
     }
 
     carregando.value = false;
   }
 
   /// Toggle favorito do médico.
-  void toggleFavorito() {
+  void toggle_favorito() {
     if (medico.value == null) return;
-    isFavorito.value = MockData.toggleFavorito(medicoId.value);
+    esta_favoritado.value = MockData.toggle_favorito(medico_id.value);
   }
 
   /// Navega para agendamento de consulta.
-  void agendarConsulta() {
+  void agendar_consulta() {
     if (medico.value == null) return;
     
     Get.to(
       () => const AgendarConsultaView(),
-      arguments: medicoId.value,
+      arguments: medico_id.value,
     );
   }
 }
