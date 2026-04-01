@@ -80,7 +80,7 @@ class PagamentoView extends StatelessWidget {
                 imageUrl: agend['medicoFoto'],
                 name: agend['medicoNome'],
               ),
-              const SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -252,7 +252,7 @@ class PagamentoView extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
-                    const SizedBox(width: 8),
+                    AbelySpacer.horizontalSmall(),
                     AbelyIconButton(
                       icon: FluentIcons.copy_24_regular,
                       onPressed: () {
@@ -308,7 +308,7 @@ class PagamentoView extends StatelessWidget {
                 inputFormatters: [DefaultFormatters.cardExpiry],
               ),
             ),
-            const SizedBox(width: 12),
+            AbelySpacer.horizontalMedium(),
             Expanded(
               child: AbelyTextField(
                 label: 'CVV',

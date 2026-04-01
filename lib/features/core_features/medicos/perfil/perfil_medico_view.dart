@@ -124,7 +124,7 @@ class PerfilMedicoView extends StatelessWidget {
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      const SizedBox(width: 12),
+                      AbelySpacer.horizontalMedium(),
                       Expanded(
                         child: Text(
                           medico['formacao'],
@@ -150,7 +150,7 @@ class PerfilMedicoView extends StatelessWidget {
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      const SizedBox(width: 12),
+                      AbelySpacer.horizontalMedium(),
                       Text(
                         medico['experiencia'],
                         style: Get.textTheme.bodyMedium,
@@ -199,7 +199,7 @@ class PerfilMedicoView extends StatelessWidget {
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      const SizedBox(width: 12),
+                      AbelySpacer.horizontalMedium(),
                       Text(
                         MoneyFormatter.format(medico['precoConsulta']),
                         style: Get.textTheme.titleMedium?.copyWith(
@@ -227,7 +227,7 @@ class PerfilMedicoView extends StatelessWidget {
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      const SizedBox(width: 12),
+                      AbelySpacer.horizontalMedium(),
                       Expanded(
                         child: Text(
                           medico['endereco'],
@@ -253,7 +253,7 @@ class PerfilMedicoView extends StatelessWidget {
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      const SizedBox(width: 12),
+                      AbelySpacer.horizontalMedium(),
                       Text(
                         medico['telefone'],
                         style: Get.textTheme.bodyMedium,

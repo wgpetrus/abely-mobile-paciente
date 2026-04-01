@@ -1,0 +1,50 @@
+Feature: Mapa da Clínica
+
+Objetivo:
+Exibir localização da clínica em mapa interativo com informações de contato e ações rápidas.
+
+Arquitetura:
+- Model: ClinicaModel e EnderecoClinica (estrutura de dados)
+- Repository: ClinicaRepository (retorna dados reais da clínica)
+- Controller: MapaClinicaController (orquestra fluxo e ações)
+- View: MapaClinicaView (exibe mapa e informações)
+
+Fluxo principal:
+1. View instancia controller com Get.put
+2. Controller carrega dados via repository no onInit
+3. View exibe mapa interativo com flutter_map
+4. Usuário pode: abrir Google Maps, copiar endereço, ligar ou abrir WhatsApp
+
+Dependências externas:
+- flutter_map: exibição do mapa com OpenStreetMap
+- latlong2: coordenadas geográficas
+- url_launcher: abrir Google Maps, WhatsApp e fazer ligação
+- flutter/services: copiar endereço para clipboard
+
+Dados REAIS da clínica:
+- Nome: Clínica Pablo Macêdo
+- Endereço: Av. João Dias, 999 B - Centro, São Raimundo Nonato - PI, 64770-000
+- Coordenadas: -9.018127, -42.6936184
+- Telefone: (89) 98116-1817
+- WhatsApp: 5589981161817
+- Link Google Maps: https://maps.app.goo.gl/wZTJPSDEoVcFZJq69
+
+Ações implementadas:
+- abrir_google_maps: abre app Google Maps com coordenadas reais
+- copiar_endereco: copia endereço formatado para clipboard
+- ligar_clinica: inicia ligação telefônica real
+- abrir_whatsapp: abre conversa no WhatsApp real
+
+Decisões de arquitetura:
+- Repository retorna dados reais hardcoded (implementação real, não mock)
+- Model imutável com getter calculado (endereco_completo)
+- Controller trata erros e exibe snackbars via AbelySnackbar
+- View usa flutter_map com tiles do OpenStreetMap (gratuito)
+- Marcador customizado com ícone Fluent UI
+- Link direto do Google Maps para exibir página completa da clínica
+
+Restrições:
+- Requer permissões de internet para carregar tiles do mapa
+- url_launcher requer configuração no AndroidManifest.xml e Info.plist
+- Dados são reais e fixos no repository (uma única clínica)
+

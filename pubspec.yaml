@@ -26,6 +26,11 @@ dependencies:
   country_code_picker_plus: ^0.1.0+1
   flutter_svg: ^2.0.10+1
   
+  # Mapa
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  url_launcher: ^6.3.1
+  
   # AWS Amplify Auth Cognito
   amplify_flutter: ^2.0.0
   amplify_auth_cognito: ^2.0.0

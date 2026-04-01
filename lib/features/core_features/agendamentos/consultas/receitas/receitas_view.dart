@@ -120,18 +120,18 @@ class ReceitasView extends StatelessWidget {
                 size: 14,
                 color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
               ),
-              const SizedBox(width: 6),
+              AbelySpacer.horizontalSmall(),
               Text(
                 'Emissão: ${DateFormat('dd/MM/yyyy').format(data_emissao)}',
                 style: Get.textTheme.bodySmall,
               ),
-              const SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Icon(
                 FluentIcons.clock_24_regular,
                 size: 14,
                 color: Get.theme.colorScheme.onSurface.withOpacity(0.6),
               ),
-              const SizedBox(width: 6),
+              AbelySpacer.horizontalSmall(),
               Text(
                 'Validade: ${DateFormat('dd/MM/yyyy').format(validade)}',
                 style: Get.textTheme.bodySmall,
@@ -156,7 +156,7 @@ class ReceitasView extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 6),
+                AbelySpacer.small(),
                 ...medicamentos.take(3).map((med) {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 3),
@@ -167,7 +167,7 @@ class ReceitasView extends StatelessWidget {
                           size: 12,
                           color: Get.theme.colorScheme.primary,
                         ),
-                        const SizedBox(width: 6),
+                        AbelySpacer.horizontalSmall(),
                         Expanded(
                           child: Text(
                             '${med['nome']} - ${med['dosagem']}',
@@ -202,7 +202,7 @@ class ReceitasView extends StatelessWidget {
                 icon: FluentIcons.eye_24_regular,
                 onPressed: () => _mostrarDialogPDF(context, controller, receita['id']),
               ),
-              const SizedBox(width: 6),
+              AbelySpacer.horizontalSmall(),
               AbelyIconButton(
                 icon: FluentIcons.share_24_regular,
                 onPressed: () => controller.compartilhar_receita(receita['id']),

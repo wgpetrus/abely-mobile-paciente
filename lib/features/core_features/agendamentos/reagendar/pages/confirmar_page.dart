@@ -48,7 +48,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
                   onPressed: controller.pagina_anterior,
                 ),
               ),
-              SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Expanded(
                 child: Obx(() => AbelyButton.primary(
                       text: 'Confirmar',
@@ -71,7 +71,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
             imageUrl: medico['imagemUrl'],
             name: medico['nome'],
           ),
-          SizedBox(width: 12),
+          AbelySpacer.horizontalMedium(),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,14 +80,14 @@ class ReagendarConfirmarPage extends StatelessWidget {
                   medico['nome'],
                   style: Get.textTheme.titleMedium,
                 ),
-                SizedBox(height: 3),
+                AbelySpacer.small(),
                 Text(
                   medico['especialidade'],
                   style: Get.textTheme.bodyMedium?.copyWith(
                     color: Get.theme.colorScheme.secondary,
                   ),
                 ),
-                SizedBox(height: 6),
+                AbelySpacer.small(),
                 AbelyRating(
                   rating: medico['avaliacao'].toDouble(),
                   showNumber: true,
@@ -161,7 +161,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
               color: Get.theme.colorScheme.primary,
               size: 20,
             ),
-            SizedBox(width: 12),
+            AbelySpacer.horizontalMedium(),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

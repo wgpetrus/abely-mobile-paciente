@@ -150,7 +150,7 @@ class EditarPerfilView extends StatelessWidget {
                         keyboardType: TextInputType.number,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    AbelySpacer.horizontalMedium(),
                     Expanded(
                       flex: 3,
                       child: AbelyTextField(
@@ -174,7 +174,7 @@ class EditarPerfilView extends StatelessWidget {
                         isRequired: true,
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    AbelySpacer.horizontalMedium(),
                     Expanded(
                       flex: 3,
                       child: AbelyTextField(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:icons_plus/icons_plus.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Tipo de provedor de login social.
 enum SocialProvider {
@@ -85,7 +86,7 @@ class AbelySocialButton extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             _buildIcon(),
-            SizedBox(width: AppSpacing.md),
+            AbelySpacer.horizontalMedium(),
             Text(
               text,
               style: Get.textTheme.bodyLarge?.copyWith(

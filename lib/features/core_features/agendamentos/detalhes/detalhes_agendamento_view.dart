@@ -142,7 +142,7 @@ class DetalhesAgendamentoView extends StatelessWidget {
             imageUrl: medico['imagemUrl'],
             name: medico['nome'],
           ),
-          const SizedBox(width: 12),
+          AbelySpacer.horizontalMedium(),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -151,7 +151,7 @@ class DetalhesAgendamentoView extends StatelessWidget {
                   medico['nome'],
                   style: Get.textTheme.titleMedium,
                 ),
-                const SizedBox(height: 3),
+                AbelySpacer.small(),
                 Text(
                   medico['especialidade'],
                   style: Get.textTheme.bodyMedium?.copyWith(

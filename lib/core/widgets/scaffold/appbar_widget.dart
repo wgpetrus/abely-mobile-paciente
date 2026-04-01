@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Barra de navegação superior padronizada do aplicativo.
 ///
@@ -97,7 +98,7 @@ class AbelyAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: actions != null
           ? [
               ...actions!,
-              SizedBox(width: AppSpacing.sm),
+              AbelySpacer.horizontalSmall(),
             ]
           : null,
       leadingWidth: (leading != null || showBackButton) ? 56 : null,

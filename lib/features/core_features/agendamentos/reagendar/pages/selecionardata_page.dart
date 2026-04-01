@@ -75,7 +75,7 @@ class ReagendarSelecionarDataPage extends StatelessWidget {
                 imageUrl: medico['imagemUrl'],
                 name: medico['nome'],
               ),
-              SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -84,7 +84,7 @@ class ReagendarSelecionarDataPage extends StatelessWidget {
                       medico['nome'],
                       style: Get.textTheme.titleMedium,
                     ),
-                    SizedBox(height: 3),
+                    AbelySpacer.small(),
                     Text(
                       medico['especialidade'],
                       style: Get.textTheme.bodyMedium?.copyWith(
@@ -97,7 +97,7 @@ class ReagendarSelecionarDataPage extends StatelessWidget {
               _buildStatusBadge(status),
             ],
           ),
-          SizedBox(height: 12),
+          AbelySpacer.medium(),
           Row(
             children: [
               Icon(
@@ -105,18 +105,18 @@ class ReagendarSelecionarDataPage extends StatelessWidget {
                 size: 16,
                 color: Get.theme.colorScheme.primary,
               ),
-              SizedBox(width: 6),
+              AbelySpacer.horizontalSmall(),
               Text(
                 DateFormat('dd/MM/yyyy', 'pt_BR').format(data),
                 style: Get.textTheme.bodyMedium,
               ),
-              SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Icon(
                 Icons.access_time,
                 size: 16,
                 color: Get.theme.colorScheme.primary,
               ),
-              SizedBox(width: 6),
+              AbelySpacer.horizontalSmall(),
               Text(
                 horario,
                 style: Get.textTheme.bodyMedium,

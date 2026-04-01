@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Dialog padronizado do aplicativo conforme Design System.
 ///
@@ -204,7 +205,7 @@ class AbelyDialog extends StatelessWidget {
                               ),
                             ),
                             if (title != null) ...[
-                              const SizedBox(height: AppSpacing.sm),
+                              AbelySpacer.small(),
                               Text(
                                 title!,
                                 style: Get.textTheme.titleLarge?.copyWith(
@@ -236,7 +237,7 @@ class AbelyDialog extends StatelessWidget {
               ],
             ),
 
-            const SizedBox(height: AppSpacing.md),
+            AbelySpacer.medium(),
 
             // Mensagem
             RichText(
@@ -264,7 +265,7 @@ class AbelyDialog extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: AppSpacing.lg),
+            AbelySpacer.large(),
 
             // Botões de ação
             Row(
@@ -283,7 +284,7 @@ class AbelyDialog extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: AppSpacing.lg),
+                  AbelySpacer.horizontalLarge(),
                 ],
                 if (confirmText != null)
                   GestureDetector(

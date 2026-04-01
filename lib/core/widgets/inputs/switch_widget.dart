@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Switch padronizado do aplicativo.
 ///
@@ -40,7 +41,7 @@ class AbelySwitch extends StatelessWidget {
                 ),
               ),
             ),
-            SizedBox(width: AppSpacing.md),
+            AbelySpacer.horizontalMedium(),
             Switch(
               value: value,
               onChanged: onChanged,

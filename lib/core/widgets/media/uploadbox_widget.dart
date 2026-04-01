@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Caixa de upload de imagem/documento com indicador de progresso.
 ///
@@ -68,7 +69,7 @@ class AbelyUploadBox extends StatelessWidget {
               backgroundColor: Get.theme.colorScheme.primary.withValues(alpha: 0.1),
             ),
           ),
-          SizedBox(height: AppSpacing.md),
+          AbelySpacer.medium(),
           Text(
             progress != null
                 ? '${(progress! * 100).toInt()}%'
@@ -143,7 +144,7 @@ class AbelyUploadBox extends StatelessWidget {
               color: Get.theme.colorScheme.primary,
             ),
           ),
-          SizedBox(height: AppSpacing.md),
+          AbelySpacer.medium(),
           Text(
             'Toque para enviar',
             style: Get.textTheme.bodyMedium?.copyWith(

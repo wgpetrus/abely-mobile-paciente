@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// List tile padronizado do aplicativo.
 ///
@@ -32,7 +33,7 @@ class AbelyListTile extends StatelessWidget {
             children: [
               if (leading != null) ...[
                 leading!,
-                SizedBox(width: AppSpacing.md),
+                AbelySpacer.horizontalMedium(),
               ],
               Expanded(
                 child: Column(
@@ -59,7 +60,7 @@ class AbelyListTile extends StatelessWidget {
                 ),
               ),
               if (trailing != null) ...[
-                SizedBox(width: AppSpacing.md),
+                AbelySpacer.horizontalMedium(),
                 trailing!,
               ],
             ],

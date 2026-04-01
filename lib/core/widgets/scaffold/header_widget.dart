@@ -2,6 +2,7 @@ import 'package:abely/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Header transparente fixo da Home com avatar, saudação e ações.
 class AbelyHeader extends StatelessWidget {
@@ -43,9 +44,9 @@ class AbelyHeader extends StatelessWidget {
     return Row(
       children: [
         _buildAvatar(),
-        SizedBox(width: AppSpacing.md),
+        AbelySpacer.horizontalMedium(),
         Expanded(child: _buildUserInfo()),
-        SizedBox(width: AppSpacing.md),
+        AbelySpacer.horizontalMedium(),
         _buildActions(),
       ],
     );
@@ -92,7 +93,7 @@ class AbelyHeader extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        SizedBox(height: AppSpacing.sm),
+        AbelySpacer.small(),
         Row(
           children: [
             Icon(
@@ -100,7 +101,7 @@ class AbelyHeader extends StatelessWidget {
               size: 16,
               color: AppColors.neutralWhite,
             ),
-            SizedBox(width: AppSpacing.sm),
+            AbelySpacer.horizontalSmall(),
             Flexible(
               child: Text(
                 userLocation,
@@ -125,7 +126,7 @@ class AbelyHeader extends StatelessWidget {
           badgeCount: calendarBadgeCount,
           onTap: onCalendarTap,
         ),
-        SizedBox(width: AppSpacing.md),
+        AbelySpacer.horizontalMedium(),
         _buildActionButton(
           icon: FluentIcons.alert_24_regular,
           badgeCount: notificationBadgeCount,

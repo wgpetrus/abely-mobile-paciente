@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Item de lista de seleção de idioma com flag e checkmark.
 ///
@@ -71,7 +72,7 @@ class AbelyLanguageSelector extends StatelessWidget {
                 },
               ),
             ),
-            SizedBox(width: AppSpacing.md),
+            AbelySpacer.horizontalMedium(),
             // Nome do idioma
             Expanded(
               child: Row(
@@ -86,7 +87,7 @@ class AbelyLanguageSelector extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  SizedBox(width: AppSpacing.sm),
+                  AbelySpacer.horizontalSmall(),
                   Text(
                     '($nativeName)',
                     style: Get.textTheme.bodyMedium?.copyWith(
@@ -97,7 +98,7 @@ class AbelyLanguageSelector extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(width: AppSpacing.md),
+            AbelySpacer.horizontalMedium(),
             // Checkmark ou círculo vazio
             Container(
               width: 24,

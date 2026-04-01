@@ -1,20 +1,36 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:flutter_map/flutter_map.dart';
+import 'package:abely/app_theme.dart';
 import 'package:abely/core/widgets/scaffold/appbar_widget.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 import 'package:abely/core/widgets/cards/card_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/core/widgets/scaffold/loading_widget.dart';
+import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 import 'mapa_clinica_controller.dart';
 
-/// Tela de localização da clínica com mapa placeholder e informações.
+/// Tela de localização da clínica com mapa interativo.
 class MapaClinicaView extends StatelessWidget {
   const MapaClinicaView({super.key});
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(MapaClinicaController());
+
+    // listener para exibir feedback na view
+    ever(controller.mensagem_feedback, (mensagem) {
+      if (mensagem != null && controller.tipo_feedback.value != null) {
+        if (controller.tipo_feedback.value == 'sucesso') {
+          AbelySnackbar.success(mensagem);
+        } else {
+          AbelySnackbar.error(mensagem);
+        }
+        controller.mensagem_feedback.value = null;
+        controller.tipo_feedback.value = null;
+      }
+    });
 
     return Scaffold(
       appBar: AbelyAppBar.simple(
@@ -34,32 +50,47 @@ class MapaClinicaView extends StatelessWidget {
         }
 
         return SingleChildScrollView(
-          padding: EdgeInsets.all(12),
+          padding: const EdgeInsets.all(12),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Placeholder do mapa
+              // Mapa interativo
               Container(
                 height: 300,
                 width: double.infinity,
                 decoration: BoxDecoration(
-                  color: Get.theme.colorScheme.surfaceContainerHighest,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.medium),
+                  border: Border.all(
+                    color: Get.theme.colorScheme.outline.withValues(alpha: 0.2),
+                  ),
                 ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                clipBehavior: Clip.antiAlias,
+                child: FlutterMap(
+                  options: MapOptions(
+                    initialCenter: clinica.coordenadas,
+                    initialZoom: 15.0,
+                    minZoom: 10.0,
+                    maxZoom: 18.0,
+                  ),
                   children: [
-                    Icon(
-                      FluentIcons.map_24_regular,
-                      size: 48,
-                      color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.4),
+                    TileLayer(
+                      urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                      userAgentPackageName: 'health.abely.app',
+                      // cache de tiles não implementado ainda pois requer package adicional (flutter_cache_manager) e configuração de storage local - prioridade baixa para MVP
                     ),
-                    AbelySpacer.small(),
-                    Text(
-                      'Mapa será implementado em breve',
-                      style: Get.textTheme.bodyMedium?.copyWith(
-                        color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
-                      ),
+                    MarkerLayer(
+                      markers: [
+                        Marker(
+                          point: clinica.coordenadas,
+                          width: 40,
+                          height: 40,
+                          child: Icon(
+                            FluentIcons.location_24_filled,
+                            color: Get.theme.colorScheme.primary,
+                            size: 40,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -74,7 +105,7 @@ class MapaClinicaView extends StatelessWidget {
                   children: [
                     // Nome da clínica
                     Text(
-                      clinica['nome'],
+                      clinica.nome,
                       style: Get.textTheme.titleLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -91,26 +122,26 @@ class MapaClinicaView extends StatelessWidget {
                           size: 16,
                           color: Get.theme.colorScheme.primary,
                         ),
-                        SizedBox(width: 8),
+                        AbelySpacer.horizontalSmall(),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '${clinica['endereco']['rua']}, ${clinica['endereco']['numero']}',
+                                '${clinica.endereco.rua}, ${clinica.endereco.numero}',
                                 style: Get.textTheme.bodyMedium,
                               ),
-                              if (clinica['endereco']['complemento'] != null)
+                              if (clinica.endereco.complemento != null)
                                 Text(
-                                  clinica['endereco']['complemento'],
+                                  clinica.endereco.complemento!,
                                   style: Get.textTheme.bodySmall,
                                 ),
                               Text(
-                                '${clinica['endereco']['bairro']}, ${clinica['endereco']['cidade']} - ${clinica['endereco']['uf']}',
+                                '${clinica.endereco.bairro}, ${clinica.endereco.cidade} - ${clinica.endereco.uf}',
                                 style: Get.textTheme.bodyMedium,
                               ),
                               Text(
-                                'CEP: ${clinica['endereco']['cep']}',
+                                'CEP: ${clinica.endereco.cep}',
                                 style: Get.textTheme.bodySmall,
                               ),
                             ],
@@ -129,9 +160,9 @@ class MapaClinicaView extends StatelessWidget {
                           size: 16,
                           color: Get.theme.colorScheme.primary,
                         ),
-                        SizedBox(width: 8),
+                        AbelySpacer.horizontalSmall(),
                         Text(
-                          clinica['telefone'],
+                          clinica.telefone,
                           style: Get.textTheme.bodyMedium,
                         ),
                       ],
@@ -148,7 +179,7 @@ class MapaClinicaView extends StatelessWidget {
                           size: 16,
                           color: Get.theme.colorScheme.primary,
                         ),
-                        SizedBox(width: 8),
+                        AbelySpacer.horizontalSmall(),
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -159,15 +190,13 @@ class MapaClinicaView extends StatelessWidget {
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
-                              SizedBox(height: 4),
-                              ...clinica['horarioFuncionamento'].entries.map<Widget>((entry) {
-                                final dia = _formatar_dia_semana(entry.key);
-                                final horario = entry.value;
+                              AbelySpacer.small(),
+                              ...clinica.horario_funcionamento.entries.map((entry) {
                                 return Text(
-                                  '$dia: $horario',
+                                  '${entry.key}: ${entry.value}',
                                   style: Get.textTheme.bodySmall,
                                 );
-                              }).toList(),
+                              }),
                             ],
                           ),
                         ),
@@ -196,38 +225,27 @@ class MapaClinicaView extends StatelessWidget {
 
               AbelySpacer.medium(),
 
-              AbelyButton.text(
-                text: 'Ligar para a Clínica',
-                onPressed: controller.ligar_clinica,
+              Row(
+                children: [
+                  Expanded(
+                    child: AbelyButton.text(
+                      text: 'Ligar',
+                      onPressed: controller.ligar_clinica,
+                    ),
+                  ),
+                  AbelySpacer.horizontalMedium(),
+                  Expanded(
+                    child: AbelyButton.text(
+                      text: 'WhatsApp',
+                      onPressed: controller.abrir_whatsapp,
+                    ),
+                  ),
+                ],
               ),
-
-              AbelySpacer.large(),
             ],
           ),
         );
       }),
     );
-  }
-
-  /// Formata o nome do dia da semana para exibição.
-  String _formatar_dia_semana(String dia) {
-    switch (dia) {
-      case 'segunda':
-        return 'Segunda-feira';
-      case 'terca':
-        return 'Terça-feira';
-      case 'quarta':
-        return 'Quarta-feira';
-      case 'quinta':
-        return 'Quinta-feira';
-      case 'sexta':
-        return 'Sexta-feira';
-      case 'sabado':
-        return 'Sábado';
-      case 'domingo':
-        return 'Domingo';
-      default:
-        return dia;
-    }
   }
 }

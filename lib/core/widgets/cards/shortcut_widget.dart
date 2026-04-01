@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Card de atalho para ações rápidas.
 ///
@@ -54,7 +55,7 @@ class AbelyShortcutCard extends StatelessWidget {
                   color: Get.theme.colorScheme.primary,
                 ),
               ),
-              SizedBox(height: AppSpacing.md),
+              AbelySpacer.medium(),
               Text(
                 label,
                 style: Get.textTheme.bodyMedium?.copyWith(

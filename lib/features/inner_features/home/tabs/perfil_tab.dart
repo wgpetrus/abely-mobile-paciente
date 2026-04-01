@@ -140,7 +140,7 @@ class PerfilTab extends StatelessWidget {
                       FluentIcons.weather_moon_24_regular,
                       color: Get.theme.colorScheme.onSurface,
                     ),
-                    const SizedBox(width: 12),
+                    AbelySpacer.horizontalMedium(),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

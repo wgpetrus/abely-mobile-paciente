@@ -12,6 +12,7 @@ import 'package:abely/core/widgets/linktext_widget.dart';
 import 'package:abely/core/widgets/dialogs/bottomsheet_widget.dart';
 import 'package:abely/core/helpers/validations_helper.dart';
 import 'login_controller.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Tela de login/signup do aplicativo.
 ///
@@ -74,7 +75,7 @@ class LoginView extends StatelessWidget {
             SliverToBoxAdapter(
               child: Column(
                 children: [
-                  SizedBox(height: AppSpacing.lg),
+                  AbelySpacer.large(),
                   
                   // switch mode (fixo, não colapsa)
                   Padding(
@@ -86,7 +87,7 @@ class LoginView extends StatelessWidget {
                     )),
                   ),
                   
-                  SizedBox(height: AppSpacing.lg),
+                  AbelySpacer.large(),
                   
                   // formulário
                   Padding(
@@ -120,7 +121,7 @@ class LoginView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         
-        SizedBox(height: AppSpacing.sm),
+        AbelySpacer.small(),
         
         Text(
           'Leve sua saúde a outro nível - Faça login para continuar',
@@ -130,7 +131,7 @@ class LoginView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         
-        SizedBox(height: AppSpacing.xl),
+        AbelySpacer.xlarge(),
         
         AbelyTextField.email(
           label: 'Email',
@@ -139,7 +140,7 @@ class LoginView extends StatelessWidget {
           validator: ValidationsHelper.email,
         ),
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         AbelyButton.primary(
           text: 'Enviar código de login',
@@ -147,7 +148,7 @@ class LoginView extends StatelessWidget {
           fullWidth: true,
         ),
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         Row(
           children: [
@@ -165,19 +166,19 @@ class LoginView extends StatelessWidget {
           ],
         ),
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         AbelySocialButton.google(
           onPressed: () => controller.login_com_google(),
         ),
         
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         
         AbelySocialButton.apple(
           onPressed: () => controller.login_com_apple(),
         ),
         
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         
         AbelySocialButton.instagram(
           onPressed: () => controller.login_com_instagram(),
@@ -185,7 +186,7 @@ class LoginView extends StatelessWidget {
         
         // Botão de modo desenvolvedor (apenas se DEV_MODE=true)
         if (controller.modo_desenvolvimento) ...[
-          SizedBox(height: AppSpacing.lg),
+          AbelySpacer.large(),
           
           AbelyButton.secondary(
             text: '🚀 Entrar como Desenvolvedor',
@@ -194,7 +195,7 @@ class LoginView extends StatelessWidget {
           ),
         ],
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -228,7 +229,7 @@ class LoginView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         
-        SizedBox(height: AppSpacing.sm),
+        AbelySpacer.small(),
         
         Text(
           'Crie sua conta para ter acesso a todos os benefícios de fazer parte do Abely',
@@ -238,7 +239,7 @@ class LoginView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         
-        SizedBox(height: AppSpacing.xl),
+        AbelySpacer.xlarge(),
         
         AbelyTextField(
           label: 'Nome completo',
@@ -247,7 +248,7 @@ class LoginView extends StatelessWidget {
           validator: ValidationsHelper.required('Nome completo é obrigatório'),
         ),
         
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         
         AbelyTextField.email(
           label: 'Endereço de email',
@@ -256,7 +257,7 @@ class LoginView extends StatelessWidget {
           validator: ValidationsHelper.email,
         ),
         
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         
         AbelyTextField.phone(
           label: 'Número de telefone',
@@ -265,7 +266,7 @@ class LoginView extends StatelessWidget {
           validator: ValidationsHelper.required('Telefone é obrigatório'),
         ),
         
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         
         Builder(
           builder: (context) => GestureDetector(
@@ -281,7 +282,7 @@ class LoginView extends StatelessWidget {
           ),
         ),
         
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         
         AbelyTextField(
           label: 'Endereço',
@@ -290,7 +291,7 @@ class LoginView extends StatelessWidget {
           validator: ValidationsHelper.required('Endereço é obrigatório'),
         ),
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         AbelyButton.primary(
           text: 'Cadastrar-se',
@@ -298,7 +299,7 @@ class LoginView extends StatelessWidget {
           fullWidth: true,
         ),
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         Row(
           children: [
@@ -316,25 +317,25 @@ class LoginView extends StatelessWidget {
           ],
         ),
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         AbelySocialButton.google(
           onPressed: () => controller.login_com_google(),
         ),
         
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         
         AbelySocialButton.apple(
           onPressed: () => controller.login_com_apple(),
         ),
         
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         
         AbelySocialButton.instagram(
           onPressed: () => controller.login_com_instagram(),
         ),
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -383,7 +384,7 @@ class LoginView extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: AppSpacing.md),
+          AbelySpacer.medium(),
           AbelyButton.primary(
             text: 'Confirmar',
             onPressed: () {

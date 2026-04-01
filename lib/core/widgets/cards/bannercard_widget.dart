@@ -2,6 +2,7 @@ import 'package:abely/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Card de banner promocional com gradiente.
 ///
@@ -149,7 +150,7 @@ class AbelyBannerCard extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                 ),
               ),
-              SizedBox(height: AppSpacing.sm),
+              AbelySpacer.small(),
               SizedBox(
                 width: double.infinity,
                 child: Text(
@@ -189,7 +190,7 @@ class AbelyBannerCard extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           ),
-          SizedBox(width: AppSpacing.sm),
+          AbelySpacer.horizontalSmall(),
           Icon(
             FluentIcons.arrow_up_right_24_regular,
             size: 20,

@@ -43,7 +43,7 @@ class ConfirmarPage extends StatelessWidget {
                   onPressed: controller.pagina_anterior,
                 ),
               ),
-              SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Expanded(
                 child: Obx(() => AbelyButton.primary(
                       text: controller.agendamento_id.value.isNotEmpty

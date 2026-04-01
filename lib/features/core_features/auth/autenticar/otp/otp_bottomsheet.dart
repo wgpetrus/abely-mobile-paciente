@@ -4,6 +4,7 @@ import 'package:pinput/pinput.dart';
 import 'package:abely/app_theme.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/features/core_features/auth/autenticar/otp/otp_controller.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Bottom Sheet de verificação OTP para teste de UI
 class OtpBottomSheet {
@@ -49,7 +50,7 @@ class OtpBottomSheet {
               ),
             ),
             
-            SizedBox(height: AppSpacing.lg),
+            AbelySpacer.large(),
             
             Text(
               'Preencha o código',
@@ -59,7 +60,7 @@ class OtpBottomSheet {
               textAlign: TextAlign.center,
             ),
             
-            SizedBox(height: AppSpacing.sm),
+            AbelySpacer.small(),
             
             RichText(
               textAlign: TextAlign.center,
@@ -80,11 +81,11 @@ class OtpBottomSheet {
               ),
             ),
             
-            SizedBox(height: AppSpacing.xl),
+            AbelySpacer.xlarge(),
             
             _buildPinput(controller),
             
-            SizedBox(height: AppSpacing.lg),
+            AbelySpacer.large(),
             
             Center(
               child: Obx(
@@ -110,7 +111,7 @@ class OtpBottomSheet {
               ),
             ),
             
-            SizedBox(height: AppSpacing.xl),
+            AbelySpacer.xlarge(),
             
             Obx(
               () => AbelyButton.primary(
@@ -123,7 +124,7 @@ class OtpBottomSheet {
               ),
             ),
             
-            SizedBox(height: AppSpacing.md),
+            AbelySpacer.medium(),
           ],
         ),
       ),

@@ -53,7 +53,7 @@ class ReagendarSelecionarHoraPage extends StatelessWidget {
                   onPressed: controller.pagina_anterior,
                 ),
               ),
-              SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Expanded(
                 child: Obx(() => AbelyButton.primary(
                       text: 'Continuar',

@@ -45,5 +45,19 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	
+	<!-- Permissões para url_launcher -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<!-- Google Maps -->
+		<string>comgooglemaps</string>
+		<string>googlemaps</string>
+		<string>https</string>
+		<string>http</string>
+		<!-- WhatsApp -->
+		<string>whatsapp</string>
+		<!-- Ligação telefônica -->
+		<string>tel</string>
+	</array>
 </dict>
 </plist>

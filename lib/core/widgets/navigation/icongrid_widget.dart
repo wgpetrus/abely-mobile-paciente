@@ -2,6 +2,7 @@ import 'package:abely/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Item do grid de ícones.
 class IconGridItem {
@@ -70,7 +71,7 @@ class AbelyIconGrid extends StatelessWidget {
         clipBehavior: Clip.none,
         itemCount: items.length,
         separatorBuilder: (context, index) =>
-            SizedBox(width: AppSpacing.lg),
+            AbelySpacer.horizontalLarge(),
         itemBuilder: (context, index) {
           final item = items[index];
           final isSelected = isFilterMode && selectedIndex == index;
@@ -128,7 +129,7 @@ class AbelyIconGrid extends StatelessWidget {
                     : Get.theme.colorScheme.primary,
               ),
             ),
-            SizedBox(height: AppSpacing.sm),
+            AbelySpacer.small(),
             Text(
               item.label,
               style: Get.textTheme.bodyMedium?.copyWith(

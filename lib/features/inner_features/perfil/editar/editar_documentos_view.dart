@@ -89,7 +89,7 @@ class EditarDocumentosView extends StatelessWidget {
                       size: 20,
                       color: Get.theme.colorScheme.primary,
                     ),
-                    const SizedBox(width: 12),
+                    AbelySpacer.horizontalMedium(),
                     Expanded(
                       child: Text(
                         'Mantenha seus documentos atualizados para facilitar o atendimento',

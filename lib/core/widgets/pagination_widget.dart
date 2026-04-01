@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Widget de paginação padronizado com indicadores de página.
 ///
@@ -44,7 +45,7 @@ class AbelyPagination extends StatelessWidget {
                 color: canGoPrevious ? textColor : disabledColor,
                 size: 24,
               ),
-              SizedBox(width: AppSpacing.xs),
+              AbelySpacer.horizontalSmall(),
               Text(
                 'Back',
                 style: Get.textTheme.bodyLarge?.copyWith(
@@ -56,7 +57,7 @@ class AbelyPagination extends StatelessWidget {
           ),
         ),
 
-        SizedBox(width: AppSpacing.lg),
+        AbelySpacer.horizontalLarge(),
 
         // Indicadores de página (dots)
         Row(
@@ -80,7 +81,7 @@ class AbelyPagination extends StatelessWidget {
           ),
         ),
 
-        SizedBox(width: AppSpacing.lg),
+        AbelySpacer.horizontalLarge(),
 
         // Botão Next
         GestureDetector(
@@ -95,7 +96,7 @@ class AbelyPagination extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
               ),
-              SizedBox(width: AppSpacing.xs),
+              AbelySpacer.horizontalSmall(),
               Icon(
                 FluentIcons.chevron_right_24_regular,
                 color: canGoNext ? textColor : disabledColor,

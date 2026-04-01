@@ -3,6 +3,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Serviço centralizado para exibição de snackbars no aplicativo.
 ///
@@ -128,7 +129,7 @@ class SnackbarService {
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: AppSpacing.xs),
+              AbelySpacer.small(),
               Text(
                 message,
                 style: Get.textTheme.bodyMedium?.copyWith(
@@ -138,7 +139,7 @@ class SnackbarService {
             ],
           ),
         ),
-        const SizedBox(width: AppSpacing.sm),
+        AbelySpacer.horizontalSmall(),
         GestureDetector(
           onTap: () => Get.closeCurrentSnackbar(),
           child: Icon(
@@ -171,14 +172,14 @@ class SnackbarService {
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: AppSpacing.xs),
+              AbelySpacer.small(),
               Text(
                 message,
                 style: Get.textTheme.bodyMedium?.copyWith(
                   color: Colors.white,
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
+              AbelySpacer.small(),
               Row(
                 children: [
                   GestureDetector(
@@ -194,7 +195,7 @@ class SnackbarService {
                       ),
                     ),
                   ),
-                  const SizedBox(width: AppSpacing.md),
+                  AbelySpacer.horizontalMedium(),
                   GestureDetector(
                     onTap: () {
                       Get.closeCurrentSnackbar();
@@ -225,7 +226,7 @@ class SnackbarService {
             ],
           ),
         ),
-        const SizedBox(width: AppSpacing.sm),
+        AbelySpacer.horizontalSmall(),
         GestureDetector(
           onTap: () => Get.closeCurrentSnackbar(),
           child: Icon(

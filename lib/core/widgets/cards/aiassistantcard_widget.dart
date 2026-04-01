@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Card do assistente de IA com efeito de empilhamento.
 ///
@@ -35,7 +36,7 @@ class AbelyAIAssistantCard extends StatelessWidget {
         children: [
           // Cards empilhados
           _buildStackedCards(),
-          SizedBox(height: AppSpacing.md),
+          AbelySpacer.medium(),
           
           // Botão "Enviar nova mensagem"
           _buildSendButton(),
@@ -124,14 +125,14 @@ class AbelyAIAssistantCard extends StatelessWidget {
                     _buildHeader(),
                     const Spacer(),
                     _buildQuestion(),
-                    SizedBox(height: AppSpacing.md),
+                    AbelySpacer.medium(),
                     Divider(
                       color: Get.isDarkMode 
                           ? AppColors.neutralWhite.withOpacity(0.1)
                           : AppColors.borderLine,
                       height: 1,
                     ),
-                    SizedBox(height: AppSpacing.md),
+                    AbelySpacer.medium(),
                     _buildFooter(),
                   ],
                 ),
@@ -214,7 +215,7 @@ class AbelyAIAssistantCard extends StatelessWidget {
                 )
               : null,
         ),
-        SizedBox(width: AppSpacing.md),
+        AbelySpacer.horizontalMedium(),
         
         // Contador de mensagens
         Expanded(

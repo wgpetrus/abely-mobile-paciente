@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Radio button padronizado do aplicativo.
 ///
@@ -51,7 +52,7 @@ class AbelyRadio<T> extends StatelessWidget {
               activeColor: Get.theme.colorScheme.primary,
               materialTapTargetSize: MaterialTapTargetSize.padded,
             ),
-            SizedBox(width: AppSpacing.sm),
+            AbelySpacer.horizontalSmall(),
             Expanded(
               child: Text(
                 label,

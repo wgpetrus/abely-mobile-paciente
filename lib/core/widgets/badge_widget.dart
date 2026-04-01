@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Badge de status padronizado.
 ///
@@ -98,7 +99,7 @@ class AbelyBadge extends StatelessWidget {
               size: 16,
               color: textColor,
             ),
-            SizedBox(width: AppSpacing.sm),
+            AbelySpacer.horizontalSmall(),
           ],
           Text(
             text,

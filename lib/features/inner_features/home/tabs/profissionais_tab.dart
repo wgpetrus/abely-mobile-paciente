@@ -50,7 +50,7 @@ class ProfissionaisTab extends StatelessWidget {
                       onSubmit: (_) => controller.navegar_para_busca_avancada(),
                     ),
                   ),
-                  const SizedBox(width: 12),
+                  AbelySpacer.horizontalMedium(),
                   AbelyIconButton(
                     icon: FluentIcons.options_24_regular,
                     onPressed: () => _abrir_filtros(context, controller),

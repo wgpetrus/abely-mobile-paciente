@@ -97,7 +97,7 @@ class DetalhesConsultaView extends StatelessWidget {
                             size: 20,
                             color: Get.theme.colorScheme.primary,
                           ),
-                          const SizedBox(width: 12),
+                          AbelySpacer.horizontalMedium(),
                           Expanded(
                             child: Text(
                               agendamento['prescricao'],
@@ -129,7 +129,7 @@ class DetalhesConsultaView extends StatelessWidget {
                         size: 20,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      const SizedBox(width: 12),
+                      AbelySpacer.horizontalMedium(),
                       Text(
                         DateFormat('dd/MM/yyyy', 'pt_BR')
                             .format(agendamento['proximaConsulta']),
@@ -192,7 +192,7 @@ class DetalhesConsultaView extends StatelessWidget {
             imageUrl: medico['imagemUrl'],
             name: medico['nome'],
           ),
-          const SizedBox(width: 12),
+          AbelySpacer.horizontalMedium(),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -201,7 +201,7 @@ class DetalhesConsultaView extends StatelessWidget {
                   medico['nome'],
                   style: Get.textTheme.titleMedium,
                 ),
-                const SizedBox(height: 3),
+                AbelySpacer.small(),
                 Text(
                   medico['especialidade'],
                   style: Get.textTheme.bodyMedium?.copyWith(

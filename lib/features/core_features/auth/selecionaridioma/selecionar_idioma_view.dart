@@ -4,6 +4,7 @@ import 'package:abely/app_theme.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/core/widgets/lists/languageselector_widget.dart';
 import 'selecionar_idioma_controller.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Tela de seleção de idioma (primeira vez no app).
 ///
@@ -23,7 +24,7 @@ class SelectLanguageView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              SizedBox(height: AppSpacing.xl),
+              AbelySpacer.xlarge(),
               
               // título
               Text(
@@ -35,7 +36,7 @@ class SelectLanguageView extends StatelessWidget {
                 ),
               ),
               
-              SizedBox(height: AppSpacing.sm),
+              AbelySpacer.small(),
               
               // subtítulo
               Text(
@@ -46,7 +47,7 @@ class SelectLanguageView extends StatelessWidget {
                 ),
               ),
               
-              SizedBox(height: AppSpacing.xl),
+              AbelySpacer.xlarge(),
               
               // lista de idiomas
               Obx(() => Column(

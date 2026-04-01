@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:syncfusion_flutter_sliders/sliders.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Slider de range padronizado para seleção de faixa de valores.
 /// 
@@ -56,7 +57,7 @@ class AbelyRangeSlider extends StatelessWidget {
               ],
             ),
           ),
-        if (showLabels) SizedBox(height: AppSpacing.sm),
+        if (showLabels) AbelySpacer.small(),
         SfRangeSlider(
           min: min,
           max: max,

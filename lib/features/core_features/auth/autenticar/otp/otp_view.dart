@@ -6,6 +6,7 @@ import 'package:abely/app_theme.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/core/widgets/navigation/switchmode_widget.dart';
 import 'package:abely/features/core_features/auth/autenticar/otp/otp_controller.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Tela de verificação OTP
 class OtpView extends StatelessWidget {
@@ -26,7 +27,7 @@ class OtpView extends StatelessWidget {
           // header com logo
           _buildHeader(),
           
-          SizedBox(height: AppSpacing.lg),
+          AbelySpacer.large(),
           
           // switch mode
           Padding(
@@ -38,7 +39,7 @@ class OtpView extends StatelessWidget {
             )),
           ),
           
-          SizedBox(height: AppSpacing.lg),
+          AbelySpacer.large(),
           
           // conteúdo scrollável
           Expanded(
@@ -96,7 +97,7 @@ class OtpView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         
-        SizedBox(height: AppSpacing.sm),
+        AbelySpacer.small(),
         
         // subtítulo
         Text(
@@ -107,7 +108,7 @@ class OtpView extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         
-        SizedBox(height: AppSpacing.xl),
+        AbelySpacer.xlarge(),
         
         // label "Código *" com asterisco vermelho
         RichText(
@@ -129,12 +130,12 @@ class OtpView extends StatelessWidget {
           ),
         ),
         
-        SizedBox(height: AppSpacing.sm),
+        AbelySpacer.small(),
         
         // campo Pinput (5 dígitos)
         _buildPinput(controller),
         
-        SizedBox(height: AppSpacing.xl),
+        AbelySpacer.xlarge(),
         
         // botão "Entrar" ou "Cadastrar-se"
         Obx(
@@ -145,7 +146,7 @@ class OtpView extends StatelessWidget {
           ),
         ),
         
-        SizedBox(height: AppSpacing.lg),
+        AbelySpacer.large(),
         
         // link de reenvio com contador
         Center(

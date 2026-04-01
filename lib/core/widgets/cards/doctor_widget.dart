@@ -4,6 +4,7 @@ import 'package:abely/app_theme.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import '../media/avatar_widget.dart';
 import '../rating_widget.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Card de médico para exibição em grid.
 ///
@@ -93,7 +94,7 @@ class AbelyDoctorCard extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: AppSpacing.md),
+              AbelySpacer.medium(),
               Text(
                 name,
                 style: Get.textTheme.titleMedium?.copyWith(
@@ -115,7 +116,7 @@ class AbelyDoctorCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
-              SizedBox(height: AppSpacing.sm),
+              AbelySpacer.small(),
               AbelyRating(
                 rating: rating,
                 size: 14,

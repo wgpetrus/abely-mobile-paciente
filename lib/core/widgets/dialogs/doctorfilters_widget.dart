@@ -8,6 +8,7 @@ import 'package:abely/core/widgets/inputs/dropdown_widget.dart';
 import 'package:abely/core/widgets/inputs/rangeslider_widget.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Bottom sheet de filtros avançados para busca de médicos.
 ///
@@ -58,7 +59,7 @@ class AbelyDoctorFilters {
           children: [
             // Especialidade
             AbelyTitle(text: 'Especialidade'),
-            SizedBox(height: AppSpacing.md),
+            AbelySpacer.medium(),
             Obx(() => Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -89,7 +90,7 @@ class AbelyDoctorFilters {
 
             // Avaliação mínima
             AbelyTitle(text: 'Avaliação mínima'),
-            SizedBox(height: AppSpacing.md),
+            AbelySpacer.medium(),
             Obx(() => Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -116,7 +117,7 @@ class AbelyDoctorFilters {
 
             // Faixa de preço
             AbelyTitle(text: 'Faixa de preço'),
-            SizedBox(height: AppSpacing.md),
+            AbelySpacer.medium(),
             Obx(() => AbelyRangeSlider(
                   min: 0,
                   max: 1000,
@@ -138,7 +139,7 @@ class AbelyDoctorFilters {
 
             // Disponibilidade
             AbelyTitle(text: 'Disponibilidade'),
-            SizedBox(height: AppSpacing.md),
+            AbelySpacer.medium(),
 
             // Dia da semana
             Obx(() => AbelyDropdown<String>(
@@ -163,7 +164,7 @@ class AbelyDoctorFilters {
                   onChanged: controller.selecionar_dia_semana,
                 )),
 
-            SizedBox(height: AppSpacing.md),
+            AbelySpacer.medium(),
 
             // Período
             Obx(() => AbelyDropdown<String>(
@@ -194,7 +195,7 @@ class AbelyDoctorFilters {
               fullWidth: true,
             ),
 
-            SizedBox(height: AppSpacing.md),
+            AbelySpacer.medium(),
 
             AbelyButton.text(
               text: 'Limpar Filtros',

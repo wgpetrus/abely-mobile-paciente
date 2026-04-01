@@ -2,6 +2,7 @@ import 'package:abely/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Card horizontal genérico para agendamentos e médicos.
 ///
@@ -123,7 +124,7 @@ class AbelyHorizontalCard extends StatelessWidget {
               Row(
                 children: [
                   _buildDoctorImage(),
-                  SizedBox(width: AppSpacing.sm),
+                  AbelySpacer.horizontalSmall(),
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
@@ -132,9 +133,9 @@ class AbelyHorizontalCard extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           _buildDoctorInfo(),
-                          SizedBox(height: AppSpacing.md),
+                          AbelySpacer.medium(),
                           _buildDivider(),
-                          SizedBox(height: AppSpacing.md),
+                          AbelySpacer.medium(),
                           _buildDateTime(),
                         ],
                       ),
@@ -194,7 +195,7 @@ class AbelyHorizontalCard extends StatelessWidget {
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
-        SizedBox(height: AppSpacing.xs),
+        AbelySpacer.small(),
         Text(
           secondaryInfo != null 
               ? '$specialty • $secondaryInfo' 
@@ -232,7 +233,7 @@ class AbelyHorizontalCard extends StatelessWidget {
             size: 16,
             color: Get.theme.colorScheme.primary,
           ),
-          SizedBox(width: AppSpacing.xs),
+          AbelySpacer.horizontalSmall(),
         ],
         Expanded(
           child: Text(
@@ -248,7 +249,7 @@ class AbelyHorizontalCard extends StatelessWidget {
         ),
         // Badge de horário para agendamentos
         if (bottomRightBadge != null) ...[
-          SizedBox(width: AppSpacing.md),
+          AbelySpacer.horizontalMedium(),
           Container(
             padding: EdgeInsets.symmetric(
               horizontal: AppSpacing.sm,

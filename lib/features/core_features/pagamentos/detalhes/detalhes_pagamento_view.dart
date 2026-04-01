@@ -144,7 +144,7 @@ class DetalhesPagamentoView extends StatelessWidget {
               ),
             ),
             
-            const SizedBox(height: 4),
+            AbelySpacer.small(),
             
             // Valor em destaque
             Text(
@@ -184,7 +184,7 @@ class DetalhesPagamentoView extends StatelessWidget {
                 imageUrl: medico['imagemUrl'] as String?,
                 name: medico['nome'] as String,
               ),
-              const SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -202,7 +202,7 @@ class DetalhesPagamentoView extends StatelessWidget {
                       ),
                     ),
                     if (agendamento != null) ...[
-                      const SizedBox(height: 4),
+                      AbelySpacer.small(),
                       Text(
                         '${_formatDate(agendamento['data'] as DateTime)} às ${agendamento['horario']}',
                         style: Get.textTheme.bodySmall,

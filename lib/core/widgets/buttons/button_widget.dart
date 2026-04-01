@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Botão padronizado do aplicativo.
 ///
@@ -177,7 +178,7 @@ class AbelyButton extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(icon, size: 20),
-          SizedBox(width: AppSpacing.sm),
+          AbelySpacer.horizontalSmall(),
           Text(
             text!,
             style: const TextStyle(

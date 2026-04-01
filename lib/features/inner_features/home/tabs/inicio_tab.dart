@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Aba Início da tela principal.
 class InicioTab extends StatelessWidget {
@@ -84,7 +85,7 @@ class InicioTab extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(height: AppSpacing.lg),
+                      AbelySpacer.large(),
                       
                       // SearchBar
                       Padding(
@@ -95,7 +96,7 @@ class InicioTab extends StatelessWidget {
                           onSubmit: (value) => controller.realizar_busca(value),
                         ),
                       ),
-                      SizedBox(height: AppSpacing.md),
+                      AbelySpacer.medium(),
                       
                       // Acesso rápido
                       Padding(
@@ -109,7 +110,7 @@ class InicioTab extends StatelessWidget {
                           ),
                         ),
                       ),
-                      SizedBox(height: AppSpacing.md),
+                      AbelySpacer.medium(),
                       AbelyIconGrid.navigation(
                         items: [
                           IconGridItem(
@@ -187,7 +188,7 @@ class InicioTab extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(height: AppSpacing.md),
+                      AbelySpacer.medium(),
                       SizedBox(
                         height: 150,
                         child: ListView.separated(
@@ -196,7 +197,7 @@ class InicioTab extends StatelessWidget {
                           clipBehavior: Clip.none,
                           itemCount: 5,
                           separatorBuilder: (context, index) =>
-                              SizedBox(width: AppSpacing.md),
+                              AbelySpacer.horizontalMedium(),
                           itemBuilder: (context, index) {
                             // Lista de imagens mock variadas
                             final mock_images = [
@@ -220,7 +221,7 @@ class InicioTab extends StatelessWidget {
                           },
                         ),
                       ),
-                      SizedBox(height: AppSpacing.lg),
+                      AbelySpacer.large(),
                       
                       // Banner promocional
                       AbelyBannerCard(
@@ -229,7 +230,7 @@ class InicioTab extends StatelessWidget {
                         buttonText: 'Ver tratamentos',
                         onTap: () => controller.navegar_para_tratamentos(),
                       ),
-                      SizedBox(height: AppSpacing.lg),
+                      AbelySpacer.large(),
                       
                       // Assistente de IA
                       Padding(
@@ -257,7 +258,7 @@ class InicioTab extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(height: AppSpacing.md),
+                      AbelySpacer.medium(),
                       AbelyAIAssistantCard(
                         date: DateTime(2026, 3, 15),
                         category: 'Saúde',
@@ -266,7 +267,7 @@ class InicioTab extends StatelessWidget {
                         onTap: () => controller.navegar_para_assistente_ia(),
                         onSendMessage: () => controller.enviar_nova_mensagem(),
                       ),
-                      SizedBox(height: AppSpacing.lg),
+                      AbelySpacer.large(),
                       
                       // Médicos disponíveis
                       Padding(
@@ -294,7 +295,7 @@ class InicioTab extends StatelessWidget {
                           ],
                         ),
                       ),
-                      SizedBox(height: AppSpacing.md),
+                      AbelySpacer.medium(),
                       Obx(
                         () => AbelyIconGrid.filter(
                           items: [
@@ -335,7 +336,7 @@ class InicioTab extends StatelessWidget {
                           onSelected: (index) => controller.filtrar_por_especialidade(index),
                         ),
                       ),
-                      SizedBox(height: AppSpacing.lg),
+                      AbelySpacer.large(),
                       
                       // TODO: Conectar lista de médicos com filtro de especialidades acima
                       // Quando especialidade for selecionada, filtrar médicos por especialidade
@@ -345,7 +346,7 @@ class InicioTab extends StatelessWidget {
                         padding: EdgeInsets.symmetric(horizontal: AppSpacing.md),
                         itemCount: 5,
                         separatorBuilder: (context, index) =>
-                            SizedBox(height: AppSpacing.md),
+                            AbelySpacer.medium(),
                         itemBuilder: (context, index) {
                           // Lista de imagens mock variadas para médicos
                           final mock_doctor_images = [
@@ -367,7 +368,7 @@ class InicioTab extends StatelessWidget {
                           );
                         },
                       ),
-                      SizedBox(height: AppSpacing.lg),
+                      AbelySpacer.large(),
                     ],
                   ),
                 ),

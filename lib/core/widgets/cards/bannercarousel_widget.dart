@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'banner_widget.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Carrossel de banners com auto-play e indicador de página.
 ///
@@ -110,7 +111,7 @@ class _AbelyBannerCarouselState extends State<AbelyBannerCarousel> {
             },
           ),
         ),
-        SizedBox(height: AppSpacing.md),
+        AbelySpacer.medium(),
         _buildIndicator(),
       ],
     );

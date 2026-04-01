@@ -12,6 +12,7 @@ import 'package:abely/core/widgets/dialogs/doctorfilters_widget.dart';
 import 'package:abely/core/mocks/mock_data.dart';
 import 'package:abely/features/core_features/medicos/busca/buscar_medicos_controller.dart';
 import 'package:abely/features/core_features/medicos/perfil/perfil_medico_view.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Tela de busca de médicos com filtro em tempo real.
 class BuscarMedicosView extends StatelessWidget {
@@ -40,7 +41,7 @@ class BuscarMedicosView extends StatelessWidget {
                     onChanged: controller.buscar_medicos,
                   ),
                 ),
-                const SizedBox(width: 6),
+                AbelySpacer.horizontalSmall(),
                 AbelyIconButton(
                   icon: FluentIcons.options_24_regular,
                   onPressed: () => _abrir_filtros(context),

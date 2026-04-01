@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import 'package:abely/app_theme.dart';
 import '../media/avatar_widget.dart';
 import '../badge_widget.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Card de agendamento.
 ///
@@ -88,7 +89,7 @@ class AbelyAppointmentCard extends StatelessWidget {
                     imageUrl: doctorImageUrl,
                     name: doctorName,
                   ),
-                  SizedBox(width: AppSpacing.md),
+                  AbelySpacer.horizontalMedium(),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,11 +117,11 @@ class AbelyAppointmentCard extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(width: AppSpacing.sm),
+                  AbelySpacer.horizontalSmall(),
                   _getStatusBadge(),
                 ],
               ),
-              SizedBox(height: AppSpacing.md),
+              AbelySpacer.medium(),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
                 decoration: BoxDecoration(
@@ -135,7 +136,7 @@ class AbelyAppointmentCard extends StatelessWidget {
                       size: 18,
                       color: Get.theme.colorScheme.primary,
                     ),
-                    SizedBox(width: AppSpacing.sm),
+                    AbelySpacer.horizontalSmall(),
                     Text(
                       dateFormatter.format(date),
                       style: Get.textTheme.bodyMedium?.copyWith(
@@ -143,13 +144,13 @@ class AbelyAppointmentCard extends StatelessWidget {
                         fontSize: 14,
                       ),
                     ),
-                    SizedBox(width: AppSpacing.md),
+                    AbelySpacer.horizontalMedium(),
                     Icon(
                       Icons.access_time_rounded,
                       size: 18,
                       color: Get.theme.colorScheme.primary,
                     ),
-                    SizedBox(width: AppSpacing.sm),
+                    AbelySpacer.horizontalSmall(),
                     Text(
                       time,
                       style: Get.textTheme.bodyMedium?.copyWith(
@@ -162,7 +163,7 @@ class AbelyAppointmentCard extends StatelessWidget {
               ),
               if (status.toLowerCase() == 'agendado' &&
                   (onCancelTap != null || onRescheduleTap != null)) ...[
-                SizedBox(height: AppSpacing.md),
+                AbelySpacer.medium(),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [

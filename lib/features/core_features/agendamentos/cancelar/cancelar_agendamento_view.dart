@@ -49,7 +49,7 @@ class CancelarAgendamentoView extends StatelessWidget {
                       color: Get.theme.colorScheme.primary,
                       size: 24,
                     ),
-                    SizedBox(width: 12),
+                    AbelySpacer.horizontalMedium(),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -61,7 +61,7 @@ class CancelarAgendamentoView extends StatelessWidget {
                               color: Get.theme.colorScheme.primary,
                             ),
                           ),
-                          SizedBox(height: 6),
+                          AbelySpacer.small(),
                           Text(
                             'Ao cancelar esta consulta, o reembolso será processado automaticamente em até 5 dias úteis.',
                             style: Get.textTheme.bodyMedium?.copyWith(
@@ -88,7 +88,7 @@ class CancelarAgendamentoView extends StatelessWidget {
                       onPressed: () => Get.back(),
                     ),
                   ),
-                  SizedBox(width: 12),
+                  AbelySpacer.horizontalMedium(),
                   Expanded(
                     child: Obx(() => AbelyButton.primary(
                           text: 'Sim, cancelar',
@@ -116,7 +116,7 @@ class CancelarAgendamentoView extends StatelessWidget {
                 imageUrl: medico['imagemUrl'],
                 name: medico['nome'],
               ),
-              SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -125,7 +125,7 @@ class CancelarAgendamentoView extends StatelessWidget {
                       medico['nome'],
                       style: Get.textTheme.titleMedium,
                     ),
-                    SizedBox(height: 3),
+                    AbelySpacer.small(),
                     Text(
                       medico['especialidade'],
                       style: Get.textTheme.bodyMedium?.copyWith(

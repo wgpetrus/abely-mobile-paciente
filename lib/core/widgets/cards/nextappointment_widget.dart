@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 import 'package:intl/intl.dart';
 import '../media/avatar_widget.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Card de próximo agendamento para tela inicial.
 ///
@@ -70,7 +71,7 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                       size: 20,
                       color: Get.theme.colorScheme.primary,
                     ),
-                    SizedBox(width: AppSpacing.sm),
+                    AbelySpacer.horizontalSmall(),
                     Text(
                       'Próxima Consulta',
                       style: Get.textTheme.labelLarge?.copyWith(
@@ -81,14 +82,14 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: AppSpacing.md),
+                AbelySpacer.medium(),
                 Row(
                   children: [
                     AbelyAvatar.medium(
                       imageUrl: doctorImageUrl,
                       name: doctorName,
                     ),
-                    SizedBox(width: AppSpacing.md),
+                    AbelySpacer.horizontalMedium(),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -118,7 +119,7 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: AppSpacing.md),
+                AbelySpacer.medium(),
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
@@ -141,7 +142,7 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                         size: 18,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      SizedBox(width: AppSpacing.sm),
+                      AbelySpacer.horizontalSmall(),
                       Text(
                         dateFormatter.format(date),
                         style: Get.textTheme.bodyMedium?.copyWith(
@@ -149,13 +150,13 @@ class AbelyNextAppointmentCard extends StatelessWidget {
                           fontSize: 14,
                         ),
                       ),
-                      SizedBox(width: AppSpacing.md),
+                      AbelySpacer.horizontalMedium(),
                       Icon(
                         Icons.access_time_rounded,
                         size: 18,
                         color: Get.theme.colorScheme.primary,
                       ),
-                      SizedBox(width: AppSpacing.sm),
+                      AbelySpacer.horizontalSmall(),
                       Text(
                         time,
                         style: Get.textTheme.bodyMedium?.copyWith(

@@ -121,18 +121,18 @@ class SucessoPagamentoView extends StatelessWidget {
                               size: 16,
                               color: Get.theme.colorScheme.primary,
                             ),
-                            const SizedBox(width: 8),
+                            AbelySpacer.horizontalSmall(),
                             Text(
                               agendamento['dataFormatada'] ?? '',
                               style: Get.textTheme.bodyMedium,
                             ),
-                            const SizedBox(width: 16),
+                            AbelySpacer.horizontalMedium(),
                             Icon(
                               FluentIcons.clock_24_regular,
                               size: 16,
                               color: Get.theme.colorScheme.primary,
                             ),
-                            const SizedBox(width: 8),
+                            AbelySpacer.horizontalSmall(),
                             Text(
                               agendamento['horario'] ?? '',
                               style: Get.textTheme.bodyMedium,
@@ -150,7 +150,7 @@ class SucessoPagamentoView extends StatelessWidget {
                               color: Get.theme.colorScheme.onBackground.withOpacity(0.6),
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          AbelySpacer.small(),
                           Text(
                             MoneyFormatter.format(agendamento['valor']),
                             style: Get.textTheme.titleLarge?.copyWith(

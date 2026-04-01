@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Widget de tooltip padronizado com 3 variações.
 ///
@@ -125,7 +126,7 @@ class AbelyTooltip extends StatelessWidget {
                               color: iconColor,
                               size: 20,
                             ),
-                            SizedBox(width: AppSpacing.sm),
+                            AbelySpacer.horizontalSmall(),
                           ],
                           Flexible(
                             child: Text(
@@ -138,7 +139,7 @@ class AbelyTooltip extends StatelessWidget {
                           ),
                         ],
                       ),
-                      SizedBox(height: AppSpacing.sm),
+                      AbelySpacer.small(),
                     ],
                     Text(
                       message,

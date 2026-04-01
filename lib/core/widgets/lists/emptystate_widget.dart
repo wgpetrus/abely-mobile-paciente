@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Estado vazio padronizado do aplicativo.
 ///
@@ -41,7 +42,7 @@ class AbelyEmptyState extends StatelessWidget {
                 color: Get.theme.colorScheme.primary.withValues(alpha: 0.4),
               ),
             ),
-            SizedBox(height: AppSpacing.lg),
+            AbelySpacer.large(),
             Text(
               message,
               textAlign: TextAlign.center,

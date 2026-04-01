@@ -84,7 +84,7 @@ class AvaliarAgendamentoView extends StatelessWidget {
             imageUrl: medico['imagemUrl'],
             name: medico['nome'],
           ),
-          const SizedBox(width: 12),
+          AbelySpacer.horizontalMedium(),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -95,14 +95,14 @@ class AvaliarAgendamentoView extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
-                const SizedBox(height: 3),
+                AbelySpacer.small(),
                 Text(
                   medico['especialidade'],
                   style: Get.textTheme.bodyMedium?.copyWith(
                     color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.6),
                   ),
                 ),
-                const SizedBox(height: 6),
+                AbelySpacer.small(),
                 Text(
                   '${DateFormat('dd/MM/yyyy').format(data)} às $hora',
                   style: Get.textTheme.bodySmall,
@@ -166,7 +166,7 @@ class AvaliarAgendamentoView extends StatelessWidget {
           controller: controller.comentario_controller,
           maxLines: 5,
         ),
-        const SizedBox(height: 6),
+        AbelySpacer.small(),
         Obx(() => Text(
               '${controller.comentario_length.value}/500',
               style: Get.textTheme.bodySmall?.copyWith(
@@ -190,12 +190,12 @@ class AvaliarAgendamentoView extends StatelessWidget {
                 'Pontualidade',
                 controller.pontualidade,
               ),
-              const SizedBox(height: 12),
+              AbelySpacer.medium(),
               _buildAspectoRating(
                 'Atenção',
                 controller.atencao,
               ),
-              const SizedBox(height: 12),
+              AbelySpacer.medium(),
               _buildAspectoRating(
                 'Ambiente',
                 controller.ambiente,

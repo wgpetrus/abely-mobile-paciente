@@ -43,7 +43,7 @@ class EmergenciaView extends StatelessWidget {
                       color: Get.theme.colorScheme.error,
                       size: 24,
                     ),
-                    const SizedBox(width: 12),
+                    AbelySpacer.horizontalMedium(),
                     Expanded(
                       child: Text(
                         'Em caso de emergência grave, ligue 192 (SAMU) ou 193 (Bombeiros)',
@@ -81,7 +81,7 @@ class EmergenciaView extends StatelessWidget {
                                 color: Get.theme.colorScheme.primary,
                                 size: 20,
                               ),
-                              const SizedBox(width: 8),
+                              AbelySpacer.horizontalSmall(),
                               Expanded(
                                 child: Text(
                                   contato['tipo'],
@@ -92,28 +92,28 @@ class EmergenciaView extends StatelessWidget {
                               ),
                             ],
                           ),
-                          const SizedBox(width: 6),
+                          AbelySpacer.horizontalSmall(),
                           Text(
                             contato['telefone'],
                             style: Get.textTheme.bodyLarge?.copyWith(
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          const SizedBox(width: 3),
+                          AbelySpacer.horizontalSmall(),
                           Text(
                             contato['horario'],
                             style: Get.textTheme.bodySmall?.copyWith(
                               color: Get.theme.colorScheme.onSurface.withOpacity(0.7),
                             ),
                           ),
-                          const SizedBox(width: 12),
+                          AbelySpacer.horizontalMedium(),
                           Row(
                             children: [
                               AbelyIconButton(
                                 icon: FluentIcons.phone_24_regular,
                                 onPressed: () => controller.ligar(contato['telefone']),
                               ),
-                              const SizedBox(width: 8),
+                              AbelySpacer.horizontalSmall(),
                               if (contato['icone'] == 'whatsapp')
                                 AbelyIconButton(
                                   icon: FluentIcons.chat_24_regular,

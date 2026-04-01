@@ -2,6 +2,7 @@
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Exibição de avaliação com estrelas.
 ///
@@ -58,7 +59,7 @@ class AbelyRating extends StatelessWidget {
           );
         }),
         if (showNumber) ...[
-          SizedBox(width: AppSpacing.sm),
+          AbelySpacer.horizontalSmall(),
           Text(
             normalizedRating.toStringAsFixed(1),
             style: Get.textTheme.bodySmall?.copyWith(

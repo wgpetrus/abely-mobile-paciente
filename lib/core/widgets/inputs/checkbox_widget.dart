@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Checkbox padronizado do aplicativo.
 ///
@@ -41,7 +42,7 @@ class AbelyCheckbox extends StatelessWidget {
                 borderRadius: BorderRadius.circular(AppRadius.small * 1.5),
               ),
             ),
-            SizedBox(width: AppSpacing.sm),
+            AbelySpacer.horizontalSmall(),
             Expanded(
               child: Text(
                 label,

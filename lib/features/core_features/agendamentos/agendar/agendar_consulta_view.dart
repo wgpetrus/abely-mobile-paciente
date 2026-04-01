@@ -10,6 +10,7 @@ import 'pages/selecionardata_page.dart';
 import 'pages/selecionarhora_page.dart';
 import 'pages/confirmar_page.dart';
 import 'agendar_consulta_controller.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Tela de agendamento de consulta com fluxo em 3 etapas.
 class AgendarConsultaView extends StatelessWidget {
@@ -71,7 +72,7 @@ class AgendarConsultaView extends StatelessWidget {
               imageUrl: medico['imagemUrl'],
               name: medico['nome'],
             ),
-            SizedBox(width: 12),
+            AbelySpacer.horizontalMedium(),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,14 +81,14 @@ class AgendarConsultaView extends StatelessWidget {
                     medico['nome'],
                     style: Get.textTheme.titleMedium,
                   ),
-                  SizedBox(height: 3),
+                  AbelySpacer.small(),
                   Text(
                     medico['especialidade'],
                     style: Get.textTheme.bodyMedium?.copyWith(
                       color: Get.theme.colorScheme.secondary,
                     ),
                   ),
-                  SizedBox(height: 6),
+                  AbelySpacer.small(),
                   AbelyRating(
                     rating: medico['avaliacao'].toDouble(),
                     showNumber: true,

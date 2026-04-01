@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Tela de histórico de pagamentos do paciente.
 class HistoricoPagamentoView extends StatelessWidget {
@@ -103,7 +104,7 @@ class HistoricoPagamentoView extends StatelessWidget {
               // ícone do método de pagamento
               _buildPaymentMethodIcon(forma_pagamento),
               
-              const SizedBox(width: 12),
+              AbelySpacer.horizontalMedium(),
               
               // informações do pagamento
               Expanded(
@@ -119,7 +120,7 @@ class HistoricoPagamentoView extends StatelessWidget {
                       ),
                     ),
                     
-                    const SizedBox(height: 3),
+                    AbelySpacer.small(),
                     
                     // nome do médico
                     Text(
@@ -129,7 +130,7 @@ class HistoricoPagamentoView extends StatelessWidget {
                       ),
                     ),
                     
-                    const SizedBox(height: 3),
+                    AbelySpacer.small(),
                     
                     // especialidade
                     Text(
@@ -139,7 +140,7 @@ class HistoricoPagamentoView extends StatelessWidget {
                       ),
                     ),
                     
-                    const SizedBox(height: 6),
+                    AbelySpacer.small(),
                     
                     // valor e status
                     Row(
@@ -151,7 +152,7 @@ class HistoricoPagamentoView extends StatelessWidget {
                           ),
                         ),
                         
-                        const SizedBox(width: 12),
+                        AbelySpacer.horizontalMedium(),
                         
                         _buildStatusBadge(status),
                       ],

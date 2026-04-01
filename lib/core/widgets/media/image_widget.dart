@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:abely/app_theme.dart';
+import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Componente de imagem padronizado com loading e tratamento de erro.
 ///
@@ -74,7 +75,7 @@ class AbelyImage extends StatelessWidget {
                   size: 40,
                   color: Get.theme.colorScheme.onSurface.withValues(alpha: 0.3),
                 ),
-                SizedBox(height: AppSpacing.md),
+                AbelySpacer.medium(),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
                   child: Text(
