@@ -10,55 +10,55 @@ import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Perfil.
 class PerfilController extends GetxController {
-  final carregando = true.obs;
+  final is_loading = true.obs;
   final usuario = <String, dynamic>{}.obs;
 
   @override
   void onInit() {
     super.onInit();
-    carregar_perfil();
+    carregarPerfil();
   }
 
   /// Carrega dados do perfil do usuário do mock data.
-  Future<void> carregar_perfil() async {
-    carregando.value = true;
+  Future<void> carregarPerfil() async {
+    is_loading.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
     usuario.value = MockData.usuario;
 
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Navega para edição de perfil.
-  void navegar_para_editar_perfil() {
+  void navegarParaEditarPerfil() {
     EditarPerfilBinding().dependencies();
     Get.to(() => const EditarPerfilView());
   }
 
   /// Navega para edição de documentos.
-  void navegar_para_editar_documentos() {
+  void navegarParaEditarDocumentos() {
     EditarPerfilBinding().dependencies();
     Get.to(() => const EditarDocumentosView());
   }
 
   /// Navega para notificações.
-  void navegar_para_notificacoes() {
+  void navegarParaNotificacoes() {
     Get.to(() => const NotificacoesView());
   }
 
   /// Navega para configurações.
-  void navegar_para_configuracoes() {
+  void navegarParaConfiguracoes() {
     Get.to(() => const ConfiguracoesView());
   }
 
   /// Navega para sobre.
-  void navegar_para_sobre() {
+  void navegarParaSobre() {
     Get.to(() => const SobreView());
   }
 
   /// Realiza logout do usuário.
-  void realizar_logout() {
+  void realizarLogout() {
     // TODO: Implementação futura - Limpar sessão
     // - Limpar preferências via PreferencesHelper (idioma pode manter)
     // - Fazer logout do Amplify Auth (pendente: implementação completa da autenticação aguardando banco de dados)

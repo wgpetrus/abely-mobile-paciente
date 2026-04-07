@@ -8,13 +8,12 @@ class AgendarConsultaController extends GetxController {
   final agendamento_id = ''.obs;
   final data_selecionada = Rxn<DateTime>();
   final horario_selecionado = ''.obs;
-  final carregando = false.obs;
+  final is_loading = false.obs;
   final horarios_disponiveis = <String>[].obs;
 
   final medico = Rxn<Map<String, dynamic>>();
   final agendamento_atual = Rxn<Map<String, dynamic>>();
 
-  // Controle do PageView
   late PageController page_controller;
   final pagina_atual = 0.obs;
 
@@ -25,12 +24,9 @@ class AgendarConsultaController extends GetxController {
     final args = Get.arguments;
     
     if (args != null) {
-      // aceita tanto String (medico_id direto) quanto Map
       if (args is String) {
-        // recebeu apenas medico_id como String
         medico_id.value = args;
       } else if (args is Map<String, dynamic>) {
-        // recebeu Map com medico_id e/ou agendamento_id
         medico_id.value = args['medico_id'] ?? '';
         agendamento_id.value = args['agendamento_id'] ?? '';
       }
@@ -49,54 +45,54 @@ class AgendarConsultaController extends GetxController {
   }
 
   /// Seleciona uma data e carrega horários disponíveis.
-  Future<void> selecionar_data(DateTime data) async {
+  Future<void> selecionarData(DateTime data) async {
     data_selecionada.value = data;
     horario_selecionado.value = '';
-    await carregar_horarios_disponiveis();
+    await carregarHorariosDisponiveis();
   }
 
   /// Carrega horários disponíveis para a data selecionada.
-  Future<void> carregar_horarios_disponiveis() async {
+  Future<void> carregarHorariosDisponiveis() async {
     if (data_selecionada.value == null) return;
 
-    carregando.value = true;
+    is_loading.value = true;
     await Future.delayed(Duration(milliseconds: 500));
 
     horarios_disponiveis.value =
         MockData.getHorariosDisponiveisPorData(data_selecionada.value!);
 
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Seleciona um horário.
-  void selecionar_horario(String horario) {
+  void selecionarHorario(String horario) {
     horario_selecionado.value = horario;
   }
 
   /// Verifica se pode confirmar o agendamento.
-  bool get pode_confirmar =>
+  bool get podeConfirmar =>
       data_selecionada.value != null && horario_selecionado.value.isNotEmpty;
 
   /// Confirma o agendamento.
-  Future<void> confirmar_agendamento() async {
-    if (!pode_confirmar) return;
+  Future<void> confirmarAgendamento() async {
+    if (!podeConfirmar) return;
 
-    carregando.value = true;
+    is_loading.value = true;
     await Future.delayed(Duration(seconds: 1));
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Confirma o reagendamento.
-  Future<void> confirmar_reagendamento() async {
-    if (!pode_confirmar) return;
+  Future<void> confirmarReagendamento() async {
+    if (!podeConfirmar) return;
 
-    carregando.value = true;
+    is_loading.value = true;
     await Future.delayed(Duration(seconds: 1));
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Navega para a próxima página.
-  void proxima_pagina() {
+  void proximaPagina() {
     if (pagina_atual.value < 2) {
       pagina_atual.value++;
       page_controller.nextPage(
@@ -107,7 +103,7 @@ class AgendarConsultaController extends GetxController {
   }
 
   /// Navega para a página anterior.
-  void pagina_anterior() {
+  void paginaAnterior() {
     if (pagina_atual.value > 0) {
       pagina_atual.value--;
       page_controller.previousPage(

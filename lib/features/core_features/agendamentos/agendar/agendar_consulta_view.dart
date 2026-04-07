@@ -35,7 +35,6 @@ class AgendarConsultaView extends StatelessWidget {
         return Column(
           children: [
             _buildDoctorCard(controller.medico.value!),
-            // Indicador de progresso
             Padding(
               padding: EdgeInsets.all(12),
               child: AbelyProgressIndicator(

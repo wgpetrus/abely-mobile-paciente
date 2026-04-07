@@ -24,7 +24,6 @@ class ReagendarSelecionarDataPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Só exibe card do agendamento atual se existir
           if (controller.agendamento_atual.value != null &&
               controller.medico.value != null) ...[
             AbelyTitle(text: 'Agendamento atual'),
@@ -41,14 +40,14 @@ class ReagendarSelecionarDataPage extends StatelessWidget {
             child: AbelyCalendar(
               selectedDate: controller.data_selecionada.value,
               availableDates: MockData.datas_disponiveis,
-              onDateSelected: controller.selecionar_data,
+              onDateSelected: controller.selecionarData,
             ),
           ),
           AbelySpacer.large(),
           Obx(() => AbelyButton.primary(
                 text: 'Continuar',
                 onPressed: controller.data_selecionada.value != null
-                    ? controller.proxima_pagina
+                    ? controller.proximaPagina
                     : null,
                 fullWidth: true,
               )),

@@ -40,7 +40,7 @@ class ConfirmarPage extends StatelessWidget {
               Expanded(
                 child: AbelyButton.secondary(
                   text: 'Voltar',
-                  onPressed: controller.pagina_anterior,
+                  onPressed: controller.paginaAnterior,
                 ),
               ),
               AbelySpacer.horizontalMedium(),
@@ -50,7 +50,7 @@ class ConfirmarPage extends StatelessWidget {
                           ? 'Confirmar Reagendamento'
                           : 'Confirmar',
                       onPressed: () => _confirmarAgendamento(context, controller),
-                      isLoading: controller.carregando.value,
+                      isLoading: controller.is_loading.value,
                     )),
               ),
             ],
@@ -104,7 +104,7 @@ class ConfirmarPage extends StatelessWidget {
     final esta_reagendando = controller.agendamento_id.value.isNotEmpty;
     
     if (esta_reagendando) {
-      await controller.confirmar_reagendamento();
+      await controller.confirmarReagendamento();
 
       if (context.mounted) {
         await AbelyDialog.show(
@@ -118,7 +118,6 @@ class ConfirmarPage extends StatelessWidget {
         Get.back();
       }
     } else {
-      // Novo fluxo: navegar para tela de pagamento
       final medico = controller.medico.value!;
       final agendamentoData = {
         'medicoNome': medico['nome'],

@@ -21,7 +21,7 @@ class AgendamentosTab extends StatelessWidget {
 
     return Obx(
       () {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
@@ -40,8 +40,8 @@ class AgendamentosTab extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: AbelyTabBar(
                 tabs: controller.abas,
-                currentIndex: controller.aba_atual.value,
-                onTap: controller.mudar_aba,
+                currentIndex: controller.current_tab.value,
+                onTap: controller.mudarAba,
               ),
             ),
 
@@ -60,7 +60,7 @@ class AgendamentosTab extends StatelessWidget {
                         final agendamento =
                             controller.agendamentos_exibidos[index];
                         final medico = controller
-                            .obter_medico_do_agendamento(agendamento['medicoId']);
+                            .obterMedicoDoAgendamento(agendamento['medicoId']);
 
                         if (medico == null) return const SizedBox.shrink();
 
@@ -72,13 +72,13 @@ class AgendamentosTab extends StatelessWidget {
                           time: agendamento['horario'],
                           status: agendamento['status'],
                           onTap: () => controller
-                              .navegar_para_detalhes(agendamento['id']),
+                              .navegarParaDetalhes(agendamento['id']),
                           onCancelTap: agendamento['status'] == 'agendado'
-                              ? () => controller.navegar_para_cancelar(agendamento['id'])
+                              ? () => controller.navegarParaCancelar(agendamento['id'])
                               : null,
                           onRescheduleTap: agendamento['status'] == 'agendado'
                               ? () => controller
-                                  .navegar_para_reagendar(agendamento['id'])
+                                  .navegarParaReagendar(agendamento['id'])
                               : null,
                         );
                       },
@@ -93,7 +93,7 @@ class AgendamentosTab extends StatelessWidget {
   /// Constrói estado vazio contextual por aba.
   Widget _buildEmptyState() {
     final controller = Get.find<AgendamentosController>();
-    switch (controller.aba_atual.value) {
+    switch (controller.current_tab.value) {
       case 0: // Próximos
         return AbelyEmptyState(
           icon: FluentIcons.calendar_checkmark_24_regular,
@@ -120,7 +120,7 @@ class AgendamentosTab extends StatelessWidget {
 
   /// Constrói ícone de notificações com badge de contagem.
   Widget _buildNotificationIcon() {
-    final contagem_nao_lidas = MockData.get_contagem_notificacoes_nao_lidas();
+    final contagem_naolidas = MockData.get_contagem_notificacoes_nao_lidas();
     
     return Stack(
       clipBehavior: Clip.none,
@@ -130,7 +130,7 @@ class AgendamentosTab extends StatelessWidget {
           color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificacoesView()),
         ),
-        if (contagem_nao_lidas > 0)
+        if (contagem_naolidas > 0)
           Positioned(
             right: 0,
             top: 0,
@@ -145,7 +145,7 @@ class AgendamentosTab extends StatelessWidget {
                 minHeight: 18,
               ),
               child: Text(
-                contagem_nao_lidas > 99 ? '99+' : contagem_nao_lidas.toString(),
+                contagem_naolidas > 99 ? '99+' : contagem_naolidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
                   color: Get.theme.colorScheme.onError,
                   fontSize: 10,

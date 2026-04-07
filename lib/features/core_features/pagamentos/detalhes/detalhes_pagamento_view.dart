@@ -31,10 +31,8 @@ class DetalhesPagamentoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(DetalhesPagamentoController());
-    
-    // Carrega detalhes ao entrar na tela
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.carregar_detalhes(paymentId);
+      controller.carregarDetalhes(paymentId);
     });
 
     return Scaffold(
@@ -43,7 +41,7 @@ class DetalhesPagamentoView extends StatelessWidget {
         showBackButton: true,
       ),
       body: Obx(() {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
@@ -113,7 +111,6 @@ class DetalhesPagamentoView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // Ícone de status com fundo circular
             Container(
               width: 80,
               height: 80,
@@ -129,13 +126,9 @@ class DetalhesPagamentoView extends StatelessWidget {
             ),
             
             AbelySpacer.medium(),
-            
-            // Badge de status
             badge,
             
             AbelySpacer.small(),
-            
-            // Label "Valor Total"
             Text(
               'Valor Total',
               style: Get.textTheme.bodySmall?.copyWith(
@@ -145,8 +138,6 @@ class DetalhesPagamentoView extends StatelessWidget {
             ),
             
             AbelySpacer.small(),
-            
-            // Valor em destaque
             Text(
               MoneyFormatter.format(valor_total),
               style: Get.textTheme.headlineLarge?.copyWith(
@@ -331,7 +322,7 @@ class DetalhesPagamentoView extends StatelessWidget {
           text: 'Baixar Recibo',
           fullWidth: true,
           onPressed: () {
-            controller.baixar_recibo();
+            controller.baixarRecibo();
             AbelySnackbar.info('Download do recibo iniciado');
           },
         ),
@@ -357,7 +348,7 @@ class DetalhesPagamentoView extends StatelessWidget {
         cancelText: 'Cancelar',
         onConfirm: () async {
           Get.back();
-          await controller.confirmar_reembolso();
+          await controller.confirmarReembolso();
           AbelySnackbar.success('Solicitação de reembolso enviada com sucesso!');
         },
       ),

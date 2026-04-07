@@ -47,10 +47,10 @@ class EditarDocumentosView extends StatelessWidget {
               AbelySpacer.small(),
               
               Obx(() => AbelyUploadBox(
-                imageUrl: controller.documento_frente_url.value,
-                onTap: controller.upload_documento_frente,
-                isUploading: controller.fazendo_upload_frente.value,
-                progress: controller.progresso_upload_frente.value,
+                imageUrl: controller.documentofrente_url.value,
+                onTap: controller.uploadDocumentoFrente,
+                isUploading: controller.fazendoupload_frente.value,
+                progress: controller.progressoupload_frente.value,
               )),
               
               AbelySpacer.large(),
@@ -67,10 +67,10 @@ class EditarDocumentosView extends StatelessWidget {
               AbelySpacer.small(),
               
               Obx(() => AbelyUploadBox(
-                imageUrl: controller.documento_verso_url.value,
-                onTap: controller.upload_documento_verso,
-                isUploading: controller.fazendo_upload_verso.value,
-                progress: controller.progresso_upload_verso.value,
+                imageUrl: controller.documentoverso_url.value,
+                onTap: controller.uploadDocumentoVerso,
+                isUploading: controller.fazendoupload_verso.value,
+                progress: controller.progressoupload_verso.value,
               )),
               
               AbelySpacer.xlarge(),
@@ -108,12 +108,12 @@ class EditarDocumentosView extends StatelessWidget {
               // Botão salvar
               Obx(() => AbelyButton.primary(
                 text: 'Salvar',
-                onPressed: (controller.carregando.value ||
-                        controller.fazendo_upload_frente.value ||
-                        controller.fazendo_upload_verso.value)
+                onPressed: (controller.is_loading.value ||
+                        controller.fazendoupload_frente.value ||
+                        controller.fazendoupload_verso.value)
                     ? null
-                    : controller.salvar_documentos,
-                isLoading: controller.carregando.value,
+                    : controller.salvarDocumentos,
+                isLoading: controller.is_loading.value,
                 fullWidth: true,
               )),
               

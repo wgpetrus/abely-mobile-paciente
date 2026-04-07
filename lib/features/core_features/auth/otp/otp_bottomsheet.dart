@@ -12,10 +12,10 @@ class OtpBottomSheet {
   static Future<void> show({
     required BuildContext context,
     required String email,
-    required int modoAtual,
+    required int current_mode,
   }) async {
     final controller = Get.put(OtpController(email: email));
-    controller.modo_atual.value = modoAtual;
+    controller.current_mode.value = current_mode;
 
     await showModalBottomSheet(
       context: context,
@@ -97,9 +97,9 @@ class OtpBottomSheet {
                     ),
                     children: [
                       TextSpan(
-                        text: controller.pode_reenviar.value
+                        text: controller.can_resend.value
                             ? 'Reenviar'
-                            : 'Reenviar em ${controller.resend_counter.value}s',
+                            : 'Reenviar em ${controller.resendcounter.value}s',
                         style: TextStyle(
                           color: AppColors.primary,
                           fontWeight: FontWeight.w500,
@@ -115,9 +115,9 @@ class OtpBottomSheet {
             
             Obx(
               () => AbelyButton.primary(
-                text: controller.modo_atual.value == 0 ? 'Entrar' : 'Cadastrar-se',
+                text: controller.current_mode.value == 0 ? 'Entrar' : 'Cadastrar-se',
                 onPressed: () {
-                  controller.verificar_codigo();
+                  controller.verificarCodigo();
                   Navigator.of(context).pop();
                 },
                 fullWidth: true,
@@ -133,7 +133,7 @@ class OtpBottomSheet {
 
   /// Campo Pinput (5 dígitos separados) - largura total
   static Widget _buildPinput(OtpController controller) {
-    final default_pin_theme = PinTheme(
+    final defaultpin_theme = PinTheme(
       width: 64,
       height: 64,
       textStyle: Get.textTheme.headlineMedium?.copyWith(
@@ -151,8 +151,8 @@ class OtpBottomSheet {
       ),
     );
 
-    final focused_pin_theme = default_pin_theme.copyWith(
-      decoration: default_pin_theme.decoration?.copyWith(
+    final focusedpin_theme = defaultpin_theme.copyWith(
+      decoration: defaultpin_theme.decoration?.copyWith(
         border: Border.all(
           color: AppColors.primary,
           width: 2,
@@ -160,8 +160,8 @@ class OtpBottomSheet {
       ),
     );
 
-    final submitted_pin_theme = default_pin_theme.copyWith(
-      decoration: default_pin_theme.decoration?.copyWith(
+    final submittedpin_theme = defaultpin_theme.copyWith(
+      decoration: defaultpin_theme.decoration?.copyWith(
         color: Get.isDarkMode
             ? AppColors.primary900.withValues(alpha: 0.2)
             : AppColors.primary50,
@@ -175,15 +175,15 @@ class OtpBottomSheet {
     return Pinput(
       length: 5,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      defaultPinTheme: default_pin_theme,
-      focusedPinTheme: focused_pin_theme,
-      submittedPinTheme: submitted_pin_theme,
+      defaultPinTheme: defaultpin_theme,
+      focusedPinTheme: focusedpin_theme,
+      submittedPinTheme: submittedpin_theme,
       showCursor: true,
       onChanged: (value) {
-        controller.otp_code.value = value;
+        controller.otpcode.value = value;
       },
       onCompleted: (value) {
-        controller.otp_code.value = value;
+        controller.otpcode.value = value;
       },
     );
   }

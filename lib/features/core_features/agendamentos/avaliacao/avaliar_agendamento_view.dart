@@ -19,17 +19,17 @@ import 'package:intl/intl.dart';
 
 /// Tela de avaliação de consulta
 class AvaliarAgendamentoView extends StatelessWidget {
-  final String appointment_id;
+  final String agendamento_id;
 
   const AvaliarAgendamentoView({
     super.key,
-    required this.appointment_id,
+    required this.agendamento_id,
   });
 
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(AvaliarAgendamentoController());
-    controller.carregar_dados_consulta(appointment_id);
+    controller.carregarDadosConsulta(agendamento_id);
 
     return Scaffold(
       appBar: AbelyAppBar.simple(
@@ -37,7 +37,7 @@ class AvaliarAgendamentoView extends StatelessWidget {
         showBackButton: true,
       ),
       body: Obx(() {
-        if (controller.carregando.value && controller.agendamento == null) {
+        if (controller.is_loading.value && controller.agendamento == null) {
           return AbelyLoading.fullScreen();
         }
 
@@ -257,16 +257,16 @@ class AvaliarAgendamentoView extends StatelessWidget {
           children: [
             AbelyButton.primary(
               text: 'Enviar Avaliação',
-              onPressed: controller.carregando.value
+              onPressed: controller.is_loading.value
                   ? null
                   : () => _enviarAvaliacao(controller, context),
-              isLoading: controller.carregando.value,
+              isLoading: controller.is_loading.value,
               fullWidth: true,
             ),
             AbelySpacer.small(),
             AbelyButton.text(
               text: 'Pular',
-              onPressed: controller.carregando.value
+              onPressed: controller.is_loading.value
                   ? null
                   : () => Get.back(),
             ),
@@ -276,15 +276,14 @@ class AvaliarAgendamentoView extends StatelessWidget {
 
   Future<void> _enviarAvaliacao(
       AvaliarAgendamentoController controller, BuildContext context) async {
-    if (!controller.validar_avaliacao()) {
+    if (!controller.validarAvaliacao()) {
       AbelySnackbar.warning('Selecione uma avaliação');
       return;
     }
 
-    final sucesso = await controller.enviar_avaliacao();
+    final sucesso = await controller.enviarAvaliacao();
 
     if (sucesso) {
-      // Navega para tela de sucesso usando Get.off para substituir a tela atual
       Get.off(() => const RatingSuccessView());
     }
   }

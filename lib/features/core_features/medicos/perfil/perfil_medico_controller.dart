@@ -6,23 +6,21 @@ import 'package:abely/features/core_features/agendamentos/agendar/agendar_consul
 class PerfilMedicoController extends GetxController {
   final medico_id = ''.obs;
   final medico = Rx<Map<String, dynamic>?>(null);
-  final carregando = true.obs;
-  final esta_favoritado = false.obs;
+  final is_loading = true.obs;
+  final is_favorited = false.obs;
 
   @override
   void onInit() {
     super.onInit();
-    _carregar_dados_medico();
+    _carregarDadosMedico();
   }
 
   /// Carrega dados do médico por ID.
-  void _carregar_dados_medico() {
-    carregando.value = true;
+  void _carregarDadosMedico() {
+    is_loading.value = true;
 
-    // Obter ID do médico dos argumentos de navegação
     final args = Get.arguments;
     if (args != null) {
-      // aceita tanto String direta quanto Map com 'medico_id'
       if (args is String) {
         medico_id.value = args;
       } else if (args is Map && args.containsKey('medico_id')) {
@@ -30,25 +28,23 @@ class PerfilMedicoController extends GetxController {
       }
     }
 
-    // Carregar dados do médico
     medico.value = MockData.getMedicoById(medico_id.value);
 
-    // Verificar se está nos favoritos
     if (medico.value != null) {
-      esta_favoritado.value = MockData.is_medico_favorito(medico_id.value);
+      is_favorited.value = MockData.is_medico_favorito(medico_id.value);
     }
 
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Toggle favorito do médico.
-  void toggle_favorito() {
+  void toggleFavorito() {
     if (medico.value == null) return;
-    esta_favoritado.value = MockData.toggle_favorito(medico_id.value);
+    is_favorited.value = MockData.toggleFavorito(medico_id.value);
   }
 
   /// Navega para agendamento de consulta.
-  void agendar_consulta() {
+  void agendarConsulta() {
     if (medico.value == null) return;
     
     Get.to(

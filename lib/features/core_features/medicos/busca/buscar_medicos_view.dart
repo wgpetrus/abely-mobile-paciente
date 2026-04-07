@@ -29,7 +29,6 @@ class BuscarMedicosView extends StatelessWidget {
       ),
       body: Column(
         children: [
-          // Barra de busca com botão de filtros
           Padding(
             padding: const EdgeInsets.all(12),
             child: Row(
@@ -38,26 +37,25 @@ class BuscarMedicosView extends StatelessWidget {
                   child: AbelySearchField(
                     hint: 'Buscar por nome ou especialidade',
                     controller: controller.busca_controller,
-                    onChanged: controller.buscar_medicos,
+                    onChanged: controller.buscarMedicos,
                   ),
                 ),
                 AbelySpacer.horizontalSmall(),
                 AbelyIconButton(
                   icon: FluentIcons.options_24_regular,
-                  onPressed: () => _abrir_filtros(context),
+                  onPressed: () => _abrirFiltros(context),
                 ),
               ],
             ),
           ),
 
-          // Resultados da busca
           Expanded(
             child: Obx(() {
-              if (controller.carregando.value) {
+              if (controller.is_loading.value) {
                 return AbelyLoading.fullScreen();
               }
 
-              if (controller.esta_buscando.value) {
+              if (controller.is_searching.value) {
                 return AbelyLoading.inline();
               }
 
@@ -92,7 +90,7 @@ class BuscarMedicosView extends StatelessWidget {
                       arguments: {'medico_id': medico['id']},
                     ),
                     onFavoriteTap: () {
-                      MockData.toggle_favorito(medico['id']);
+                      MockData.toggleFavorito(medico['id']);
                       controller.medicos_exibidos.refresh();
                     },
                   );
@@ -106,7 +104,7 @@ class BuscarMedicosView extends StatelessWidget {
   }
 
   /// Abre o bottom sheet de filtros usando Wolt Modal Sheet.
-  void _abrir_filtros(BuildContext context) {
+  void _abrirFiltros(BuildContext context) {
     final controller = Get.find<BuscarMedicosController>();
     
     AbelyBottomSheet.multiPage(

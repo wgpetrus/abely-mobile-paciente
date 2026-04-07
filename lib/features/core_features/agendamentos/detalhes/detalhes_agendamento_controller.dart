@@ -4,7 +4,7 @@ import '../reagendar/reagendar_agendamento_view.dart';
 
 /// Gerencia o estado e fluxo da tela de detalhes do agendamento.
 class DetalhesAgendamentoController extends GetxController {
-  final carregando = false.obs;
+  final is_loading = false.obs;
   final agendamento = Rxn<Map<String, dynamic>>();
   final medico = Rxn<Map<String, dynamic>>();
   final agendamento_id = ''.obs;
@@ -14,14 +14,14 @@ class DetalhesAgendamentoController extends GetxController {
     super.onInit();
     final id = Get.arguments as String?;
     if (id != null) {
-      carregar_detalhes(id);
+      carregarDetalhes(id);
     }
   }
 
   /// Carrega detalhes do agendamento do MockData.
-  Future<void> carregar_detalhes(String id) async {
+  Future<void> carregarDetalhes(String id) async {
     agendamento_id.value = id;
-    carregando.value = true;
+    is_loading.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
@@ -32,11 +32,11 @@ class DetalhesAgendamentoController extends GetxController {
       medico.value = MockData.getMedicoById(medico_id);
     }
 
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Navega para reagendamento.
-  void navegar_para_reagendar() {
+  void navegarParaReagendar() {
     if (agendamento.value == null || medico.value == null) return;
 
     Get.to(
@@ -49,12 +49,12 @@ class DetalhesAgendamentoController extends GetxController {
   }
 
   /// Navega para cancelamento (callback para view).
-  void navegar_para_cancelar() {
+  void navegarParaCancelar() {
     // view vai chamar Get.to() com CancelarAgendamentoView
   }
 
   /// Navega para avaliação (callback para view).
-  void navegar_para_avaliar() {
+  void navegarParaAvaliar() {
     // view vai chamar Get.to() com AvaliarAgendamentoView
   }
 }

@@ -6,7 +6,7 @@ class ClinicaRepository {
   /// Retorna informações da clínica.
   ///
   /// Dados reais extraídos do link: https://maps.app.goo.gl/wZTJPSDEoVcFZJq69
-  Future<ClinicaModel> obter_clinica() async {
+  Future<ClinicaModel> obterClinica() async {
     await Future.delayed(const Duration(milliseconds: 500));
 
     return const ClinicaModel(
@@ -34,7 +34,7 @@ class ClinicaRepository {
       // coordenadas reais: -9.018127, -42.6936184
       coordenadas: LatLng(-9.018127, -42.6936184),
       // link direto do Google Maps com informações da clínica
-      google_maps_link: 'https://maps.app.goo.gl/wZTJPSDEoVcFZJq69',
+      googlemaps_link: 'https://maps.app.goo.gl/wZTJPSDEoVcFZJq69',
     );
   }
 }

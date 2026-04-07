@@ -33,12 +33,12 @@ class ReceitasView extends StatelessWidget {
             onTap: (index) {
               controller.aba_atual.value = index;
               final status = ['Todas', 'Ativas', 'Vencidas'][index];
-              controller.filtrar_por_status(status);
+              controller.filtrarPorStatus(status);
             },
           )),
           Expanded(
             child: Obx(() {
-              if (controller.carregando.value) {
+              if (controller.is_loading.value) {
                 return AbelyLoading.fullScreen();
               }
 
@@ -82,7 +82,6 @@ class ReceitasView extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Header com médico e status
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
@@ -112,7 +111,6 @@ class ReceitasView extends StatelessWidget {
           ),
           AbelySpacer.small(),
 
-          // Datas
           Row(
             children: [
               Icon(
@@ -140,7 +138,6 @@ class ReceitasView extends StatelessWidget {
           ),
           AbelySpacer.small(),
 
-          // Medicamentos (máximo 3)
           Container(
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
@@ -194,7 +191,6 @@ class ReceitasView extends StatelessWidget {
           ),
           AbelySpacer.small(),
 
-          // Botões de ação
           Row(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
@@ -205,7 +201,7 @@ class ReceitasView extends StatelessWidget {
               AbelySpacer.horizontalSmall(),
               AbelyIconButton(
                 icon: FluentIcons.share_24_regular,
-                onPressed: () => controller.compartilhar_receita(receita['id']),
+                onPressed: () => controller.compartilharReceita(receita['id']),
               ),
             ],
           ),

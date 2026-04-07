@@ -20,7 +20,7 @@ class FavoritosTab extends StatelessWidget {
 
     return Obx(
       () {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
@@ -37,7 +37,7 @@ class FavoritosTab extends StatelessWidget {
                   icon: FluentIcons.heart_24_regular,
                   message: 'Nenhum favorito ainda',
                   actionText: 'Explorar médicos',
-                  onActionTap: controller.navegar_para_profissionais,
+                  onActionTap: controller.navegarParaProfissionais,
                 ),
               ),
             ],
@@ -75,9 +75,9 @@ class FavoritosTab extends StatelessWidget {
                     rating: medico['avaliacao'].toDouble(),
                     isFavorite: true,
                     onTap: () =>
-                        controller.navegar_para_perfil_medico(medico['id']),
+                        controller.navegarParaPerfilMedico(medico['id']),
                     onFavoriteTap: () =>
-                        controller.remover_favorito(medico['id']),
+                        controller.removerFavorito(medico['id']),
                   );
                 },
               ),
@@ -90,7 +90,7 @@ class FavoritosTab extends StatelessWidget {
 
   /// Constrói ícone de notificações com badge de contagem.
   Widget _buildNotificationIcon() {
-    final contagem_nao_lidas = MockData.get_contagem_notificacoes_nao_lidas();
+    final contagem_naolidas = MockData.get_contagem_notificacoes_nao_lidas();
     
     return Stack(
       clipBehavior: Clip.none,
@@ -100,7 +100,7 @@ class FavoritosTab extends StatelessWidget {
           color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificacoesView()),
         ),
-        if (contagem_nao_lidas > 0)
+        if (contagem_naolidas > 0)
           Positioned(
             right: 0,
             top: 0,
@@ -115,7 +115,7 @@ class FavoritosTab extends StatelessWidget {
                 minHeight: 18,
               ),
               child: Text(
-                contagem_nao_lidas > 99 ? '99+' : contagem_nao_lidas.toString(),
+                contagem_naolidas > 99 ? '99+' : contagem_naolidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
                   color: Get.theme.colorScheme.onError,
                   fontSize: 10,

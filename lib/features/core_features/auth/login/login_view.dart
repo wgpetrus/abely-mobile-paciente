@@ -26,13 +26,12 @@ class LoginView extends StatelessWidget {
 
     return Scaffold(
       body: Obx(() {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
         return CustomScrollView(
           slivers: [
-            // header com logo (colapsa ao fazer scroll)
             SliverAppBar(
               expandedHeight: 150,
               floating: false,
@@ -71,30 +70,27 @@ class LoginView extends StatelessWidget {
               ),
             ),
             
-            // conteúdo scrollável
             SliverToBoxAdapter(
               child: Column(
                 children: [
                   AbelySpacer.large(),
                   
-                  // switch mode (fixo, não colapsa)
                   Padding(
                     padding: EdgeInsets.symmetric(horizontal: AppSpacing.lg),
                     child: Obx(() => AbelySwitchMode(
                       options: const ['Entrar', 'Cadastrar-se'],
-                      selectedIndex: controller.modo_atual.value,
-                      onChanged: (index) => controller.alternar_modo(index),
+                      selectedIndex: controller.current_mode.value,
+                      onChanged: (index) => controller.onModeChange(index),
                     )),
                   ),
                   
                   AbelySpacer.large(),
                   
-                  // formulário
                   Padding(
                     padding: EdgeInsets.all(AppSpacing.lg),
                     child: Form(
-                      key: controller.form_key,
-                      child: controller.modo_atual.value == 0
+                      key: controller.formkey,
+                      child: controller.current_mode.value == 0
                           ? _buildLoginForm(controller)
                           : _buildSignupForm(controller),
                     ),
@@ -136,7 +132,7 @@ class LoginView extends StatelessWidget {
         AbelyTextField.email(
           label: 'Email',
           hint: 'Digite seu email',
-          controller: controller.email_login_controller,
+          controller: controller.emaillogin_controller,
           validator: ValidationsHelper.email,
         ),
         
@@ -144,7 +140,7 @@ class LoginView extends StatelessWidget {
         
         AbelyButton.primary(
           text: 'Enviar código de login',
-          onPressed: () => controller.ao_submeter_login(),
+          onPressed: () => controller.submeterLogin(),
           fullWidth: true,
         ),
         
@@ -169,28 +165,28 @@ class LoginView extends StatelessWidget {
         AbelySpacer.large(),
         
         AbelySocialButton.google(
-          onPressed: () => controller.login_com_google(),
+          onPressed: () => controller.loginComGoogle(),
         ),
         
         AbelySpacer.medium(),
         
         AbelySocialButton.apple(
-          onPressed: () => controller.login_com_apple(),
+          onPressed: () => controller.loginComApple(),
         ),
         
         AbelySpacer.medium(),
         
         AbelySocialButton.instagram(
-          onPressed: () => controller.login_com_instagram(),
+          onPressed: () => controller.loginComInstagram(),
         ),
         
         // Botão de modo desenvolvedor (apenas se DEV_MODE=true)
-        if (controller.modo_desenvolvimento) ...[
+        if (controller.is_dev_mode) ...[
           AbelySpacer.large(),
           
           AbelyButton.secondary(
             text: '🚀 Entrar como Desenvolvedor',
-            onPressed: () => controller.entrar_modo_desenvolvedor(),
+            onPressed: () => controller.entrarModoDesenvolvedor(),
             fullWidth: true,
           ),
         ],
@@ -208,7 +204,7 @@ class LoginView extends StatelessWidget {
             ),
             AbelyLinkText(
               text: 'Cadastre-se',
-              onTap: () => controller.alternar_modo(1),
+              onTap: () => controller.onModeChange(1),
             ),
           ],
         ),
@@ -244,7 +240,7 @@ class LoginView extends StatelessWidget {
         AbelyTextField(
           label: 'Nome completo',
           hint: 'Digite seu nome completo',
-          controller: controller.nome_completo_controller,
+          controller: controller.nomecompleto_controller,
           validator: ValidationsHelper.required('Nome completo é obrigatório'),
         ),
         
@@ -253,7 +249,7 @@ class LoginView extends StatelessWidget {
         AbelyTextField.email(
           label: 'Endereço de email',
           hint: 'Digite seu email',
-          controller: controller.email_signup_controller,
+          controller: controller.emailsignup_controller,
           validator: ValidationsHelper.email,
         ),
         
@@ -275,7 +271,7 @@ class LoginView extends StatelessWidget {
               child: AbelyTextField.date(
                 label: 'Data de nascimento',
                 hint: 'Selecione sua data de nascimento',
-                controller: controller.data_nascimento_controller,
+                controller: controller.datanascimento_controller,
                 validator: ValidationsHelper.required('Data de nascimento é obrigatória'),
               ),
             ),
@@ -295,7 +291,7 @@ class LoginView extends StatelessWidget {
         
         AbelyButton.primary(
           text: 'Cadastrar-se',
-          onPressed: () => controller.ao_submeter_signup(),
+          onPressed: () => controller.submeterSignup(),
           fullWidth: true,
         ),
         
@@ -320,19 +316,19 @@ class LoginView extends StatelessWidget {
         AbelySpacer.large(),
         
         AbelySocialButton.google(
-          onPressed: () => controller.login_com_google(),
+          onPressed: () => controller.loginComGoogle(),
         ),
         
         AbelySpacer.medium(),
         
         AbelySocialButton.apple(
-          onPressed: () => controller.login_com_apple(),
+          onPressed: () => controller.loginComApple(),
         ),
         
         AbelySpacer.medium(),
         
         AbelySocialButton.instagram(
-          onPressed: () => controller.login_com_instagram(),
+          onPressed: () => controller.loginComInstagram(),
         ),
         
         AbelySpacer.large(),
@@ -348,7 +344,7 @@ class LoginView extends StatelessWidget {
             ),
             AbelyLinkText(
               text: 'Fazer Login',
-              onTap: () => controller.alternar_modo(0),
+              onTap: () => controller.onModeChange(0),
             ),
           ],
         ),
@@ -362,11 +358,11 @@ class LoginView extends StatelessWidget {
     LoginController controller,
   ) async {
     final dataAtual = DateTime.now();
-    final data_inicial = controller.data_nascimento_controller.text.isNotEmpty
-        ? DateFormat('dd/MM/yyyy').parse(controller.data_nascimento_controller.text)
+    final datainicial = controller.datanascimento_controller.text.isNotEmpty
+        ? DateFormat('dd/MM/yyyy').parse(controller.datanascimento_controller.text)
         : DateTime(dataAtual.year - 25, dataAtual.month, dataAtual.day);
 
-    DateTime? dataSelecionada = data_inicial;
+    DateTime? dataSelecionada = datainicial;
 
     await AbelyBottomSheet.simple(
       context: context,
@@ -376,7 +372,7 @@ class LoginView extends StatelessWidget {
         children: [
           Expanded(
             child: CalendarDatePicker(
-              initialDate: data_inicial,
+              initialDate: datainicial,
               firstDate: DateTime(1900),
               lastDate: dataAtual,
               onDateChanged: (data) {
@@ -389,7 +385,7 @@ class LoginView extends StatelessWidget {
             text: 'Confirmar',
             onPressed: () {
               if (dataSelecionada != null) {
-                controller.data_nascimento_controller.text =
+                controller.datanascimento_controller.text =
                     DateFormat('dd/MM/yyyy').format(dataSelecionada!);
               }
               Navigator.of(context).pop();

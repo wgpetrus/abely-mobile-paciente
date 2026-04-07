@@ -5,52 +5,52 @@ import 'package:get/get.dart';
 class HistoricoPagamentoController extends GetxController {
   final pagamentos = <Map<String, dynamic>>[].obs;
   final pagamentos_exibidos = <Map<String, dynamic>>[].obs;
-  final carregando = false.obs;
+  final is_loading = false.obs;
   final aba_atual = 0.obs;
   final status_filtro = 'Todos'.obs;
 
   @override
   void onInit() {
     super.onInit();
-    carregar_pagamentos();
+    carregarPagamentos();
   }
 
   /// Carrega pagamentos do MockData com simulação de delay.
-  Future<void> carregar_pagamentos() async {
-    carregando.value = true;
+  Future<void> carregarPagamentos() async {
+    is_loading.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
     final todos_pagamentos = MockData.getPagamentosByPaciente('user123');
     pagamentos.value = todos_pagamentos;
     
-    _filtrar_por_aba();
+    _filtrarPorAba();
 
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Filtra pagamentos por status baseado na aba selecionada.
-  void filtrar_por_status(String status) {
+  void filtrarPorStatus(String status) {
     status_filtro.value = status;
-    _filtrar_por_aba();
+    _filtrarPorAba();
   }
 
   /// Filtra pagamentos por aba selecionada.
-  void _filtrar_por_aba() {
+  void _filtrarPorAba() {
     if (status_filtro.value == 'Todos') {
       pagamentos_exibidos.value = List.from(pagamentos);
     } else {
-      final status_mapeado = _mapear_status_para_filtro(status_filtro.value);
+      final status_mapeado = _mapearStatusParaFiltro(status_filtro.value);
       pagamentos_exibidos.value = pagamentos
           .where((p) => p['status'] == status_mapeado)
           .toList();
     }
 
-    ordenar_por_data();
+    ordenarPorData();
   }
 
   /// Mapeia nome da aba (plural) para status do MockData (singular).
-  String _mapear_status_para_filtro(String nomeAba) {
+  String _mapearStatusParaFiltro(String nomeAba) {
     switch (nomeAba) {
       case 'Pagos':
         return 'pago';
@@ -64,7 +64,7 @@ class HistoricoPagamentoController extends GetxController {
   }
 
   /// Ordena pagamentos por data decrescente (mais recente primeiro).
-  void ordenar_por_data() {
+  void ordenarPorData() {
     pagamentos_exibidos.sort((a, b) {
       final data_a = a['dataPagamento'] as DateTime?;
       final data_b = b['dataPagamento'] as DateTime?;
@@ -79,7 +79,7 @@ class HistoricoPagamentoController extends GetxController {
   }
 
   /// Navega para detalhes do pagamento (callback para view).
-  void navegar_para_detalhes(String paymentId) {
+  void navegarParaDetalhes(String paymentId) {
     // view vai chamar Get.to() com DetalhesPagamentoView
   }
 }

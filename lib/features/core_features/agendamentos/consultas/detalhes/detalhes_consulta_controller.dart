@@ -5,7 +5,7 @@ import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 
 /// Gerencia o estado e fluxo da tela de detalhes da consulta realizada.
 class DetalhesConsultaController extends GetxController {
-  final carregando = false.obs;
+  final is_loading = false.obs;
   final Rx<Map<String, dynamic>?> agendamento = Rx<Map<String, dynamic>?>(null);
   final Rx<Map<String, dynamic>?> medico = Rx<Map<String, dynamic>?>(null);
 
@@ -16,13 +16,13 @@ class DetalhesConsultaController extends GetxController {
     super.onInit();
     agendamento_id = Get.arguments as String?;
     if (agendamento_id != null) {
-      carregar_consulta();
+      carregarConsulta();
     }
   }
 
   /// Carrega dados da consulta realizada e médico associado.
-  void carregar_consulta() {
-    carregando.value = true;
+  void carregarConsulta() {
+    is_loading.value = true;
 
     final agendamento_data = MockData.getAgendamentoById(agendamento_id!);
     if (agendamento_data != null) {
@@ -31,24 +31,24 @@ class DetalhesConsultaController extends GetxController {
       medico.value = medico_data;
     }
 
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Navega para agendamento com o mesmo médico.
-  void agendar_novamente() {
+  void agendarNovamente() {
     if (medico.value == null) return;
 
     Get.to(() => const AgendarConsultaView(), arguments: medico.value!['id']);
   }
 
   /// Abre avaliação da consulta (implementação futura).
-  void avaliar_consulta() {
+  void avaliarConsulta() {
     // TODO: Implementar tela de avaliação
     AbelySnackbar.info('Funcionalidade de avaliação será implementada em breve');
   }
 
   /// Visualiza receita completa (implementação futura).
-  void ver_receita() {
+  void verReceita() {
     // TODO: Implementar visualização de receita
     AbelySnackbar.info('Visualização de receita será implementada em breve');
   }

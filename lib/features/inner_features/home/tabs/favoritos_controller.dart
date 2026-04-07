@@ -6,34 +6,34 @@ import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Favoritos.
 class FavoritosController extends GetxController {
-  final carregando = true.obs;
+  final is_loading = true.obs;
   final medicos_favoritos = <Map<String, dynamic>>[].obs;
 
   @override
   void onInit() {
     super.onInit();
-    carregar_favoritos();
+    carregarFavoritos();
   }
 
   /// Carrega médicos favoritos do mock data.
-  Future<void> carregar_favoritos() async {
-    carregando.value = true;
+  Future<void> carregarFavoritos() async {
+    is_loading.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
     medicos_favoritos.value = MockData.getMedicosFavoritos();
 
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Remove médico dos favoritos.
-  void remover_favorito(String medicoId) {
-    MockData.toggle_favorito(medicoId);
+  void removerFavorito(String medicoId) {
+    MockData.toggleFavorito(medicoId);
     medicos_favoritos.value = MockData.getMedicosFavoritos();
   }
 
   /// Navega para perfil do médico.
-  void navegar_para_perfil_medico(String medicoId) {
+  void navegarParaPerfilMedico(String medicoId) {
     Get.to(
       () => const PerfilMedicoView(),
       arguments: medicoId,
@@ -41,7 +41,7 @@ class FavoritosController extends GetxController {
   }
 
   /// Navega para agendamento de consulta.
-  void navegar_para_agendamento(String medicoId) {
+  void navegarParaAgendamento(String medicoId) {
     Get.to(
       () => const AgendarConsultaView(),
       arguments: medicoId,
@@ -49,10 +49,10 @@ class FavoritosController extends GetxController {
   }
 
   /// Navega para aba Profissionais.
-  void navegar_para_profissionais() {
+  void navegarParaProfissionais() {
     try {
       final homeController = Get.find<HomeController>();
-      homeController.mudar_aba(1); // índice 1 = aba Profissionais
+      homeController.mudarAba(1); // índice 1 = aba Profissionais
     } catch (e) {
       // fallback silencioso se HomeController não estiver registrado
     }

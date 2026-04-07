@@ -7,7 +7,7 @@ import 'package:abely/core/widgets/dialogs/dialog_widget.dart';
 class CancelarAgendamentoController extends GetxController {
   final agendamento = Rxn<Map<String, dynamic>>();
   final medico = Rxn<Map<String, dynamic>>();
-  final carregando = false.obs;
+  final is_loading = false.obs;
 
   @override
   void onInit() {
@@ -23,10 +23,9 @@ class CancelarAgendamentoController extends GetxController {
   }
 
   /// Cancela o agendamento.
-  Future<void> cancelar_agendamento(BuildContext context) async {
-    carregando.value = true;
+  Future<void> cancelarAgendamento(BuildContext context) async {
+    is_loading.value = true;
     
-    // Simula cancelamento
     await Future.delayed(Duration(seconds: 1));
     
     // TODO: Implementar reembolso automático ao cancelar consulta paga
@@ -41,7 +40,7 @@ class CancelarAgendamentoController extends GetxController {
     // Motivo: Pagamento é feito no momento do agendamento, então cancelamento deve gerar reembolso automático
     // Referência: Estratégia 1 de UX para reembolso (discussão com usuário)
     
-    carregando.value = false;
+    is_loading.value = false;
 
     if (context.mounted) {
       await AbelyDialog.show(
@@ -51,7 +50,6 @@ class CancelarAgendamentoController extends GetxController {
         ),
       );
 
-      // Navega para Home (aba Agendamentos, tab Cancelados)
       Get.back(); // Fecha a tela de cancelamento
       Get.back(); // Volta para a tela anterior (detalhes ou lista)
     }

@@ -45,7 +45,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
               Expanded(
                 child: AbelyButton.secondary(
                   text: 'Voltar',
-                  onPressed: controller.pagina_anterior,
+                  onPressed: controller.paginaAnterior,
                 ),
               ),
               AbelySpacer.horizontalMedium(),
@@ -53,7 +53,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
                 child: Obx(() => AbelyButton.primary(
                       text: 'Confirmar',
                       onPressed: () => _confirmarReagendamento(context, controller),
-                      isLoading: controller.carregando.value,
+                      isLoading: controller.is_loading.value,
                     )),
               ),
             ],
@@ -191,7 +191,7 @@ class ReagendarConfirmarPage extends StatelessWidget {
 
   Future<void> _confirmarReagendamento(
       BuildContext context, AgendarConsultaController controller) async {
-    await controller.confirmar_reagendamento();
+    await controller.confirmarReagendamento();
 
     if (context.mounted) {
       await AbelyDialog.show(

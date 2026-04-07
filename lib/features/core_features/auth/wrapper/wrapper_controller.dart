@@ -18,22 +18,22 @@ class WrapperController extends GetxController {
   final _authRepository = AuthRepository();
   
   /// Verifica se está em modo de desenvolvimento
-  bool get _modo_desenvolvimento {
-    final dev_mode = dotenv.env['DEV_MODE']?.toLowerCase();
-    return dev_mode == 'true';
+  bool get _is_dev_mode {
+    final modo_dev = dotenv.env['DEV_MODE']?.toLowerCase();
+    return modo_dev == 'true';
   }
   @override
   void onInit() {
     super.onInit();
-    _verificar_estado_usuario();
+    _verificarEstadoUsuario();
   }
 
   /// Verifica o estado do usuário e navega para a rota apropriada
-  Future<void> _verificar_estado_usuario() async {
+  Future<void> _verificarEstadoUsuario() async {
     await Future.delayed(const Duration(seconds: 2));
 
     // Modo de desenvolvimento: pula autenticação
-    if (_modo_desenvolvimento) {
+    if (_is_dev_mode) {
       Logger.aviso(
         '[WrapperController] modo de desenvolvimento ativo — '
         'pulando verificação de autenticação',
@@ -42,19 +42,19 @@ class WrapperController extends GetxController {
       return;
     }
 
-    final idioma_configurado = await _verificar_idioma_configurado();
+    final idioma_configurado = await _verificarIdiomaConfigurado();
     if (!idioma_configurado) {
       Get.off(() => const IdiomaView());
       return;
     }
 
-    final autenticado = await _verificar_autenticacao();
+    final autenticado = await _verificarAutenticacao();
     if (!autenticado) {
       Get.offAll(() => const LoginView());
       return;
     }
 
-    final perfil_completo = await _verificar_perfil_completo();
+    final perfil_completo = await _verificarPerfilCompleto();
     if (!perfil_completo) {
       // Setup ainda não implementado, navegando direto para Home
       // quando implementar, descomentar linha abaixo
@@ -68,17 +68,17 @@ class WrapperController extends GetxController {
 
   /// Verifica se idioma já configurado
   /// Retorna true se já configurou, false caso contrário
-  Future<bool> _verificar_idioma_configurado() async {
+  Future<bool> _verificarIdiomaConfigurado() async {
     return PreferencesHelper.idioma_foi_configurado();
   }
 
   /// Verifica se usuário está autenticado via Amplify
-  Future<bool> _verificar_autenticacao() async {
-    return await _authRepository.esta_autenticado();
+  Future<bool> _verificarAutenticacao() async {
+    return await _authRepository.estaAutenticado();
   }
 
   /// Verifica se perfil do usuário está completo
-  Future<bool> _verificar_perfil_completo() async {
+  Future<bool> _verificarPerfilCompleto() async {
     // backend ainda não implementou endpoint de verificação de perfil
     // quando implementar, consultar Firestore/API para verificar campos obrigatórios
     // campos a verificar: nome, telefone, data_nascimento, endereco, documento

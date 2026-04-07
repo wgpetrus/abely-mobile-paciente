@@ -19,7 +19,6 @@ class SucessoPagamentoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Recebe dados do agendamento via Get.arguments
     final agendamento = Get.arguments as Map<String, dynamic>?;
 
     return Scaffold(
@@ -31,8 +30,6 @@ class SucessoPagamentoView extends StatelessWidget {
             children: [
               AbelySpacer.xlarge(),
               AbelySpacer.large(),
-              
-              // Ícone grande de sucesso
               Icon(
                 FluentIcons.checkmark_circle_24_filled,
                 size: 80,
@@ -40,16 +37,12 @@ class SucessoPagamentoView extends StatelessWidget {
               ),
               
               AbelySpacer.large(),
-              
-              // Título
               AbelyTitle(
                 text: 'Agendamento Confirmado!',
                 alignment: TextAlign.center,
               ),
               
               AbelySpacer.medium(),
-              
-              // Texto descritivo
               Text(
                 'Seu agendamento foi confirmado com sucesso. '
                 'Você receberá um e-mail com os detalhes da consulta.',
@@ -60,8 +53,6 @@ class SucessoPagamentoView extends StatelessWidget {
               ),
               
               AbelySpacer.xlarge(),
-              
-              // Card com resumo do agendamento
               if (agendamento != null) ...[
                 AbelyCard(
                   hasShadow: true,
@@ -69,7 +60,6 @@ class SucessoPagamentoView extends StatelessWidget {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
-                        // Badge de status
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -81,16 +71,12 @@ class SucessoPagamentoView extends StatelessWidget {
                         ),
                         
                         AbelySpacer.medium(),
-                        
-                        // Avatar do médico
                         AbelyAvatar.large(
                           imageUrl: agendamento['medicoFoto'],
                           name: agendamento['medicoNome'] ?? '',
                         ),
                         
                         AbelySpacer.small(),
-                        
-                        // Nome do médico
                         Text(
                           agendamento['medicoNome'] ?? '',
                           style: Get.textTheme.titleMedium?.copyWith(
@@ -100,8 +86,6 @@ class SucessoPagamentoView extends StatelessWidget {
                         ),
                         
                         AbelySpacer.small(),
-                        
-                        // Especialidade
                         Text(
                           agendamento['especialidade'] ?? '',
                           style: Get.textTheme.bodyMedium?.copyWith(
@@ -111,8 +95,6 @@ class SucessoPagamentoView extends StatelessWidget {
                         ),
                         
                         AbelySpacer.medium(),
-                        
-                        // Data e hora
                         Row(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -141,8 +123,6 @@ class SucessoPagamentoView extends StatelessWidget {
                         ),
                         
                         AbelySpacer.medium(),
-                        
-                        // Valor
                         if (agendamento['valor'] != null) ...[
                           Text(
                             'Valor pago',
@@ -166,8 +146,6 @@ class SucessoPagamentoView extends StatelessWidget {
               ],
               
               AbelySpacer.xlarge(),
-              
-              // Botão Ver Meus Agendamentos
               AbelyButton.primary(
                 text: 'Ver Meus Agendamentos',
                 onPressed: () => Get.offAll(
@@ -178,8 +156,6 @@ class SucessoPagamentoView extends StatelessWidget {
               ),
               
               AbelySpacer.medium(),
-              
-              // Botão Voltar para Início
               AbelyButton.text(
                 text: 'Voltar para Início',
                 onPressed: () => Get.offAll(

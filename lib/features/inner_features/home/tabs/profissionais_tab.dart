@@ -24,7 +24,7 @@ class ProfissionaisTab extends StatelessWidget {
 
     return Obx(
       () {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
@@ -46,14 +46,14 @@ class ProfissionaisTab extends StatelessWidget {
                   Expanded(
                     child: AbelySearchField(
                       hint: 'Buscar médicos',
-                      onChanged: controller.atualizar_busca,
-                      onSubmit: (_) => controller.navegar_para_busca_avancada(),
+                      onChanged: controller.atualizarBusca,
+                      onSubmit: (_) => controller.navegarParaBuscaAvancada(),
                     ),
                   ),
                   AbelySpacer.horizontalMedium(),
                   AbelyIconButton(
                     icon: FluentIcons.options_24_regular,
-                    onPressed: () => _abrir_filtros(context, controller),
+                    onPressed: () => _abrirFiltros(context, controller),
                   ),
                 ],
               ),
@@ -68,7 +68,7 @@ class ProfissionaisTab extends StatelessWidget {
                       icon: FluentIcons.doctor_24_regular,
                       message: 'Nenhum médico encontrado',
                       actionText: 'Limpar filtros',
-                      onActionTap: controller.limpar_filtros,
+                      onActionTap: controller.limparFiltros,
                     )
                   : GridView.builder(
                       padding: const EdgeInsets.all(12),
@@ -92,9 +92,9 @@ class ProfissionaisTab extends StatelessWidget {
                           rating: medico['avaliacao'].toDouble(),
                           isFavorite: is_favorito,
                           onTap: () =>
-                              controller.navegar_para_perfil_medico(medico['id']),
+                              controller.navegarParaPerfilMedico(medico['id']),
                           onFavoriteTap: () =>
-                              controller.toggle_favorito(medico['id']),
+                              controller.toggleFavorito(medico['id']),
                         );
                       },
                     ),
@@ -106,7 +106,7 @@ class ProfissionaisTab extends StatelessWidget {
   }
 
   /// Abre bottom sheet de filtros avançados.
-  void _abrir_filtros(BuildContext context, ProfissionaisController controller) {
+  void _abrirFiltros(BuildContext context, ProfissionaisController controller) {
     AbelyBottomSheet.multiPage(
       context: context,
       pages: [
@@ -117,7 +117,7 @@ class ProfissionaisTab extends StatelessWidget {
 
   /// Constrói ícone de notificações com badge de contagem.
   Widget _buildNotificationIcon() {
-    final contagem_nao_lidas = MockData.get_contagem_notificacoes_nao_lidas();
+    final contagem_naolidas = MockData.get_contagem_notificacoes_nao_lidas();
     
     return Stack(
       clipBehavior: Clip.none,
@@ -127,7 +127,7 @@ class ProfissionaisTab extends StatelessWidget {
           color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificacoesView()),
         ),
-        if (contagem_nao_lidas > 0)
+        if (contagem_naolidas > 0)
           Positioned(
             right: 0,
             top: 0,
@@ -142,7 +142,7 @@ class ProfissionaisTab extends StatelessWidget {
                 minHeight: 18,
               ),
               child: Text(
-                contagem_nao_lidas > 99 ? '99+' : contagem_nao_lidas.toString(),
+                contagem_naolidas > 99 ? '99+' : contagem_naolidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
                   color: Get.theme.colorScheme.onError,
                   fontSize: 10,

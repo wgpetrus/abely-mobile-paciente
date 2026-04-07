@@ -10,47 +10,47 @@ class ConfiguracoesController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    carregar_configuracoes();
+    carregarConfiguracoes();
   }
 
   /// Carrega configurações do mock data.
-  void carregar_configuracoes() {
+  void carregarConfiguracoes() {
     final preferencias = MockData.usuario['preferencias'] as Map<String, dynamic>;
     notificacoes_push.value = preferencias['notificacoes'] ?? false;
     notificacoes_email.value = preferencias['emailMarketing'] ?? false;
   }
 
   /// Alterna notificações push.
-  void alternar_notificacoes_push(bool valor) {
+  void alternarNotificacoesPush(bool valor) {
     notificacoes_push.value = valor;
-    salvar_configuracao('notificacoes', valor);
+    salvarConfiguracao('notificacoes', valor);
   }
 
   /// Alterna notificações email.
-  void alternar_notificacoes_email(bool valor) {
+  void alternarNotificacoesEmail(bool valor) {
     notificacoes_email.value = valor;
-    salvar_configuracao('emailMarketing', valor);
+    salvarConfiguracao('emailMarketing', valor);
   }
 
   /// Salva configuração no mock data.
-  void salvar_configuracao(String chave, dynamic valor) {
+  void salvarConfiguracao(String chave, dynamic valor) {
     final preferencias = MockData.usuario['preferencias'] as Map<String, dynamic>;
     preferencias[chave] = valor;
     AbelySnackbar.success('Configuração salva com sucesso');
   }
 
   /// Navega para seleção de idioma (futuro).
-  void navegar_para_idioma() {
+  void navegarParaIdioma() {
     AbelySnackbar.info('Seleção de idioma em breve');
   }
 
   /// Navega para seleção de tema (futuro).
-  void navegar_para_tema() {
+  void navegarParaTema() {
     AbelySnackbar.info('Seleção de tema em breve');
   }
 
   /// Navega para configurações de privacidade (futuro).
-  void navegar_para_privacidade() {
+  void navegarParaPrivacidade() {
     AbelySnackbar.info('Configurações de privacidade em breve');
   }
 }

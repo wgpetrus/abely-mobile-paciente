@@ -23,9 +23,8 @@ class AuthRepository {
   /// Usa configuração de AmplifyConfig carregada do .env.
   ///
   /// Throws [AmplifyException] se houver erro na inicialização.
-  Future<void> inicializar_amplify() async {
+  Future<void> inicializarAmplify() async {
     try {
-      // Verificar se configuração está presente
       if (!config.AmplifyConfig.configurado) {
         Logger.erro(
           '[AuthRepository] configuração do Amplify incompleta — '
@@ -34,15 +33,13 @@ class AuthRepository {
         throw Exception('Configuração do Amplify incompleta');
       }
 
-      // Verificar se já foi configurado
       if (Amplify.isConfigured) {
         Logger.info('[AuthRepository] Amplify já configurado');
         return;
       }
 
-      // Adicionar plugin de autenticação
-      final auth_plugin = AmplifyAuthCognito();
-      await Amplify.addPlugin(auth_plugin);
+      final plugin_auth = AmplifyAuthCognito();
+      await Amplify.addPlugin(plugin_auth);
 
       // backend ainda não forneceu amplify_outputs.json
       // usando configuração manual do AmplifyConfig por enquanto
@@ -61,14 +58,14 @@ class AuthRepository {
   ///
   /// Fluxo: Custom Auth (sem senha)
   /// - Backend envia código OTP para o email
-  /// - Retorna AuthResultado com precisaConfirmacao = true
+  /// - Retorna AuthResultado com precisa_confirmacao = true
   ///
   /// Parâmetros:
   /// - email: Email do usuário
   /// - atributos: Map com atributos do Cognito (name, phone_number, etc)
   ///
   /// Retorna AuthResultado indicando sucesso ou erro.
-  Future<AuthResultado> registrar_com_email(
+  Future<AuthResultado> registrarComEmail(
     String email,
     Map<String, String> atributos,
   ) async {
@@ -78,29 +75,28 @@ class AuthRepository {
       
       Logger.info('[AuthRepository] tentativa de registro — email: $email');
 
-      // Converter atributos para formato do Cognito
-      final user_attributes = <AuthUserAttributeKey, String>{};
+      final atributos_usuario = <AuthUserAttributeKey, String>{};
       
       if (atributos.containsKey('name')) {
-        user_attributes[AuthUserAttributeKey.name] = atributos['name']!;
+        atributos_usuario[AuthUserAttributeKey.name] = atributos['name']!;
       }
       if (atributos.containsKey('phone_number')) {
-        user_attributes[AuthUserAttributeKey.phoneNumber] =
+        atributos_usuario[AuthUserAttributeKey.phoneNumber] =
             atributos['phone_number']!;
       }
       if (atributos.containsKey('birthdate')) {
-        user_attributes[AuthUserAttributeKey.birthdate] =
+        atributos_usuario[AuthUserAttributeKey.birthdate] =
             atributos['birthdate']!;
       }
       if (atributos.containsKey('address')) {
-        user_attributes[AuthUserAttributeKey.address] = atributos['address']!;
+        atributos_usuario[AuthUserAttributeKey.address] = atributos['address']!;
       }
 
       final resultado = await Amplify.Auth.signUp(
         username: email,
         password: '', // Custom Auth não usa senha
         options: SignUpOptions(
-          userAttributes: user_attributes,
+          userAttributes: atributos_usuario,
         ),
       );
 
@@ -112,8 +108,8 @@ class AuthRepository {
           '[AuthRepository] registro requer confirmação — email: $email',
         );
         return AuthResultado.sucesso(
-          precisaConfirmacao: true,
-          userId: resultado.userId,
+          precisa_confirmacao: true,
+          user_id: resultado.userId,
         );
       }
     } on AuthException catch (e) {
@@ -132,14 +128,14 @@ class AuthRepository {
   ///
   /// Fluxo:
   /// - Backend envia código OTP para o email
-  /// - Retorna AuthResultado com precisaConfirmacao = true
+  /// - Retorna AuthResultado com precisa_confirmacao = true
   /// - Controller deve abrir bottomsheet de OTP
   ///
   /// Parâmetros:
   /// - email: Email do usuário
   ///
   /// Retorna AuthResultado indicando sucesso ou erro.
-  Future<AuthResultado> login_com_email(String email) async {
+  Future<AuthResultado> loginComEmail(String email) async {
     try {
       // backend ainda não configurou Custom Auth Flow e Lambda triggers completamente
       // quando configurado, Lambda enviará OTP automaticamente para o email
@@ -158,14 +154,14 @@ class AuthRepository {
           '[AuthRepository] login concluído — userId: ${usuario.userId}',
         );
         return AuthResultado.sucesso(
-          userId: usuario.userId,
+          user_id: usuario.userId,
           usuario: usuario,
         );
       } else {
         Logger.info(
           '[AuthRepository] login requer confirmação OTP — email: $email',
         );
-        return AuthResultado.sucesso(precisaConfirmacao: true);
+        return AuthResultado.sucesso(precisa_confirmacao: true);
       }
     } on AuthException catch (e) {
       final mensagem = ErroTradutor.traduzir(e.message);
@@ -181,22 +177,21 @@ class AuthRepository {
 
   /// Confirma código OTP enviado por email.
   ///
-  /// Usado após registrar_com_email() ou login_com_email()
-  /// quando precisaConfirmacao = true.
+  /// Usado após registrarComEmail() ou loginComEmail()
+  /// quando precisa_confirmacao = true.
   ///
   /// Parâmetros:
   /// - email: Email do usuário
   /// - codigo: Código OTP de 5 dígitos
   ///
   /// Retorna AuthResultado indicando sucesso ou erro.
-  Future<AuthResultado> confirmar_codigo(String email, String codigo) async {
+  Future<AuthResultado> confirmarCodigo(String email, String codigo) async {
     try {
       // backend ainda não definiu se usa confirmSignUp ou confirmSignIn
       // estrutura pode mudar quando Custom Auth Flow estiver completo
       
       Logger.info('[AuthRepository] tentativa de confirmação — email: $email');
 
-      // Para signup
       final resultado = await Amplify.Auth.confirmSignUp(
         username: email,
         confirmationCode: codigo,
@@ -227,7 +222,7 @@ class AuthRepository {
   ///
   /// Backend ainda não configurou provider Google no Cognito.
   /// Requer configuração de OAuth Client ID no console AWS.
-  Future<AuthResultado> login_com_google() async {
+  Future<AuthResultado> loginComGoogle() async {
     try {
       Logger.info('[AuthRepository] tentativa de login com Google');
 
@@ -255,7 +250,7 @@ class AuthRepository {
   ///
   /// Backend ainda não configurou provider Apple no Cognito.
   /// Requer configuração de Service ID, Team ID e Key ID no console AWS.
-  Future<AuthResultado> login_com_apple() async {
+  Future<AuthResultado> loginComApple() async {
     try {
       Logger.info('[AuthRepository] tentativa de login com Apple');
 
@@ -284,7 +279,7 @@ class AuthRepository {
   /// Backend ainda não configurou provider Facebook/Instagram no Cognito.
   /// Requer configuração de App ID e App Secret no console AWS.
   /// Instagram usa a mesma API do Facebook.
-  Future<AuthResultado> login_com_facebook() async {
+  Future<AuthResultado> loginComFacebook() async {
     try {
       Logger.info('[AuthRepository] tentativa de login com Instagram');
 
@@ -325,7 +320,7 @@ class AuthRepository {
   /// Verifica se existe usuário autenticado.
   ///
   /// Retorna true se há sessão ativa, false caso contrário.
-  Future<bool> esta_autenticado() async {
+  Future<bool> estaAutenticado() async {
     try {
       final session = await Amplify.Auth.fetchAuthSession();
       return session.isSignedIn;
@@ -340,7 +335,7 @@ class AuthRepository {
   /// Obtém usuário autenticado atual.
   ///
   /// Retorna AuthUser se autenticado, null caso contrário.
-  Future<AuthUser?> obter_usuario_atual() async {
+  Future<AuthUser?> obterUsuarioAtual() async {
     try {
       final usuario = await Amplify.Auth.getCurrentUser();
       Logger.info(

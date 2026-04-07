@@ -33,7 +33,7 @@ class ConfiguracoesView extends StatelessWidget {
           Obx(() => AbelySwitch(
             label: 'Notificações Push',
             value: controller.notificacoes_push.value,
-            onChanged: controller.alternar_notificacoes_push,
+            onChanged: controller.alternarNotificacoesPush,
           )),
           
           AbelySpacer.small(),
@@ -41,7 +41,7 @@ class ConfiguracoesView extends StatelessWidget {
           Obx(() => AbelySwitch(
             label: 'Notificações por Email',
             value: controller.notificacoes_email.value,
-            onChanged: controller.alternar_notificacoes_email,
+            onChanged: controller.alternarNotificacoesEmail,
           )),
           
           AbelySpacer.medium(),
@@ -64,7 +64,7 @@ class ConfiguracoesView extends StatelessWidget {
               FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
-            onTap: controller.navegar_para_idioma,
+            onTap: controller.navegarParaIdioma,
           ),
           
           AbelySpacer.small(),
@@ -80,7 +80,7 @@ class ConfiguracoesView extends StatelessWidget {
               FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
-            onTap: controller.navegar_para_tema,
+            onTap: controller.navegarParaTema,
           ),
           
           AbelySpacer.medium(),
@@ -103,7 +103,7 @@ class ConfiguracoesView extends StatelessWidget {
               FluentIcons.chevron_right_24_regular,
               size: 16,
             ),
-            onTap: controller.navegar_para_privacidade,
+            onTap: controller.navegarParaPrivacidade,
           ),
         ],
       ),

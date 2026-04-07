@@ -33,7 +33,7 @@ class HistoricoPagamentoView extends StatelessWidget {
           _buildTabBar(controller),
           Expanded(
             child: Obx(() {
-              if (controller.carregando.value) {
+              if (controller.is_loading.value) {
                 return AbelyLoading.fullScreen();
               }
 
@@ -61,7 +61,7 @@ class HistoricoPagamentoView extends StatelessWidget {
         onTap: (index) {
           controller.aba_atual.value = index;
           final status = ['Todos', 'Pagos', 'Pendentes', 'Cancelados'][index];
-          controller.filtrar_por_status(status);
+          controller.filtrarPorStatus(status);
         },
       ),
     );
@@ -101,19 +101,15 @@ class HistoricoPagamentoView extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Row(
             children: [
-              // ícone do método de pagamento
               _buildPaymentMethodIcon(forma_pagamento),
               
               AbelySpacer.horizontalMedium(),
-              
-              // informações do pagamento
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // data do pagamento (destacada)
                     Text(
-                      _formatar_data(data_pagamento),
+                      _formatarData(data_pagamento),
                       style: Get.textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: Get.theme.colorScheme.primary,
@@ -121,8 +117,6 @@ class HistoricoPagamentoView extends StatelessWidget {
                     ),
                     
                     AbelySpacer.small(),
-                    
-                    // nome do médico
                     Text(
                       medico_nome,
                       style: Get.textTheme.bodyMedium?.copyWith(
@@ -131,8 +125,6 @@ class HistoricoPagamentoView extends StatelessWidget {
                     ),
                     
                     AbelySpacer.small(),
-                    
-                    // especialidade
                     Text(
                       especialidade,
                       style: Get.textTheme.bodySmall?.copyWith(
@@ -141,8 +133,6 @@ class HistoricoPagamentoView extends StatelessWidget {
                     ),
                     
                     AbelySpacer.small(),
-                    
-                    // valor e status
                     Row(
                       children: [
                         Text(
@@ -160,8 +150,6 @@ class HistoricoPagamentoView extends StatelessWidget {
                   ],
                 ),
               ),
-              
-              // ícone de navegação
               Icon(
                 FluentIcons.chevron_right_24_regular,
                 size: 16,
@@ -232,7 +220,7 @@ class HistoricoPagamentoView extends StatelessWidget {
   }
 
   /// Formata data para exibição.
-  String _formatar_data(DateTime? data) {
+  String _formatarData(DateTime? data) {
     if (data == null) {
       return 'Data não disponível';
     }

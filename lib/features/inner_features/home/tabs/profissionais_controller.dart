@@ -5,64 +5,64 @@ import 'package:get/get.dart';
 
 /// Gerencia o estado e fluxo da aba Profissionais.
 class ProfissionaisController extends GetxController {
-  final carregando = true.obs;
+  final is_loading = true.obs;
   final medicos_exibidos = <Map<String, dynamic>>[].obs;
   final texto_busca = ''.obs;
 
   // Estado dos filtros avançados
   final especialidade_selecionada = 'Todos'.obs;
   final avaliacao_minima = 0.0.obs;
-  final faixa_preco_min = 0.0.obs;
-  final faixa_preco_max = 1000.0.obs;
+  final faixapreco_min = 0.0.obs;
+  final faixapreco_max = 1000.0.obs;
   final dia_semana = Rx<String?>(null);
   final periodo = Rx<String?>(null);
 
   @override
   void onInit() {
     super.onInit();
-    carregar_medicos();
+    carregarMedicos();
   }
 
   /// Carrega médicos do mock data.
-  Future<void> carregar_medicos() async {
-    carregando.value = true;
+  Future<void> carregarMedicos() async {
+    is_loading.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
     medicos_exibidos.value = MockData.medicos;
 
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Seleciona especialidade para filtro.
-  void selecionar_especialidade(String especialidade) {
+  void selecionarEspecialidade(String especialidade) {
     especialidade_selecionada.value = especialidade;
   }
 
   /// Seleciona avaliação mínima para filtro.
-  void selecionar_avaliacao_minima(double avaliacao) {
+  void selecionarAvaliacaoMinima(double avaliacao) {
     avaliacao_minima.value = avaliacao;
   }
 
   /// Seleciona faixa de preço para filtro.
-  void selecionar_faixa_preco(double min, double max) {
-    faixa_preco_min.value = min;
-    faixa_preco_max.value = max;
+  void selecionarFaixaPreco(double min, double max) {
+    faixapreco_min.value = min;
+    faixapreco_max.value = max;
   }
 
   /// Seleciona dia da semana para filtro.
-  void selecionar_dia_semana(String? dia) {
+  void selecionarDiaSemana(String? dia) {
     dia_semana.value = dia;
   }
 
   /// Seleciona período para filtro.
-  void selecionar_periodo(String? periodoSelecionado) {
+  void selecionarPeriodo(String? periodoSelecionado) {
     periodo.value = periodoSelecionado;
   }
 
   /// Aplica filtros selecionados à lista de médicos.
-  Future<void> aplicar_filtros() async {
-    carregando.value = true;
+  Future<void> aplicarFiltros() async {
+    is_loading.value = true;
 
     await Future.delayed(const Duration(milliseconds: 500));
 
@@ -85,14 +85,14 @@ class ProfissionaisController extends GetxController {
     // filtro por faixa de preço
     resultado = resultado.where((medico) {
       final preco = medico['precoConsulta'] as double;
-      return preco >= faixa_preco_min.value && preco <= faixa_preco_max.value;
+      return preco >= faixapreco_min.value && preco <= faixapreco_max.value;
     }).toList();
 
     // filtro por disponibilidade de período
     if (periodo.value != null) {
       resultado = resultado.where((medico) {
         final horarios = medico['horariosDisponiveis'] as List<dynamic>;
-        return _verificar_disponibilidade_periodo(horarios, periodo.value!);
+        return _verificarDisponibilidadePeriodo(horarios, periodo.value!);
       }).toList();
     }
 
@@ -107,11 +107,11 @@ class ProfissionaisController extends GetxController {
     }
 
     medicos_exibidos.value = resultado;
-    carregando.value = false;
+    is_loading.value = false;
   }
 
   /// Verifica se há horários disponíveis no período selecionado.
-  bool _verificar_disponibilidade_periodo(
+  bool _verificarDisponibilidadePeriodo(
       List<dynamic> horarios, String periodoSelecionado) {
     for (final horario in horarios) {
       final hora = int.parse(horario.toString().split(':')[0]);
@@ -128,11 +128,11 @@ class ProfissionaisController extends GetxController {
   }
 
   /// Limpa todos os filtros e restaura valores padrão.
-  void limpar_filtros() {
+  void limparFiltros() {
     especialidade_selecionada.value = 'Todos';
     avaliacao_minima.value = 0.0;
-    faixa_preco_min.value = 0.0;
-    faixa_preco_max.value = 1000.0;
+    faixapreco_min.value = 0.0;
+    faixapreco_max.value = 1000.0;
     dia_semana.value = null;
     periodo.value = null;
     texto_busca.value = '';
@@ -140,13 +140,13 @@ class ProfissionaisController extends GetxController {
   }
 
   /// Atualiza busca instantaneamente sem loading.
-  void atualizar_busca(String query) {
+  void atualizarBusca(String query) {
     texto_busca.value = query;
-    _filtrar_sem_loading();
+    _filtrarSemLoading();
   }
 
   /// Filtra lista instantaneamente sem loading fullscreen.
-  void _filtrar_sem_loading() {
+  void _filtrarSemLoading() {
     var resultado = List<Map<String, dynamic>>.from(MockData.medicos);
 
     // filtro por especialidade
@@ -166,14 +166,14 @@ class ProfissionaisController extends GetxController {
     // filtro por faixa de preço
     resultado = resultado.where((medico) {
       final preco = medico['precoConsulta'] as double;
-      return preco >= faixa_preco_min.value && preco <= faixa_preco_max.value;
+      return preco >= faixapreco_min.value && preco <= faixapreco_max.value;
     }).toList();
 
     // filtro por disponibilidade de período
     if (periodo.value != null) {
       resultado = resultado.where((medico) {
         final horarios = medico['horariosDisponiveis'] as List<dynamic>;
-        return _verificar_disponibilidade_periodo(horarios, periodo.value!);
+        return _verificarDisponibilidadePeriodo(horarios, periodo.value!);
       }).toList();
     }
 
@@ -191,18 +191,18 @@ class ProfissionaisController extends GetxController {
   }
 
   /// Toggle favorito do médico.
-  void toggle_favorito(String medicoId) {
-    MockData.toggle_favorito(medicoId);
+  void toggleFavorito(String medicoId) {
+    MockData.toggleFavorito(medicoId);
     medicos_exibidos.refresh();
   }
 
   /// Navega para busca avançada de médicos.
-  void navegar_para_busca_avancada() {
+  void navegarParaBuscaAvancada() {
     Get.to(() => const BuscarMedicosView());
   }
 
   /// Navega para perfil do médico.
-  void navegar_para_perfil_medico(String medicoId) {
+  void navegarParaPerfilMedico(String medicoId) {
     Get.to(
       () => const PerfilMedicoView(),
       arguments: medicoId,

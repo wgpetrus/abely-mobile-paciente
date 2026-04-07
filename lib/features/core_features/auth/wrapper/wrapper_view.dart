@@ -22,7 +22,6 @@ class WrapperView extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            // logo do app centralizado
             SvgPicture.asset(
               'lib/assets/images/logo/abely-logo.svg',
               width: 70,

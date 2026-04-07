@@ -8,7 +8,7 @@ class ClinicaModel {
   final String whatsapp;
   final Map<String, String> horario_funcionamento;
   final LatLng coordenadas;
-  final String google_maps_link;
+  final String googlemaps_link;
 
   const ClinicaModel({
     required this.nome,
@@ -17,7 +17,7 @@ class ClinicaModel {
     required this.whatsapp,
     required this.horario_funcionamento,
     required this.coordenadas,
-    required this.google_maps_link,
+    required this.googlemaps_link,
   });
 
   /// Retorna endereço formatado em uma linha.

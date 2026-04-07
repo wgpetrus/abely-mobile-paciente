@@ -22,7 +22,7 @@ class HomeView extends StatelessWidget {
     if (Get.arguments != null && Get.arguments is Map<String, dynamic>) {
       final args = Get.arguments as Map<String, dynamic>;
       if (args.containsKey('indiceInicial')) {
-        controller.mudar_aba(args['indiceInicial'] as int);
+        controller.mudarAba(args['indiceInicial'] as int);
       }
     }
 
@@ -32,7 +32,7 @@ class HomeView extends StatelessWidget {
             ? AppColors.backgroundDark 
             : AppColors.primary50,
         body: IndexedStack(
-          index: controller.indice_atual.value,
+          index: controller.current_index.value,
           children: const [
             InicioTab(),
             SizedBox.shrink(),
@@ -42,7 +42,7 @@ class HomeView extends StatelessWidget {
           ],
         ),
         bottomNavigationBar: AbelyBottomNav(
-          currentIndex: controller.indice_atual.value,
+          currentIndex: controller.current_index.value,
           items: [
             NavigationItem(
               icon: FluentIcons.home_24_regular,
@@ -67,7 +67,7 @@ class HomeView extends StatelessWidget {
           ],
           onTap: (index) {
             if (index == 0 || index == 4) {
-              controller.mudar_aba(index);
+              controller.mudarAba(index);
             } else {
               AbelySnackbar.info('Em desenvolvimento');
             }

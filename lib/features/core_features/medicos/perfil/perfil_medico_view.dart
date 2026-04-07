@@ -28,15 +28,15 @@ class PerfilMedicoView extends StatelessWidget {
         showBackButton: true,
         actions: [
           Obx(() => AbelyIconButton(
-                icon: controller.esta_favoritado.value
+                icon: controller.is_favorited.value
                     ? FluentIcons.heart_24_filled
                     : FluentIcons.heart_24_regular,
-                onPressed: controller.toggle_favorito,
+                onPressed: controller.toggleFavorito,
               )),
         ],
       ),
       body: Obx(() {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
@@ -66,7 +66,6 @@ class PerfilMedicoView extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Header com foto, nome e avaliação
               Center(
                 child: Column(
                   children: [
@@ -97,7 +96,6 @@ class PerfilMedicoView extends StatelessWidget {
 
               AbelySpacer.large(),
 
-              // Sobre
               if (medico['bio'] != null) ...[
                 AbelyTitle(text: 'Sobre'),
                 AbelySpacer.small(),
@@ -111,7 +109,6 @@ class PerfilMedicoView extends StatelessWidget {
                 AbelySpacer.medium(),
               ],
 
-              // Formação
               if (medico['formacao'] != null) ...[
                 AbelyTitle(text: 'Formação'),
                 AbelySpacer.small(),
@@ -137,7 +134,6 @@ class PerfilMedicoView extends StatelessWidget {
                 AbelySpacer.medium(),
               ],
 
-              // Experiência
               if (medico['experiencia'] != null) ...[
                 AbelyTitle(text: 'Experiência'),
                 AbelySpacer.small(),
@@ -161,7 +157,6 @@ class PerfilMedicoView extends StatelessWidget {
                 AbelySpacer.medium(),
               ],
 
-              // Horários disponíveis
               if (medico['horariosDisponiveis'] != null &&
                   (medico['horariosDisponiveis'] as List).isNotEmpty) ...[
                 AbelyTitle(text: 'Horários Disponíveis'),
@@ -186,7 +181,6 @@ class PerfilMedicoView extends StatelessWidget {
                 AbelySpacer.medium(),
               ],
 
-              // Valor da consulta
               if (medico['precoConsulta'] != null) ...[
                 AbelyTitle(text: 'Valor da Consulta'),
                 AbelySpacer.small(),
@@ -213,7 +207,6 @@ class PerfilMedicoView extends StatelessWidget {
                 AbelySpacer.medium(),
               ],
 
-              // Endereço
               if (medico['endereco'] != null) ...[
                 AbelyTitle(text: 'Endereço'),
                 AbelySpacer.small(),
@@ -240,7 +233,6 @@ class PerfilMedicoView extends StatelessWidget {
                 AbelySpacer.medium(),
               ],
 
-              // Telefone
               if (medico['telefone'] != null) ...[
                 AbelyTitle(text: 'Contato'),
                 AbelySpacer.small(),
@@ -264,10 +256,9 @@ class PerfilMedicoView extends StatelessWidget {
                 AbelySpacer.xlarge(),
               ],
 
-              // Botão de agendar
               AbelyButton.primary(
                 text: 'Agendar Consulta',
-                onPressed: controller.agendar_consulta,
+                onPressed: controller.agendarConsulta,
                 fullWidth: true,
               ),
 
@@ -282,7 +273,7 @@ class PerfilMedicoView extends StatelessWidget {
                 onPressed: () {
                   // Usa ID de agendamento mockado para teste
                   Get.to(() => const AvaliarAgendamentoView(
-                        appointment_id: '6',
+                        agendamento_id: '6',
                       ));
                 },
                 fullWidth: true,

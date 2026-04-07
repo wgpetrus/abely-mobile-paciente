@@ -30,7 +30,6 @@ class ReagendarAgendamentoView extends StatelessWidget {
 
         return Column(
           children: [
-            // Indicador de progresso
             Padding(
               padding: EdgeInsets.all(12),
               child: AbelyProgressIndicator(

@@ -8,9 +8,9 @@ import 'package:abely/core/widgets/dialogs/snackbar_widget.dart';
 /// Controller único para os dois fluxos de edição.
 class EditarPerfilController extends GetxController {
   // Controllers de informações pessoais
-  final nome_completo_controller = TextEditingController();
+  final nomecompleto_controller = TextEditingController();
   final cpf_controller = TextEditingController();
-  final data_nascimento_controller = TextEditingController();
+  final datanascimento_controller = TextEditingController();
   final telefone_controller = TextEditingController();
   
   // Controllers de endereço
@@ -26,30 +26,30 @@ class EditarPerfilController extends GetxController {
   final genero_selecionado = Rx<String?>(null);
   
   // Estado de carregamento
-  final carregando = false.obs;
+  final is_loading = false.obs;
   
   // Chave do formulário
   final form_key = GlobalKey<FormState>();
   
   // Documentos
-  final documento_frente_url = Rx<String?>(null);
-  final documento_verso_url = Rx<String?>(null);
-  final fazendo_upload_frente = false.obs;
-  final fazendo_upload_verso = false.obs;
-  final progresso_upload_frente = 0.0.obs;
-  final progresso_upload_verso = 0.0.obs;
+  final documentofrente_url = Rx<String?>(null);
+  final documentoverso_url = Rx<String?>(null);
+  final fazendoupload_frente = false.obs;
+  final fazendoupload_verso = false.obs;
+  final progressoupload_frente = 0.0.obs;
+  final progressoupload_verso = 0.0.obs;
   
   @override
   void onInit() {
     super.onInit();
-    carregar_dados_usuario();
+    carregarDadosUsuario();
   }
   
   @override
   void onClose() {
-    nome_completo_controller.dispose();
+    nomecompleto_controller.dispose();
     cpf_controller.dispose();
-    data_nascimento_controller.dispose();
+    datanascimento_controller.dispose();
     telefone_controller.dispose();
     cep_controller.dispose();
     rua_controller.dispose();
@@ -62,13 +62,13 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Carrega dados do usuário do mock para preencher os campos.
-  void carregar_dados_usuario() {
+  void carregarDadosUsuario() {
     final usuario = MockData.usuario;
     
     // Informações pessoais
-    nome_completo_controller.text = usuario['nomeCompleto'] ?? '';
+    nomecompleto_controller.text = usuario['nomeCompleto'] ?? '';
     cpf_controller.text = usuario['cpf'] ?? '';
-    data_nascimento_controller.text = _formatar_data(usuario['dataNascimento']);
+    datanascimento_controller.text = _formatarData(usuario['dataNascimento']);
     telefone_controller.text = usuario['telefone'] ?? '';
     genero_selecionado.value = usuario['genero'];
     
@@ -87,13 +87,13 @@ class EditarPerfilController extends GetxController {
     // Documentos
     final documentos = usuario['documentos'] as Map<String, dynamic>?;
     if (documentos != null) {
-      documento_frente_url.value = documentos['documentoFrente'];
-      documento_verso_url.value = documentos['documentoVerso'];
+      documentofrente_url.value = documentos['documentoFrente'];
+      documentoverso_url.value = documentos['documentoVerso'];
     }
   }
   
   /// Formata DateTime para string DD/MM/YYYY.
-  String _formatar_data(dynamic data) {
+  String _formatarData(dynamic data) {
     if (data == null) return '';
     if (data is! DateTime) return '';
     
@@ -105,7 +105,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Converte string de data DD/MM/YYYY para DateTime.
-  DateTime? _parse_data(String dataStr) {
+  DateTime? _parseData(String dataStr) {
     if (dataStr.isEmpty || dataStr.length != 10) return null;
     
     try {
@@ -123,20 +123,20 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Valida e salva informações pessoais.
-  Future<void> salvar_informacoes_pessoais() async {
+  Future<void> salvarInformacoesPessoais() async {
     if (!form_key.currentState!.validate()) {
       return;
     }
     
-    carregando.value = true;
+    is_loading.value = true;
     
     // Simula delay de salvamento
     await Future.delayed(const Duration(milliseconds: 500));
     
     // Salva dados no mock do usuário
-    MockData.usuario['nomeCompleto'] = nome_completo_controller.text;
+    MockData.usuario['nomeCompleto'] = nomecompleto_controller.text;
     MockData.usuario['cpf'] = cpf_controller.text;
-    MockData.usuario['dataNascimento'] = _parse_data(data_nascimento_controller.text);
+    MockData.usuario['dataNascimento'] = _parseData(datanascimento_controller.text);
     MockData.usuario['telefone'] = telefone_controller.text;
     MockData.usuario['genero'] = genero_selecionado.value;
     
@@ -150,14 +150,14 @@ class EditarPerfilController extends GetxController {
       'cidade': cidade_controller.text,
     };
     
-    carregando.value = false;
+    is_loading.value = false;
     
     AbelySnackbar.success('Perfil atualizado com sucesso!');
     Get.back();
   }
   
   /// Validador de campo obrigatório.
-  String? validar_campo_obrigatorio(String? valor) {
+  String? validarCampoObrigatorio(String? valor) {
     if (valor == null || valor.trim().isEmpty) {
       return 'Campo obrigatório';
     }
@@ -165,7 +165,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de CPF (formato básico).
-  String? validar_cpf(String? valor) {
+  String? validarCpf(String? valor) {
     if (valor == null || valor.isEmpty) {
       return 'CPF obrigatório';
     }
@@ -181,7 +181,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de data (formato básico).
-  String? validar_data(String? valor) {
+  String? validarData(String? valor) {
     if (valor == null || valor.isEmpty) {
       return 'Data obrigatória';
     }
@@ -190,7 +190,7 @@ class EditarPerfilController extends GetxController {
       return 'Data inválida';
     }
     
-    final data = _parse_data(valor);
+    final data = _parseData(valor);
     if (data == null) {
       return 'Data inválida';
     }
@@ -204,7 +204,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de telefone (formato básico).
-  String? validar_telefone(String? valor) {
+  String? validarTelefone(String? valor) {
     if (valor == null || valor.isEmpty) {
       return 'Telefone obrigatório';
     }
@@ -220,7 +220,7 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Validador de CEP (formato básico).
-  String? validar_cep(String? valor) {
+  String? validarCep(String? valor) {
     if (valor == null || valor.isEmpty) {
       return 'CEP obrigatório';
     }
@@ -236,53 +236,53 @@ class EditarPerfilController extends GetxController {
   }
   
   /// Simula upload de documento frente.
-  Future<void> upload_documento_frente() async {
-    fazendo_upload_frente.value = true;
-    progresso_upload_frente.value = 0.0;
+  Future<void> uploadDocumentoFrente() async {
+    fazendoupload_frente.value = true;
+    progressoupload_frente.value = 0.0;
     
     // Simula progresso de upload
     for (var i = 0; i <= 100; i += 10) {
       await Future.delayed(const Duration(milliseconds: 100));
-      progresso_upload_frente.value = i / 100;
+      progressoupload_frente.value = i / 100;
     }
     
     // Simula URL do documento após upload
-    documento_frente_url.value = 'https://storage.mock.com/documentos/frente_${DateTime.now().millisecondsSinceEpoch}.jpg';
-    fazendo_upload_frente.value = false;
+    documentofrente_url.value = 'https://storage.mock.com/documentos/frente_${DateTime.now().millisecondsSinceEpoch}.jpg';
+    fazendoupload_frente.value = false;
   }
   
   /// Simula upload de documento verso.
-  Future<void> upload_documento_verso() async {
-    fazendo_upload_verso.value = true;
-    progresso_upload_verso.value = 0.0;
+  Future<void> uploadDocumentoVerso() async {
+    fazendoupload_verso.value = true;
+    progressoupload_verso.value = 0.0;
     
     // Simula progresso de upload
     for (var i = 0; i <= 100; i += 10) {
       await Future.delayed(const Duration(milliseconds: 100));
-      progresso_upload_verso.value = i / 100;
+      progressoupload_verso.value = i / 100;
     }
     
     // Simula URL do documento após upload
-    documento_verso_url.value = 'https://storage.mock.com/documentos/verso_${DateTime.now().millisecondsSinceEpoch}.jpg';
-    fazendo_upload_verso.value = false;
+    documentoverso_url.value = 'https://storage.mock.com/documentos/verso_${DateTime.now().millisecondsSinceEpoch}.jpg';
+    fazendoupload_verso.value = false;
   }
   
   /// Salva documentos.
-  Future<void> salvar_documentos() async {
-    carregando.value = true;
+  Future<void> salvarDocumentos() async {
+    is_loading.value = true;
     
     // Simula delay de salvamento
     await Future.delayed(const Duration(milliseconds: 500));
     
     // Salva URLs dos documentos no mock do usuário
     MockData.usuario['documentos'] = {
-      'documentoFrente': documento_frente_url.value,
-      'documentoVerso': documento_verso_url.value,
+      'documentoFrente': documentofrente_url.value,
+      'documentoVerso': documentoverso_url.value,
       'tipoDocumento': 'RG',
       'numeroDocumento': MockData.usuario['documentos']?['numeroDocumento'] ?? '',
     };
     
-    carregando.value = false;
+    is_loading.value = false;
     
     AbelySnackbar.success('Documentos atualizados com sucesso!');
     Get.back();

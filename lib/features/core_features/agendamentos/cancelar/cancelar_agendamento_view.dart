@@ -39,7 +39,6 @@ class CancelarAgendamentoView extends StatelessWidget {
               AbelyTitle(text: 'Tem certeza que deseja cancelar este agendamento?'),
               AbelySpacer.large(),
               
-              // Card informativo sobre reembolso automático
               AbelyCard(
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,8 +91,8 @@ class CancelarAgendamentoView extends StatelessWidget {
                   Expanded(
                     child: Obx(() => AbelyButton.primary(
                           text: 'Sim, cancelar',
-                          onPressed: () => controller.cancelar_agendamento(context),
-                          isLoading: controller.carregando.value,
+                          onPressed: () => controller.cancelarAgendamento(context),
+                          isLoading: controller.is_loading.value,
                         )),
                   ),
                 ],

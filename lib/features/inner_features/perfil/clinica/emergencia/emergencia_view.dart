@@ -77,7 +77,7 @@ class EmergenciaView extends StatelessWidget {
                           Row(
                             children: [
                               Icon(
-                                _obter_icone_contato(contato['icone']),
+                                _obterIconeContato(contato['icone']),
                                 color: Get.theme.colorScheme.primary,
                                 size: 20,
                               ),
@@ -117,7 +117,7 @@ class EmergenciaView extends StatelessWidget {
                               if (contato['icone'] == 'whatsapp')
                                 AbelyIconButton(
                                   icon: FluentIcons.chat_24_regular,
-                                  onPressed: () => controller.abrir_whatsapp(contato['telefone']),
+                                  onPressed: () => controller.abrirWhatsapp(contato['telefone']),
                                 ),
                             ],
                           ),
@@ -210,7 +210,7 @@ class EmergenciaView extends StatelessWidget {
     );
   }
 
-  IconData _obter_icone_contato(String iconType) {
+  IconData _obterIconeContato(String iconType) {
     switch (iconType) {
       case 'phone':
         return FluentIcons.phone_24_regular;

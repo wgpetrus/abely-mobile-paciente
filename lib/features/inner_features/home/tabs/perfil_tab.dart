@@ -31,7 +31,7 @@ class PerfilTab extends StatelessWidget {
 
     return Obx(
       () {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
@@ -75,7 +75,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Editar informações pessoais',
                 leading: const Icon(FluentIcons.person_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegar_para_editar_perfil,
+                onTap: controller.navegarParaEditarPerfil,
               ),
 
               AbelyDivider(),
@@ -85,7 +85,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Gerenciar documentos',
                 leading: const Icon(FluentIcons.card_ui_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegar_para_editar_documentos,
+                onTap: controller.navegarParaEditarDocumentos,
               ),
 
               AbelyDivider(),
@@ -117,7 +117,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Gerenciar notificações',
                 leading: const Icon(FluentIcons.alert_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegar_para_notificacoes,
+                onTap: controller.navegarParaNotificacoes,
               ),
 
               AbelyDivider(),
@@ -127,7 +127,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Preferências do aplicativo',
                 leading: const Icon(FluentIcons.settings_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegar_para_configuracoes,
+                onTap: controller.navegarParaConfiguracoes,
               ),
 
               AbelyDivider(),
@@ -199,7 +199,7 @@ class PerfilTab extends StatelessWidget {
                 subtitle: 'Informações do aplicativo',
                 leading: const Icon(FluentIcons.info_24_regular),
                 trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                onTap: controller.navegar_para_sobre,
+                onTap: controller.navegarParaSobre,
               ),
 
               AbelyDivider(),
@@ -232,7 +232,7 @@ class PerfilTab extends StatelessWidget {
                         color: Get.theme.colorScheme.error,
                       ),
                       trailing: const Icon(FluentIcons.chevron_right_24_regular),
-                      onTap: () => _mostrar_dialog_logout(context, controller),
+                      onTap: () => _mostrarDialogLogout(context, controller),
                     ),
 
                     AbelySpacer.xlarge(),
@@ -247,7 +247,7 @@ class PerfilTab extends StatelessWidget {
   }
 
   /// Exibe dialog de confirmação de logout.
-  void _mostrar_dialog_logout(
+  void _mostrarDialogLogout(
       BuildContext context, PerfilController controller) {
     AbelyDialog.show(
       context,
@@ -257,7 +257,7 @@ class PerfilTab extends StatelessWidget {
           // fecha o dialog e aguarda antes de navegar
           Navigator.of(context).pop();
           Future.delayed(const Duration(milliseconds: 100), () {
-            controller.realizar_logout();
+            controller.realizarLogout();
           });
         },
       ),
@@ -266,7 +266,7 @@ class PerfilTab extends StatelessWidget {
 
   /// Constrói ícone de notificações com badge de contagem.
   Widget _buildNotificationIcon() {
-    final contagemNaoLidas = MockData.get_contagem_notificacoes_nao_lidas();
+    final contagem_naolidas = MockData.get_contagem_notificacoes_nao_lidas();
     
     return Stack(
       clipBehavior: Clip.none,
@@ -276,7 +276,7 @@ class PerfilTab extends StatelessWidget {
           color: Get.theme.colorScheme.onPrimary,
           onPressed: () => Get.to(() => const NotificacoesView()),
         ),
-        if (contagemNaoLidas > 0)
+        if (contagem_naolidas > 0)
           Positioned(
             right: 0,
             top: 0,
@@ -291,7 +291,7 @@ class PerfilTab extends StatelessWidget {
                 minHeight: 18,
               ),
               child: Text(
-                contagemNaoLidas > 99 ? '99+' : contagemNaoLidas.toString(),
+                contagem_naolidas > 99 ? '99+' : contagem_naolidas.toString(),
                 style: Get.textTheme.bodySmall?.copyWith(
                   color: Get.theme.colorScheme.onError,
                   fontSize: 10,

@@ -38,7 +38,7 @@ class MapaClinicaView extends StatelessWidget {
         showBackButton: true,
       ),
       body: Obx(() {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
@@ -211,7 +211,7 @@ class MapaClinicaView extends StatelessWidget {
               // Botões de ação
               AbelyButton.primary(
                 text: 'Abrir no Google Maps',
-                onPressed: controller.abrir_google_maps,
+                onPressed: controller.abrirGoogleMaps,
                 fullWidth: true,
               ),
 
@@ -219,7 +219,7 @@ class MapaClinicaView extends StatelessWidget {
 
               AbelyButton.secondary(
                 text: 'Copiar Endereço',
-                onPressed: controller.copiar_endereco,
+                onPressed: controller.copiarEndereco,
                 fullWidth: true,
               ),
 
@@ -230,14 +230,14 @@ class MapaClinicaView extends StatelessWidget {
                   Expanded(
                     child: AbelyButton.text(
                       text: 'Ligar',
-                      onPressed: controller.ligar_clinica,
+                      onPressed: controller.ligarClinica,
                     ),
                   ),
                   AbelySpacer.horizontalMedium(),
                   Expanded(
                     child: AbelyButton.text(
                       text: 'WhatsApp',
-                      onPressed: controller.abrir_whatsapp,
+                      onPressed: controller.abrirWhatsapp,
                     ),
                   ),
                 ],

@@ -28,7 +28,7 @@ class DetalhesConsultaView extends StatelessWidget {
         showBackButton: true,
       ),
       body: Obx(() {
-        if (controller.carregando.value) {
+        if (controller.is_loading.value) {
           return AbelyLoading.fullScreen();
         }
 
@@ -112,7 +112,7 @@ class DetalhesConsultaView extends StatelessWidget {
                 AbelySpacer.medium(),
                 AbelyButton.secondary(
                   text: 'Ver Receita',
-                  onPressed: controller.ver_receita,
+                  onPressed: controller.verReceita,
                   fullWidth: true,
                 ),
                 AbelySpacer.large(),
@@ -144,14 +144,14 @@ class DetalhesConsultaView extends StatelessWidget {
                   (agendamento['avaliado'] == null || !agendamento['avaliado'])) ...[
                 AbelyButton.secondary(
                   text: 'Avaliar Consulta',
-                  onPressed: controller.avaliar_consulta,
+                  onPressed: controller.avaliarConsulta,
                   fullWidth: true,
                 ),
                 AbelySpacer.medium(),
               ],
               AbelyButton.primary(
                 text: 'Agendar Novamente',
-                onPressed: controller.agendar_novamente,
+                onPressed: controller.agendarNovamente,
                 fullWidth: true,
               ),
             ],

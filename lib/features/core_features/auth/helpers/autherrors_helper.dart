@@ -9,42 +9,42 @@ class AuthResultado {
   final bool sucesso;
 
   /// Mensagem de erro em português (null se sucesso)
-  final String? mensagemErro;
+  final String? mensagem_erro;
 
   /// Indica se a operação requer confirmação adicional (ex: OTP)
-  final bool precisaConfirmacao;
+  final bool precisa_confirmacao;
 
   /// ID do usuário (quando disponível)
-  final String? userId;
+  final String? user_id;
 
   /// Objeto do usuário autenticado (quando disponível)
   final AuthUser? usuario;
 
   const AuthResultado({
     required this.sucesso,
-    this.mensagemErro,
-    this.precisaConfirmacao = false,
-    this.userId,
+    this.mensagem_erro,
+    this.precisa_confirmacao = false,
+    this.user_id,
     this.usuario,
   });
 
   /// Factory para resultado de sucesso
   factory AuthResultado.sucesso({
-    bool precisaConfirmacao = false,
-    String? userId,
+    bool precisa_confirmacao = false,
+    String? user_id,
     AuthUser? usuario,
   }) {
     return AuthResultado(
       sucesso: true,
-      precisaConfirmacao: precisaConfirmacao,
-      userId: userId,
+      precisa_confirmacao: precisa_confirmacao,
+      user_id: user_id,
       usuario: usuario,
     );
   }
 
   /// Factory para resultado de erro
   factory AuthResultado.erro(String mensagem) {
-    return AuthResultado(sucesso: false, mensagemErro: mensagem);
+    return AuthResultado(sucesso: false, mensagem_erro: mensagem);
   }
 }
 
@@ -54,7 +54,7 @@ class AuthResultado {
 /// amigáveis para o usuário final.
 class ErroTradutor {
   /// Traduz código de erro do Amplify para mensagem em português
-  static String traduzir(String codigoErro) {
+  static String traduzir(String codigo_erro) {
     final erros = {
       // Erros de usuário
       'UserNotFoundException': 'Usuário não encontrado',
@@ -92,6 +92,6 @@ class ErroTradutor {
       'SignedOutException': 'Você foi desconectado',
     };
 
-    return erros[codigoErro] ?? 'Erro ao autenticar. Tente novamente';
+    return erros[codigo_erro] ?? 'Erro ao autenticar. Tente novamente';
   }
 }

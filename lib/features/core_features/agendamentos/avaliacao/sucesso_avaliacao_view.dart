@@ -27,7 +27,6 @@ class RatingSuccessView extends StatelessWidget {
               AbelySpacer.xlarge(),
               AbelySpacer.large(),
 
-              // Ícone grande de sucesso
               Icon(
                 FluentIcons.checkmark_circle_24_filled,
                 size: 80,
@@ -36,7 +35,6 @@ class RatingSuccessView extends StatelessWidget {
 
               AbelySpacer.large(),
 
-              // Título
               AbelyTitle(
                 text: 'Avaliação Enviada!',
                 alignment: TextAlign.center,
@@ -44,7 +42,6 @@ class RatingSuccessView extends StatelessWidget {
 
               AbelySpacer.medium(),
 
-              // Texto descritivo
               Text(
                 'Obrigado por compartilhar sua experiência! '
                 'Sua avaliação ajuda outros pacientes a encontrarem '
@@ -58,7 +55,6 @@ class RatingSuccessView extends StatelessWidget {
               AbelySpacer.xlarge(),
               AbelySpacer.xlarge(),
 
-              // Botão Voltar para Início
               AbelyButton.primary(
                 text: 'Voltar para Início',
                 onPressed: () => Get.offAll(

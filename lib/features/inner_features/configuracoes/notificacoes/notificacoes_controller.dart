@@ -4,27 +4,27 @@ import 'package:abely/core/mocks/mock_data.dart';
 /// Gerencia o estado e fluxo da tela de notificações.
 class NotificacoesController extends GetxController {
   final notificacoes = <Map<String, dynamic>>[].obs;
-  final carregando = true.obs;
+  final is_loading = true.obs;
 
   @override
   void onInit() {
     super.onInit();
-    carregar_notificacoes();
+    carregarNotificacoes();
   }
 
   /// Carrega notificações do mock data.
-  void carregar_notificacoes() {
-    carregando.value = true;
+  void carregarNotificacoes() {
+    is_loading.value = true;
     
     // simula delay de carregamento
     Future.delayed(Duration(milliseconds: 500), () {
       notificacoes.value = MockData.getNotificacoes();
-      carregando.value = false;
+      is_loading.value = false;
     });
   }
 
   /// Marca notificação como lida e navega para página relevante.
-  void ao_tocar_notificacao(Map<String, dynamic> notificacao) {
+  void aoTocarNotificacao(Map<String, dynamic> notificacao) {
     // marca como lida
     if (notificacao['lida'] == false) {
       MockData.marcar_notificacao_como_lida(notificacao['id']);
@@ -52,7 +52,7 @@ class NotificacoesController extends GetxController {
   }
 
   /// Marca todas as notificações como lidas.
-  void marcar_todas_como_lidas() {
+  void marcarTodasComoLidas() {
     MockData.marcar_todas_notificacoes_como_lidas();
     for (var notificacao in notificacoes) {
       notificacao['lida'] = true;

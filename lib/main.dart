@@ -36,7 +36,7 @@ void main() async {
 Future<void> _configurar_amplify() async {
   try {
     final auth_repository = AuthRepository();
-    await auth_repository.inicializar_amplify();
+    await auth_repository.inicializarAmplify();
     
     Logger.info('[Main] Amplify configurado com sucesso');
   } on AmplifyException catch (e) {

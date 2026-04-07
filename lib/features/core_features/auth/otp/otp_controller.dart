@@ -10,55 +10,55 @@ class OtpController extends GetxController {
   final _authRepository = AuthRepository();
   
   final String email;
-  final modo_atual = 0.obs;
-  final otp_code = ''.obs;
-  final resend_counter = 29.obs;
-  final pode_reenviar = false.obs;
-  final _carregando = false.obs;
+  final current_mode = 0.obs;
+  final otpcode = ''.obs;
+  final resendcounter = 29.obs;
+  final can_resend = false.obs;
+  final _is_loading = false.obs;
   OtpController({required this.email});
 
   @override
   void onInit() {
     super.onInit();
-    _start_resend_timer();
+    _startResendTimer();
   }
 
-  void _start_resend_timer() {
+  void _startResendTimer() {
     // contador fixo de 30s por enquanto
     // backend ainda não implementou lógica de tempo progressivo (30s → 90s → 120s)
-    pode_reenviar.value = false;
-    resend_counter.value = 29;
+    can_resend.value = false;
+    resendcounter.value = 29;
     
     Future.delayed(const Duration(seconds: 29), () {
-      pode_reenviar.value = true;
+      can_resend.value = true;
     });
   }
 
-  void reenviar_codigo() {
-    if (!pode_reenviar.value) return;
+  void reenviarCodigo() {
+    if (!can_resend.value) return;
     
     // backend ainda não implementou endpoint de reenvio de código
-    // quando implementar, chamar _authRepository.reenviar_codigo(email)
+    // quando implementar, chamar _authRepository.reenviarCodigo(email)
     
     SnackbarService.info('Código reenviado para seu email');
-    _start_resend_timer();
+    _startResendTimer();
   }
 
   /// Verifica o código OTP informado pelo usuário
-  Future<void> verificar_codigo() async {
-    if (otp_code.value.length < 5) {
+  Future<void> verificarCodigo() async {
+    if (otpcode.value.length < 5) {
       SnackbarService.error('Código incompleto. Digite os 5 dígitos');
       return;
     }
 
-    _carregando.value = true;
+    _is_loading.value = true;
 
-    final resultado = await _authRepository.confirmar_codigo(
+    final resultado = await _authRepository.confirmarCodigo(
       email,
-      otp_code.value,
+      otpcode.value,
     );
 
-    _carregando.value = false;
+    _is_loading.value = false;
 
     if (resultado.sucesso) {
       SnackbarService.success('Código verificado com sucesso!');
@@ -69,7 +69,7 @@ class OtpController extends GetxController {
       Get.offAll(() => const HomeView());
     } else {
       SnackbarService.error(
-        resultado.mensagemErro ?? 'Código inválido. Tente novamente',
+        resultado.mensagem_erro ?? 'Código inválido. Tente novamente',
       );
     }
   }

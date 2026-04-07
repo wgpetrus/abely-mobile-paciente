@@ -1342,4 +1342,16 @@ class MockData {
   static List<Map<String, dynamic>> getContatosEmergencia() {
     return clinicaInfo['contatos'] as List<Map<String, dynamic>>;
   }
+
+  /// Alterna o estado de favorito de um médico.
+  /// Retorna o novo estado (true = favoritado, false = não favoritado).
+  static bool toggleFavorito(String medico_id) {
+    final index = medicos.indexWhere((medico) => medico['id'] == medico_id);
+    if (index == -1) return false;
+
+    final is_favorito_atual = medicos[index]['isFavorito'] ?? false;
+    medicos[index]['isFavorito'] = !is_favorito_atual;
+
+    return medicos[index]['isFavorito'] as bool;
+  }
 }

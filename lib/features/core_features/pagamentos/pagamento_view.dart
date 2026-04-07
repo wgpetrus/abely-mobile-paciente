@@ -28,10 +28,8 @@ class PagamentoView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(PagamentoController());
-    
-    // Definir dados do agendamento se fornecidos
     if (agendamento != null) {
-      controller.definir_agendamento(agendamento!);
+      controller.definirAgendamento(agendamento!);
     }
 
     return Scaffold(
@@ -40,7 +38,7 @@ class PagamentoView extends StatelessWidget {
         showBackButton: true,
       ),
       body: Obx(() {
-        if (controller.carregando.value && controller.agendamento.value == null) {
+        if (controller.is_loading.value && controller.agendamento.value == null) {
           return AbelyLoading.fullScreen();
         }
 
@@ -167,16 +165,16 @@ class PagamentoView extends StatelessWidget {
     return Obx(() => AbelyRadio<String>(
       label: metodo,
       value: metodo,
-      groupValue: controller.forma_pagamento_selecionada.value,
+      groupValue: controller.formapagamento_selecionada.value,
       onChanged: (valor) {
-        controller.forma_pagamento_selecionada.value = valor;
+        controller.formapagamento_selecionada.value = valor;
       },
     ));
   }
 
   Widget _buildCamposEspecificos(PagamentoController controller) {
     return Obx(() {
-      final metodo = controller.forma_pagamento_selecionada.value;
+      final metodo = controller.formapagamento_selecionada.value;
 
       if (metodo == null) {
         return const SizedBox.shrink();
@@ -208,7 +206,6 @@ class PagamentoView extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Column(
             children: [
-              // Placeholder para QR Code
               AbelyContainer(
                 padding: const EdgeInsets.all(24),
                 color: Get.theme.colorScheme.surface,
@@ -285,7 +282,7 @@ class PagamentoView extends StatelessWidget {
         AbelyTextField(
           label: 'N�mero do Cart�o',
           hint: '0000 0000 0000 0000',
-          controller: controller.numero_cartao_controller,
+          controller: controller.numerocartao_controller,
           keyboardType: TextInputType.number,
           inputFormatters: [DefaultFormatters.creditCard],
         ),
@@ -293,7 +290,7 @@ class PagamentoView extends StatelessWidget {
         AbelyTextField(
           label: 'Nome no Cart�o',
           hint: 'Como est� impresso no cart�o',
-          controller: controller.nome_cartao_controller,
+          controller: controller.nomecartao_controller,
           keyboardType: TextInputType.name,
         ),
         AbelySpacer.medium(),
@@ -407,16 +404,16 @@ class PagamentoView extends StatelessWidget {
       children: [
         AbelyButton.primary(
           text: 'Confirmar Pagamento',
-          onPressed: controller.carregando.value
+          onPressed: controller.is_loading.value
               ? null
               : () => _aoConfirmar(context, controller),
-          isLoading: controller.carregando.value,
+          isLoading: controller.is_loading.value,
           fullWidth: true,
         ),
         AbelySpacer.small(),
         AbelyButton.text(
           text: 'Cancelar',
-          onPressed: controller.carregando.value
+          onPressed: controller.is_loading.value
               ? null
               : () => Get.back(),
         ),
@@ -425,14 +422,12 @@ class PagamentoView extends StatelessWidget {
   }
 
   Future<void> _aoConfirmar(BuildContext context, PagamentoController controller) async {
-    final sucesso = await controller.confirmar_pagamento();
+    final sucesso = await controller.confirmarPagamento();
 
     if (!sucesso) {
       AbelySnackbar.warning('Preencha todos os campos obrigatórios');
       return;
     }
-
-    // Navegar para tela de sucesso passando dados via arguments
     Get.off(
       () => const SucessoPagamentoView(),
       arguments: controller.agendamento.value,

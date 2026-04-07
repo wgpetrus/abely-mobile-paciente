@@ -93,7 +93,7 @@ class InicioTab extends StatelessWidget {
                         child: AbelySearchField(
                           hint: 'Busque o que sua saúde precisa...',
                           onChanged: (value) => controller.buscar(value),
-                          onSubmit: (value) => controller.realizar_busca(value),
+                          onSubmit: (value) => controller.realizarBusca(value),
                         ),
                       ),
                       AbelySpacer.medium(),
@@ -116,37 +116,37 @@ class InicioTab extends StatelessWidget {
                           IconGridItem(
                             icon: FluentIcons.stethoscope_24_regular,
                             label: 'Médicos',
-                            onTap: () => controller.navegar_para_medicos(),
+                            onTap: () => controller.navegarParaMedicos(),
                           ),
                           IconGridItem(
                             icon: FluentIcons.pill_24_regular,
                             label: 'Farmácias',
-                            onTap: () => controller.navegar_para_farmacias(),
+                            onTap: () => controller.navegarParaFarmacias(),
                           ),
                           IconGridItem(
                             icon: FluentIcons.building_24_regular,
                             label: 'Clínicas',
-                            onTap: () => controller.navegar_para_clinicas(),
+                            onTap: () => controller.navegarParaClinicas(),
                           ),
                           IconGridItem(
                             icon: FluentIcons.heart_pulse_24_regular,
                             label: 'Minha saúde',
-                            onTap: () => controller.navegar_para_minha_saude(),
+                            onTap: () => controller.navegarParaMinhaSaude(),
                           ),
                           IconGridItem(
                             icon: FluentIcons.alert_urgent_24_regular,
                             label: 'Emergência',
-                            onTap: () => controller.navegar_para_emergencia(),
+                            onTap: () => controller.navegarParaEmergencia(),
                           ),
                           IconGridItem(
                             icon: FluentIcons.calendar_ltr_24_regular,
                             label: 'Agendamentos',
-                            onTap: () => controller.navegar_para_agendamentos(),
+                            onTap: () => controller.navegarParaAgendamentos(),
                           ),
                           IconGridItem(
                             icon: FluentIcons.document_24_regular,
                             label: 'Exames',
-                            onTap: () => controller.navegar_para_exames(),
+                            onTap: () => controller.navegarParaExames(),
                           ),
                         ],
                       ),
@@ -177,7 +177,7 @@ class InicioTab extends StatelessWidget {
                               ),
                             ),
                             GestureDetector(
-                              onTap: () => controller.navegar_para_todos_agendamentos(),
+                              onTap: () => controller.navegarParaTodosAgendamentos(),
                               child: Text(
                                 'Ver todos',
                                 style: Get.textTheme.titleMedium?.copyWith(
@@ -215,8 +215,8 @@ class InicioTab extends StatelessWidget {
                               doctorImageUrl: mock_images[index],
                               date: DateTime(2026, 5, 25),
                               time: '13:00',
-                              onTap: () => controller.navegar_para_detalhes_agendamento(),
-                              onActionTap: () => controller.navegar_para_detalhes_agendamento(),
+                              onTap: () => controller.navegarParaDetalhesAgendamento(),
+                              onActionTap: () => controller.navegarParaDetalhesAgendamento(),
                             );
                           },
                         ),
@@ -228,7 +228,7 @@ class InicioTab extends StatelessWidget {
                         title: 'Explore todos os nossos tratamentos',
                         subtitle: 'Serviços de qualidade para seu bem-estar',
                         buttonText: 'Ver tratamentos',
-                        onTap: () => controller.navegar_para_tratamentos(),
+                        onTap: () => controller.navegarParaTratamentos(),
                       ),
                       AbelySpacer.large(),
                       
@@ -247,7 +247,7 @@ class InicioTab extends StatelessWidget {
                               ),
                             ),
                             GestureDetector(
-                              onTap: () => controller.navegar_para_todos_chats(),
+                              onTap: () => controller.navegarParaTodosChats(),
                               child: Text(
                                 'Ver tudo',
                                 style: Get.textTheme.titleMedium?.copyWith(
@@ -264,8 +264,8 @@ class InicioTab extends StatelessWidget {
                         category: 'Saúde',
                         question: 'Como posso melhorar minha qualidade de sono?',
                         messageCount: 3,
-                        onTap: () => controller.navegar_para_assistente_ia(),
-                        onSendMessage: () => controller.enviar_nova_mensagem(),
+                        onTap: () => controller.navegarParaAssistenteIa(),
+                        onSendMessage: () => controller.enviarNovaMensagem(),
                       ),
                       AbelySpacer.large(),
                       
@@ -284,7 +284,7 @@ class InicioTab extends StatelessWidget {
                               ),
                             ),
                             GestureDetector(
-                              onTap: () => controller.navegar_para_todos_medicos(),
+                              onTap: () => controller.navegarParaTodosMedicos(),
                               child: Text(
                                 'Ver todos',
                                 style: Get.textTheme.titleMedium?.copyWith(
@@ -333,7 +333,7 @@ class InicioTab extends StatelessWidget {
                             ),
                           ],
                           selectedIndex: controller.especialidade_selecionada.value,
-                          onSelected: (index) => controller.filtrar_por_especialidade(index),
+                          onSelected: (index) => controller.filtrarPorEspecialidade(index),
                         ),
                       ),
                       AbelySpacer.large(),
@@ -349,7 +349,7 @@ class InicioTab extends StatelessWidget {
                             AbelySpacer.medium(),
                         itemBuilder: (context, index) {
                           // Lista de imagens mock variadas para médicos
-                          final mock_doctor_images = [
+                          final mockdoctor_images = [
                             'https://i.pravatar.cc/300?img=59',
                             'https://i.pravatar.cc/300?img=17',
                             'https://i.pravatar.cc/300?img=32',
@@ -362,9 +362,9 @@ class InicioTab extends StatelessWidget {
                             doctorSpecialty: 'Cardiologista',
                             experience: '5 anos de experiência',
                             location: 'Av. Robson..., Junco, Sobral - CE',
-                            doctorImageUrl: mock_doctor_images[index],
-                            onTap: () => controller.navegar_para_perfil_medico('medico-$index'),
-                            onActionTap: () => controller.navegar_para_perfil_medico('medico-$index'),
+                            doctorImageUrl: mockdoctor_images[index],
+                            onTap: () => controller.navegarParaPerfilMedico('medico-$index'),
+                            onActionTap: () => controller.navegarParaPerfilMedico('medico-$index'),
                           );
                         },
                       ),
@@ -400,8 +400,8 @@ class InicioTab extends StatelessWidget {
                     userName: 'Romildo Moura',
                     userLocation: 'Coreaú-CE',
                     avatarUrl: null,
-                    onCalendarTap: () => controller.navegar_para_calendario(),
-                    onNotificationTap: () => controller.navegar_para_notificacoes(),
+                    onCalendarTap: () => controller.navegarParaCalendario(),
+                    onNotificationTap: () => controller.navegarParaNotificacoes(),
                     calendarBadgeCount: 2,
                     notificationBadgeCount: 5,
                   ),
