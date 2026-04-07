@@ -3,8 +3,8 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:abely/core/helpers/logger.dart';
 import 'package:abely/core/helpers/preferences_helper.dart';
 import 'package:abely/features/core_features/auth/helpers/auth_repository.dart';
-import 'package:abely/features/core_features/auth/selecionaridioma/selecionar_idioma_view.dart';
-import 'package:abely/features/core_features/auth/autenticar/entrar/login_view.dart';
+import 'package:abely/core/idioma/idioma_view.dart';
+import 'package:abely/features/core_features/auth/login/login_view.dart';
 import 'package:abely/features/inner_features/home/home_view.dart';
 
 /// Gerencia o estado e fluxo da tela de wrapper (checkpoint inicial).
@@ -44,7 +44,7 @@ class WrapperController extends GetxController {
 
     final idioma_configurado = await _verificar_idioma_configurado();
     if (!idioma_configurado) {
-      Get.off(() => const SelectLanguageView());
+      Get.off(() => const IdiomaView());
       return;
     }
 

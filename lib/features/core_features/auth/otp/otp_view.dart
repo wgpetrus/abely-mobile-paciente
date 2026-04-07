@@ -5,7 +5,7 @@ import 'package:pinput/pinput.dart';
 import 'package:abely/app_theme.dart';
 import 'package:abely/core/widgets/buttons/button_widget.dart';
 import 'package:abely/core/widgets/navigation/switchmode_widget.dart';
-import 'package:abely/features/core_features/auth/autenticar/otp/otp_controller.dart';
+import 'package:abely/features/core_features/auth/otp/otp_controller.dart';
 import 'package:abely/core/widgets/scaffold/spacer_widget.dart';
 
 /// Tela de verificação OTP

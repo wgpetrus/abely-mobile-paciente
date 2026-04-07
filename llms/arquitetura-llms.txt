@@ -24,19 +24,61 @@ Regras obrigatórias globais
 - Só usar stream quando a funcionalidade exigir tempo real de verdade.
 - Se usar stream, justificar no código e garantir descarte/cleanup no ciclo de vida.
 
-3) Nomenclatura em português com `_`
-- Módulos, pastas, arquivos, variáveis, métodos e funções devem usar nomes em português.
-- Convenção base: `snake_case` com `_`.
-- Exemplos:
-  - `perfil_controller.dart`
-  - `carregar_perfil()`
-  - `nome_completo`
-- Evitar nomes em inglês para novas implementações (exceto APIs externas/bibliotecas).
-- o nome não pode ter mais de um _ e a ultima palavra deve ser oq ele é, exemplos:
-- avatar_widget
-- todoavatar_widget
-- sheetsactions_controller
-- authlogin_controller
+3) Nomenclatura (padrão snake_case com exceções)
+
+Regra geral: português para negócio, inglês para termos técnicos universais.
+
+a) Arquivos e pastas
+- Padrão: `nome_sufixo.dart` (minúsculo, máximo um `_`)
+- Sufixo indica função técnica: `_controller`, `_view`, `_model`, `_repository`
+- Quando precisar de 2 palavras no nome, juntar sem `_` antes do sufixo
+- Exemplos corretos:
+  - `usuario_model.dart`
+  - `editarperfil_controller.dart` (2 palavras juntas)
+  - `auth_service.dart` (termo técnico em inglês aceitável)
+- Exemplos incorretos:
+  - `editar_perfil_controller.dart` (mais de um `_`)
+  - `cadastro_usuario_final.dart` (mais de um `_`)
+
+b) Variáveis e atributos
+- Padrão: `nome_variavel` (snake_case, máximo um `_`)
+- Português para dados de negócio: `preco_total`, `nome_cliente`, `data_nascimento`
+- Inglês para termos técnicos universais, exemplos:
+  - Estados: `is_loading`, `has_error`, `has_data`
+  - Índices: `current_index`, `item_list`, `total_count`
+  - IDs: `user_id`, `token_key`
+  - Controles: `text_controller`, `input_value`, `is_selected`
+  - Config: `api_url`, `debug_mode`
+- Exemplos incorretos:
+  - `valor_total_pedido` (mais de um `_`) → usar `total_pedido`
+  - `carregando_agora` (tradução desnecessária) → usar `is_loading`
+  - `indice_do_item` (tradução técnica) → usar `current_index`
+
+c) Métodos e funções
+- Padrão: `acaoMetodo()` (camelCase, sem underscores)
+- Português para ações de negócio
+- Exemplos corretos:
+  - `calcularTotal()`
+  - `salvarCadastro()`
+  - `validarCpf()`
+  - `atualizarEstoque()`
+- Exemplos incorretos:
+  - `calcular_total()` (snake_case não permitido)
+  - `Salvar()` (começando com maiúscula)
+
+d) Classes e tipos
+- Padrão: `NomeClasse` (PascalCase, sem underscores)
+- Exemplos corretos:
+  - `ClienteModel`
+  - `VendaController`
+  - `ExtratoBancario`
+- Exemplos incorretos:
+  - `Cliente_Model` (contém underscore)
+  - `clienteModel` (começa com minúscula)
+
+Guia rápido: "É regra da empresa ou ferramenta da computação?"
+- Regra da empresa → português: `valor_frete`, `tipo_assinatura`
+- Ferramenta da computação → inglês: `is_active`, `current_page`, `error_message`
 
 4) Fluxo de formulário sem rascunho
 - Nenhum fluxo de `add/edit` deve usar "rascunhos".
@@ -270,18 +312,59 @@ Exemplo de sheet com múltiplas páginas:
 
 Bindings e ciclo de vida
 
-- Binding só deve existir quando há mais de um controller que precise ser instanciado junto (ex: `home` com múltiplos controllers).
-- Telas simples (edit, add, details, etc.) não precisam de binding - instanciar o controller na entrada da view/fluxo (fora do `build`).
-- Feature com mais de um controller deve ter `binding`.
-- Evitar registrar controller diretamente na view quando já existe binding da rota.
-- Não usar `permanent: true` ou `fenix: true` por padrão.
-- Controller precisa ter ciclo de vida completo: cria no fluxo, descarta ao sair.
-- Padrão obrigatório para fluxo com subviews/pages/components (ex.: `add`):
-  - Definir 1 controller dono do fluxo.
-  - Registrar esse controller apenas no ponto de entrada do fluxo (rota, view raiz ou função de abertura de sheet/dialog).
-  - Subviews/pages/components do fluxo devem usar somente `final controller = Get.find<NomeController>();`.
-  - Não usar `Get.put`/`Get.lazyPut` dentro de subviews/pages/components do mesmo fluxo.
-  - Ao fechar o fluxo, o controller deve ser descartado automaticamente; quando o fluxo não for gerenciado por rota, garantir `Get.delete<NomeController>()` no fechamento.
+Ciclo de vida por tipo de controller:
+
+a) Controllers específicos/pontuais (logout, wrapper, dialogs)
+- Padrão: instancia → usa → fecha imediatamente
+- Exemplo: `LogoutController` instancia, mostra dialog, desloga, fecha
+- Exemplo: `WrapperController` instancia, verifica estado, navega, fecha
+- Não manter em memória após uso
+
+b) Controllers principais de feature (home, dashboard)
+- Padrão: instancia no binding → mantém aberto enquanto feature estiver ativa
+- Registrar no binding da feature (ex: `HomeBinding`)
+- Carrega apenas dados resumidos/principais (ex: contagem de clientes)
+- Fecha quando sair da feature
+
+c) Controllers de detalhes/listagem
+- Padrão: instancia ao abrir → usa → fecha ao sair
+- Exemplo: `ListaClientesController` para listagem completa
+- Exemplo: `DetalhesClienteController` para detalhes de um cliente
+- Não registrar no binding principal
+
+Regra de instanciação no build:
+- Declarar variável FORA do build
+- Instanciar (Get.find/Get.put) DENTRO do build
+- Exemplo correto:
+  ```dart
+  class MinhaView extends StatelessWidget {
+    @override
+    Widget build(BuildContext context) {
+      final controller = Get.put(MeuController()); // instancia dentro
+      return Scaffold(...);
+    }
+  }
+  ```
+- Exemplo incorreto:
+  ```dart
+  class MinhaView extends StatelessWidget {
+    final controller = Get.put(MeuController()); // ❌ fora do build
+    @override
+    Widget build(BuildContext context) {
+      return Scaffold(...);
+    }
+  }
+  ```
+
+Regras gerais:
+- Binding só quando há múltiplos controllers que precisam ser instanciados juntos
+- Telas simples (edit, add, details): instanciar controller na entrada da view (dentro do build)
+- Não usar `permanent: true` ou `fenix: true` por padrão
+- Padrão para fluxo com subviews/pages:
+  - 1 controller dono do fluxo registrado no ponto de entrada
+  - Subviews usam apenas `Get.find<NomeController>()`
+  - Não usar `Get.put`/`Get.lazyPut` dentro de subviews do mesmo fluxo
+  - Garantir `Get.delete<NomeController>()` ao fechar fluxo não gerenciado por rota
 
 ---
 

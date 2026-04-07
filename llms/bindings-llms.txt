@@ -1,0 +1,273 @@
+# Estratégia de Bindings do Projeto Abely
+
+## Princípio Central
+
+**"Binding apenas para telas com múltiplos controllers interdependentes"**
+
+Bindings são exceção, não regra. Manter simplicidade é mais importante que seguir padrões complexos desnecessariamente.
+
+---
+
+## Regras Simples
+
+### 1. Telas simples (1 controller) = SEM binding
+- Registrar controller direto na view com `Get.put()`
+- Exemplos: Login, Register, PasswordRecovery, DoctorProfile, Settings, etc.
+
+```dart
+class LoginView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.put(LoginController());
+    // ...
+  }
+}
+```
+
+### 2. Telas complexas (múltiplos controllers) = COM binding
+- Criar binding para registrar todos os controllers juntos
+- Usar `Get.lazyPut()` para lazy loading
+- Exemplo: HomeView (1 principal + 5 tabs)
+
+```dart
+class HomeBinding extends Bindings {
+  @override
+  void dependencies() {
+    Get.lazyPut(() => HomeController());
+    Get.lazyPut(() => InicioController());
+    // ... outros controllers
+  }
+}
+```
+
+### 3. Fluxos com múltiplas views compartilhando controller = COM binding
+- Criar binding quando múltiplas views precisam do mesmo controller
+- Controller que navega registra binding ANTES de chamar Get.to()
+- Todas as views usam apenas `Get.find()`
+- Exemplo: EditProfile (3 views compartilham EditProfileController)
+
+---
+
+## Bindings Implementados (3 total)
+
+### 1. HomeBinding
+**Localização:** `lib/features/inner_features/home/home_binding.dart`
+
+**Registra:**
+- HomeController (navegação principal)
+- InicioController (aba início)
+- ProfissionaisController (aba profissionais)
+- AgendamentosController (aba agendamentos)
+- FavoritosController (aba favoritos)
+- PerfilController (aba perfil)
+
+**Usado em:** HomeView
+
+**Motivo:** Tela com 6 controllers interdependentes (1 principal + 5 tabs)
+
+---
+
+### 2. SetupBinding
+**Localização:** `lib/features/inner_features/perfil/setup/setup_binding.dart`
+
+**Registra:**
+- SetupController (fluxo de 3 etapas)
+
+**Usado em:** SetupView
+
+**Motivo:** Fluxo multi-etapas com múltiplas pages compartilhando o mesmo controller
+
+---
+
+### 3. EditProfileBinding
+**Localização:** `lib/features/inner_features/home/pages/editprofile_binding.dart`
+
+**Registra:**
+- EditProfileController (CRUD único para perfil)
+
+**Usado em:**
+- EditProfileView (informações pessoais)
+- EditDocumentsView (documentos)
+- EditAnamnesisView (anamnese)
+
+**Motivo:** 3 views diferentes compartilham o mesmo controller para editar partes do perfil
+
+---
+
+## Padrão de Uso
+
+### Com Binding (telas complexas)
+
+```dart
+class HomeView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    // Registra todos os controllers via binding
+    HomeBinding().dependencies();
+    
+    // Busca o controller principal
+    final controller = Get.find<HomeController>();
+    
+    return Scaffold(
+      body: IndexedStack(
+        index: controller.indiceAtual.value,
+        children: [
+          InicioTab(),      // usa Get.find<InicioController>()
+          ProfissionaisTab(), // usa Get.find<ProfissionaisController>()
+          // ...
+        ],
+      ),
+    );
+  }
+}
+```
+
+### Sem Binding (telas simples)
+
+```dart
+class LoginView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.put(LoginController());
+    
+    return Scaffold(
+      // ...
+    );
+  }
+}
+```
+
+### Fluxo com múltiplas views (com binding)
+
+```dart
+// Controller que navega - registra binding ANTES de navegar
+class PerfilController extends GetxController {
+  void navegarParaEditarPerfil() {
+    EditProfileBinding().dependencies();
+    Get.to(() => const EditProfileView());
+  }
+  
+  void navegarParaEditarDocumentos() {
+    EditProfileBinding().dependencies();
+    Get.to(() => const EditDocumentsView());
+  }
+}
+
+// Todas as views - apenas Get.find()
+class EditProfileView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<EditProfileController>();
+    // ...
+  }
+}
+
+class EditDocumentsView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.find<EditProfileController>();
+    // ...
+  }
+}
+```
+
+---
+
+## Quando Criar Novo Binding
+
+### ✅ Criar binding quando:
+- Tela tem 3+ controllers interdependentes
+- Múltiplas views compartilham o mesmo controller
+- Fluxo complexo com múltiplas etapas compartilhando estado
+- Precisa de lazy loading coordenado
+
+### ❌ NÃO criar binding quando:
+- Tela tem apenas 1 controller
+- Navegação simples (Get.to com Get.put na view)
+- Fluxos lineares sem interdependência
+- Controller é usado apenas em 1 view
+
+---
+
+## Checklist de Binding
+
+Antes de criar um novo binding:
+
+- [ ] A tela tem 3+ controllers que precisam trabalhar juntos?
+- [ ] Múltiplas views compartilham o mesmo controller?
+- [ ] O fluxo é complexo o suficiente para justificar binding?
+- [ ] Não é possível resolver com Get.put() simples?
+
+Se respondeu "sim" para pelo menos 2 perguntas, considere criar binding.
+
+---
+
+## Vantagens da Abordagem Atual
+
+1. **Simplicidade:** Apenas 3 bindings no projeto inteiro
+2. **Clareza:** Regra clara sobre quando usar binding
+3. **Manutenibilidade:** Fácil de entender e manter
+4. **Sem Over-Engineering:** Não complica telas simples
+5. **Escalável:** Padrão claro para novas features
+
+---
+
+## Ciclo de Vida de Controllers
+
+### Tipos de Ciclo de Vida
+
+**a) Controllers específicos/pontuais (logout, wrapper, dialogs)**
+- Padrão: instancia → usa → fecha imediatamente
+- Exemplo: `LogoutController` instancia, mostra dialog, desloga, fecha
+- Exemplo: `WrapperController` instancia, verifica estado, navega, fecha
+- Não manter em memória após uso
+
+**b) Controllers principais de feature (home, dashboard)**
+- Padrão: instancia no binding → mantém aberto enquanto feature estiver ativa
+- Registrar no binding da feature (ex: `HomeBinding`)
+- Carrega apenas dados resumidos/principais (ex: contagem de clientes)
+- Fecha quando sair da feature
+
+**c) Controllers de detalhes/listagem**
+- Padrão: instancia ao abrir → usa → fecha ao sair
+- Exemplo: `ListaClientesController` para listagem completa
+- Exemplo: `DetalhesClienteController` para detalhes de um cliente
+- Não registrar no binding principal
+
+### Regra de Instanciação no Build
+
+**Declarar variável FORA do build, instanciar DENTRO do build:**
+
+```dart
+// ✅ Correto
+class MinhaView extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final controller = Get.put(MeuController()); // instancia dentro
+    return Scaffold(...);
+  }
+}
+
+// ❌ Incorreto
+class MinhaView extends StatelessWidget {
+  final controller = Get.put(MeuController()); // fora do build
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(...);
+  }
+}
+```
+
+---
+
+## Observações Importantes
+
+1. **Lazy Loading:** Usar `Get.lazyPut()` em bindings para melhor performance
+2. **Ciclo de Vida:** Controllers registrados via binding são descartados automaticamente
+3. **Get.find():** Subviews/pages devem usar apenas `Get.find()`, nunca `Get.put()`
+4. **Binding Manual:** Chamar `.dependencies()` diretamente na view (não usar rotas nomeadas)
+
+---
+
+**Última atualização:** 07/04/2026
+**Status:** Implementado e funcional

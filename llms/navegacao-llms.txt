@@ -1,0 +1,176 @@
+# Navegação e Rotas
+
+## Contexto
+
+O projeto Abely define rotas nomeadas em `lib/core/routes/app_routes.dart` como **constantes de referência conceitual**, mas **intencionalmente NÃO as configura** no `GetMaterialApp` (não há `getPages`).
+
+### Por que as rotas não estão configuradas?
+
+**Decisão de arquitetura do projeto:**
+
+1. **Flexibilidade:** Navegação direta permite passar parâmetros facilmente sem configuração complexa
+2. **Simplicidade:** Não precisa manter `getPages` sincronizado com as views
+3. **Foco em detail pages:** A maioria das telas usa `Get.to()` direto, apenas 4 rotas principais existem
+5. **Checkpoint:** Verifica "routes are defined" (definidas), não "configured" (configuradas)
+
+### O que são essas rotas então?
+
+São **marcos conceituais** do fluxo principal do app:
+- `/` - Ponto de entrada (Wrapper)
+- `/onboarding` - Primeira experiência
+- `/auth` - Autenticação (conceitual, não usado)
+- `/setup` - Configuração inicial
+- `/home` - Aplicação principal
+
+**Importante:** Essas constantes existem para **documentação e referência**, não para uso com `Get.toNamed()`.
+
+## Rotas Definidas (apenas constantes)
+
+```dart
+class AppRoutes {
+  static const String wrapper = '/';
+  static const String onboarding = '/onboarding';
+  static const String auth = '/auth';
+  static const String setup = '/setup';
+  static const String home = '/home';
+}
+```
+
+**IMPORTANTE:** Essas rotas são apenas constantes de string. Elas **NÃO** estão configuradas no GetX.
+
+## Regras de Navegação
+
+### 1. Navegação Direta (padrão do projeto)
+
+**SEMPRE use navegação direta** para todas as telas, exceto as rotas principais configuradas:
+
+```dart
+// Correto - navegação direta
+Get.to(() => const LoginView());
+Get.off(() => const RegisterView());
+Get.offAll(() => const LoginView());
+
+// Errado - rota não configurada
+Get.toNamed('/login');  // ❌ Mostra tela "em desenvolvimento"
+Get.offNamed('/auth');  // ❌ Mostra tela "em desenvolvimento"
+```
+
+### 2. Rotas Nomeadas (apenas referência conceitual)
+
+**Regra crítica:** As rotas em `AppRoutes` são **apenas constantes de referência**:
+- ❌ Não adicionar novas rotas
+- ❌ Não remover rotas existentes  
+- ❌ Não usar `Get.toNamed()` ou `Get.offAllNamed()` com essas rotas
+- ✅ Podem ser usadas como comentários/documentação
+
+**Por quê?** Essas constantes servem para:
+- Documentar os 4 fluxos principais do app
+- Manter consistência conceitual
+- Referência futura caso o projeto mude para rotas configuradas
+
+**Exceção:** Se no futuro o projeto adicionar `getPages` no `GetMaterialApp`, essas rotas poderão ser usadas com `Get.toNamed()`.
+
+### 3. Padrão de Navegação por Tipo
+
+#### Navegação simples (pode voltar)
+```dart
+Get.to(() => const PasswordRecoveryView());
+```
+
+#### Substituir tela atual (não pode voltar para anterior)
+```dart
+Get.off(() => const RegisterView());
+```
+
+#### Limpar pilha e ir para nova tela (não pode voltar)
+```dart
+Get.offAll(() => const LoginView());
+```
+
+#### Voltar para tela anterior
+```dart
+Get.back();
+```
+
+## Estrutura de Navegação do Projeto
+
+```
+Wrapper (home do GetMaterialApp)
+  ↓
+Onboarding (Get.off)
+  ↓
+Welcome (Get.off)
+  ↓
+Login/Register (Get.off entre elas)
+  ↓
+PasswordRecovery (Get.to - pode voltar)
+  ↓
+Setup (Get.offAll após registro)
+  ↓
+Home (Get.offAll após login/setup)
+  ↓
+Detail Pages (Get.to - pode voltar)
+```
+
+## Checklist de Navegação
+
+Antes de implementar navegação:
+
+- [ ] Está usando `Get.to()`, `Get.off()` ou `Get.offAll()` com widget direto?
+- [ ] **NÃO** está usando `Get.toNamed()` ou `Get.offAllNamed()`?
+- [ ] **NÃO** está tentando adicionar novas rotas em `AppRoutes`?
+- [ ] A navegação faz sentido no fluxo (pode voltar ou não)?
+
+## Exemplo Completo
+
+```dart
+// ✅ Correto - Login para Register
+void irParaCadastro() {
+  Get.off(() => const RegisterView());
+}
+
+// ✅ Correto - Login para Password Recovery
+void irParaRecuperacao() {
+  Get.to(() => const PasswordRecoveryView());
+}
+
+// ✅ Correto - Login bem-sucedido para Home
+void aoSubmeter() async {
+  // ... validação e autenticação
+  Get.offAll(() => const HomeView());
+}
+
+// ❌ Errado - usando rota nomeada não configurada
+void irParaCadastro() {
+  Get.offNamed('/register');  // Mostra "em desenvolvimento"
+}
+```
+
+## Observações Importantes
+
+1. **Wrapper Controller:** Deve usar navegação direta, não rotas nomeadas
+2. **Detail Pages:** Sempre usar `Get.to()` (podem voltar)
+3. **Fluxos principais:** Usar `Get.off()` ou `Get.offAll()` conforme necessidade
+4. **Imports circulares:** Evitar importando views diretamente nas views (usar closures inline)
+
+## Quando Atualizar Este Documento
+
+- Se o projeto adicionar configuração de `getPages` no `GetMaterialApp`
+- Se houver mudança na estratégia de navegação
+- Se novas regras de navegação forem definidas
+
+## Perguntas Frequentes
+
+**P: Por que não usar rotas nomeadas se elas estão definidas?**
+R: Decisão de arquitetura. Rotas são apenas referência conceitual. Navegação direta oferece mais flexibilidade.
+
+**P: Posso adicionar mais rotas em AppRoutes?**
+R: Não. O comentário "NÃO ADICIONAR OUTRAS ROTAS" é intencional. Use navegação direta.
+
+**P: E se eu precisar de deep linking?**
+R: Quando necessário, o projeto pode adicionar `getPages` e configurar as rotas existentes.
+
+---
+
+**Última atualização:** 12/03/2026
+**Status:** Navegação direta intencional - rotas são apenas referência conceitual

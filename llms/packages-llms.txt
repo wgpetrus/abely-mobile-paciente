@@ -1,0 +1,721 @@
+# Packages Padrão da Empresa
+
+> **⚠️ IMPORTANTE: Usar os packages aprovados pela empresa antes de buscar alternativas.**
+>
+> Estes packages foram testados e aprovados para uso em todos os projetos Flutter.
+
+---
+
+## Packages Core (Obrigatórios)
+
+Devem estar em **todos** os projetos:
+
+```yaml
+dependencies:
+  # State Management e Navegação
+  get: ^latest
+  
+  # Storage Local
+  shared_preferences: ^latest
+  flutter_secure_storage: ^latest
+  
+  # Ícones
+  fluentui_system_icons: ^latest
+  icons_plus: ^latest
+
+dev_dependencies:
+  # Testes
+  flutter_test:
+    sdk: flutter
+  mockito: ^5.4.0
+  build_runner: ^2.4.0
+```
+
+**Importante:** Packages de teste devem ser configurados desde o início.
+
+---
+
+## Ícones
+
+### Fluent UI System Icons (Padrão Principal)
+
+**Padrão oficial do projeto para ícones de interface.**
+
+Para ícones do sistema Microsoft Fluent Design.
+
+```yaml
+dependencies:
+  fluentui_system_icons: ^latest
+```
+
+```dart
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+
+Icon(FluentIcons.home_24_regular)
+Icon(FluentIcons.person_24_filled)
+```
+
+**Padrão de uso:** Usar ícones de 16 ou 24, padrão `nome_24_regular`
+
+**IMPORTANTE:** Todos os ícones do projeto foram migrados para Fluent UI System Icons. Este é o padrão para ícones de interface.
+
+**Link:** https://pub.dev/packages/fluentui_system_icons
+
+---
+
+### icons_plus (Complementar)
+
+**Package complementar para casos específicos.**
+
+Coleção de múltiplos conjuntos de ícones para situações onde Fluent UI não atende.
+
+```yaml
+dependencies:
+  icons_plus: ^latest
+```
+
+**IMPORTANTE:** Após instalar, execute `flutter clean` e rode novamente para os ícones aparecerem.
+
+#### Conjuntos Disponíveis e Quando Usar
+
+**BoxIcons, Bootstrap, Ant Design**
+- Ícones compatíveis com Fluent UI
+- Logos de empresas em forma de ícone
+- Usar quando precisar de variações não disponíveis no Fluent
+
+```dart
+import 'package:icons_plus/icons_plus.dart';
+
+Icon(BoxIcons.bx_home)
+Icon(Bootstrap.house)
+```
+
+**Brands**
+- Logos de empresas 100% com cores originais
+- Usar para representar marcas/empresas (redes sociais, serviços, etc)
+
+```dart
+Icon(Brands.google)
+Icon(Brands.facebook)
+```
+
+**HeroIcons, Clarity**
+- Ícones 100% compatíveis com Fluent UI
+- Usar como alternativa quando Fluent não tiver o ícone específico
+
+```dart
+Icon(HeroIcons.home)
+Icon(Clarity.home_line)
+```
+
+**IonIcons, LineAwesome**
+- Melhor para logos em forma de ícone
+- Usar quando precisar de representação simplificada de marcas
+
+```dart
+Icon(IonIcons.logo_google)
+Icon(LineAwesome.google)
+```
+
+**EvaIcons**
+- Ícones mais decorativos e desenhados
+- Usar em lugares que precisam de ícones mais elaborados/artísticos
+- Não usar para interface padrão
+
+```dart
+Icon(EvaIcons.heart)
+```
+
+**Iconsax**
+- Mix de ícones compatíveis e decorativos (8-80)
+- Avaliar caso a caso se é apropriado
+
+```dart
+Icon(Iconsax.home)
+```
+
+#### Regras de Uso
+
+1. **Prioridade:** Sempre tentar usar Fluent UI primeiro
+2. **Complemento:** Usar icons_plus apenas quando Fluent não atender
+3. **Consistência:** Manter estilo visual consistente (evitar misturar estilos decorativos com interface padrão)
+4. **Logos:** Para logos de empresas, usar Brands do icons_plus
+5. **Interface:** Para ícones de interface, manter Fluent UI como padrão
+
+**Link:** https://pub.dev/packages/icons_plus
+
+---
+
+### FontAwesome (Descontinuado)
+
+FontAwesome foi completamente substituído por Fluent UI System Icons em todo o projeto.
+
+**Não usar** `font_awesome_flutter` em novos desenvolvimentos.
+
+---
+
+## Modals e Bottomsheets
+
+### wolt_modal_sheet
+
+Bottomsheet moderno e customizável com múltiplas páginas.
+
+```yaml
+dependencies:
+  wolt_modal_sheet: ^latest
+```
+
+```dart
+import 'package:wolt_modal_sheet/wolt_modal_sheet.dart';
+
+WoltModalSheet.show(
+  context: context,
+  pageListBuilder: (context) => [
+    WoltModalSheetPage(
+      child: YourContent(),
+    ),
+  ],
+);
+```
+
+**Link:** https://pub.dev/packages/wolt_modal_sheet
+
+---
+
+## Menus e Popovers
+
+### pie_menu
+
+Menu circular (3 dots) para ações contextuais.
+
+```yaml
+dependencies:
+  pie_menu: ^latest
+```
+
+```dart
+import 'package:pie_menu/pie_menu.dart';
+
+PieMenu(
+  actions: [
+    PieAction(
+      tooltip: Text('Editar'),
+      onSelect: () => _edit(),
+      child: Icon(Icons.edit),
+    ),
+    PieAction(
+      tooltip: Text('Excluir'),
+      onSelect: () => _delete(),
+      child: Icon(Icons.delete),
+    ),
+  ],
+  child: YourWidget(),
+);
+```
+
+**Link:** https://pub.dev/packages/pie_menu
+
+### popover
+
+Popover para exibir conteúdo flutuante (perfil, opções, etc).
+
+```yaml
+dependencies:
+  popover: ^latest
+```
+
+```dart
+import 'package:popover/popover.dart';
+
+void _showProfilePopover(BuildContext context) {
+  showPopover(
+    context: context,
+    bodyBuilder: (context) => _buildPopoverContent(context),
+    direction: PopoverDirection.bottom,
+    width: 200,
+    arrowHeight: 10,
+    arrowWidth: 20,
+    backgroundColor: Colors.white,
+    barrierColor: Colors.transparent,
+    radius: 10,
+  );
+}
+```
+
+**Link:** https://pub.dev/packages/popover
+
+---
+
+## Inputs e Formatação
+
+### mask_text_input_formatter
+
+Máscaras para inputs (telefone, CPF, data, etc).
+
+```yaml
+dependencies:
+  mask_text_input_formatter: ^latest
+```
+
+```dart
+import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
+
+var maskFormatter = MaskTextInputFormatter(
+  mask: '+# (###) ###-##-##',
+  filter: {"#": RegExp(r'[0-9]')},
+  type: MaskAutoCompletionType.lazy,
+);
+
+TextField(
+  inputFormatters: [maskFormatter],
+);
+```
+
+**Link:** https://pub.dev/packages/mask_text_input_formatter
+
+### pinput
+
+Input de PIN/OTP estilizado.
+
+```yaml
+dependencies:
+  pinput: ^latest
+```
+
+```dart
+import 'package:pinput/pinput.dart';
+
+Pinput(
+  length: 6,
+  onCompleted: (pin) => _verifyOTP(pin),
+);
+```
+
+**Link:** https://pub.dev/packages/pinput
+
+### country_code_picker_plus
+
+Seletor de código de país para campos de telefone.
+
+```yaml
+dependencies:
+  country_code_picker_plus: ^latest
+```
+
+```dart
+import 'package:country_code_picker_plus/country_code_picker_plus.dart';
+
+CountryCodePicker(
+  onChanged: (country) {
+    print(country.dialCode);
+  },
+  initialSelection: 'BR',
+  favorite: ['+55', 'BR'],
+  showCountryOnly: false,
+  showOnlyCountryWhenClosed: false,
+  alignLeft: false,
+);
+```
+
+**Quando usar:** Campos de telefone que precisam de seletor de país
+
+**Link:** https://pub.dev/packages/country_code_picker_plus
+
+---
+
+## Switches e Toggles
+
+### toggle_switch
+
+Switch customizável com múltiplas opções.
+
+```yaml
+dependencies:
+  toggle_switch: ^latest
+```
+
+```dart
+import 'package:toggle_switch/toggle_switch.dart';
+
+ToggleSwitch(
+  initialLabelIndex: 0,
+  totalSwitches: 2,
+  labels: ['Diário', 'Semanal'],
+  onToggle: (index) {
+    print('Selecionado: $index');
+  },
+);
+```
+
+**Link:** https://pub.dev/packages/toggle_switch
+
+---
+
+## Gráficos e Visualização
+
+### syncfusion_flutter_charts
+
+Biblioteca completa de gráficos (linha, barra, pizza, etc).
+
+```yaml
+dependencies:
+  syncfusion_flutter_charts: ^latest
+```
+
+```dart
+import 'package:syncfusion_flutter_charts/charts.dart';
+
+SfCartesianChart(
+  primaryXAxis: CategoryAxis(),
+  series: <ChartSeries>[
+    LineSeries<ChartData, String>(
+      dataSource: data,
+      xValueMapper: (ChartData data, _) => data.x,
+      yValueMapper: (ChartData data, _) => data.y,
+    ),
+  ],
+);
+```
+
+**Link:** https://pub.dev/packages/syncfusion_flutter_charts
+
+### syncfusion_flutter_sliders
+
+Sliders e range sliders customizáveis da Syncfusion.
+
+```yaml
+dependencies:
+  syncfusion_flutter_sliders: ^latest
+```
+
+```dart
+import 'package:syncfusion_flutter_sliders/sliders.dart';
+
+SfRangeSlider(
+  min: 0.0,
+  max: 100.0,
+  values: SfRangeValues(20.0, 80.0),
+  onChanged: (SfRangeValues values) {
+    // Atualizar valores
+  },
+)
+```
+
+**Quando usar:** Filtros de faixa de valores (preço, idade, etc)
+
+**Link:** https://pub.dev/packages/syncfusion_flutter_sliders
+
+---
+
+## Backend e APIs
+
+### appwrite
+
+SDK do Appwrite para Flutter - Backend as a Service.
+
+```yaml
+dependencies:
+  appwrite: ^latest
+```
+
+```dart
+import 'package:appwrite/appwrite.dart';
+
+final client = Client()
+    .setProject('PROJECT_ID')
+    .setEndpoint('https://cloud.appwrite.io/v1');
+
+final account = Account(client);
+final databases = Databases(client);
+```
+
+**Quando usar:** Integração com backend Appwrite (auth, database, storage)
+
+**IMPORTANTE:** Credenciais devem estar no `.env`, nunca hardcodadas.
+
+**Link:** https://pub.dev/packages/appwrite
+
+---
+
+## UI e Feedback
+
+### flutter_spinkit
+
+Coleção de indicadores de loading animados.
+
+```yaml
+dependencies:
+  flutter_spinkit: ^latest
+```
+
+```dart
+import 'package:flutter_spinkit/flutter_spinkit.dart';
+
+SpinKitPumpingHeart(
+  color: AppColors.primary,
+  size: 50.0,
+)
+
+SpinKitFadingCircle(
+  color: Colors.white,
+  size: 20.0,
+)
+```
+
+**Quando usar:** 
+- `PumpingHeart` para loading geral de tela
+- `FadingCircle` para loading de botões
+
+**Link:** https://pub.dev/packages/flutter_spinkit
+
+### fluttertoast
+
+Toast messages simples e leves.
+
+```yaml
+dependencies:
+  fluttertoast: ^latest
+```
+
+```dart
+import 'package:fluttertoast/fluttertoast.dart';
+
+Fluttertoast.showToast(
+  msg: "Mensagem de sucesso",
+  toastLength: Toast.LENGTH_SHORT,
+  gravity: ToastGravity.BOTTOM,
+  backgroundColor: Colors.green,
+  textColor: Colors.white,
+);
+```
+
+**Quando usar:** Feedback rápido e não-intrusivo (success, info, warning)
+
+**IMPORTANTE:** Usar através do `SnackbarService` centralizado, não diretamente.
+
+**Link:** https://pub.dev/packages/fluttertoast
+
+---
+
+## Onboarding e Tutoriais
+
+### showcaseview
+
+Tutorial interativo para destacar features do app.
+
+```yaml
+dependencies:
+  showcaseview: ^latest
+```
+
+```dart
+import 'package:showcaseview/showcaseview.dart';
+
+ShowCaseWidget(
+  builder: Builder(
+    builder: (context) => YourApp(),
+  ),
+);
+
+Showcase(
+  key: _key,
+  description: 'Toque aqui para ver seu perfil',
+  child: IconButton(
+    icon: Icon(Icons.person),
+    onPressed: () {},
+  ),
+);
+```
+
+**Link:** https://pub.dev/packages/showcaseview
+
+---
+
+## Utilitários
+
+### uuid
+
+Geração de IDs únicos. Usar **v5** para dados pessoais (determinístico).
+
+```yaml
+dependencies:
+  uuid: ^latest
+```
+
+```dart
+import 'package:uuid/uuid.dart';
+
+const uuid = Uuid();
+
+// Para dados pessoais (sempre gera o mesmo ID para o mesmo input)
+final userId = uuid.v5(Uuid.NAMESPACE_URL, 'url_do_cliente');
+
+// Para IDs aleatórios
+final randomId = uuid.v4();
+```
+
+**Regra:** Sempre usar `uuid.v5()` ao **gerar IDs** baseados em informação pessoal.
+
+**Importante:** Este package é para **gerar IDs únicos**, não para **armazenar dados sensíveis**. Para armazenamento seguro, usar `flutter_secure_storage` (ver [security-storage.md](security-storage.md)).
+
+**Link:** https://pub.dev/packages/uuid
+
+---
+
+## Packages de Teste (Obrigatórios)
+
+### mockito
+
+Mock de classes para testes unitários.
+
+```yaml
+dev_dependencies:
+  mockito: ^5.4.0
+  build_runner: ^2.4.0
+```
+
+```dart
+import 'package:mockito/mockito.dart';
+import 'package:mockito/annotations.dart';
+
+@GenerateMocks([FirebaseAuth, UserCredential])
+import 'my_test.mocks.dart';
+
+void main() {
+  late MockFirebaseAuth mockAuth;
+  
+  setUp(() {
+    mockAuth = MockFirebaseAuth();
+  });
+  
+  test('exemplo', () {
+    when(mockAuth.currentUser).thenReturn(null);
+    // teste...
+  });
+}
+```
+
+**Gerar mocks:**
+```bash
+flutter pub run build_runner build
+```
+
+**Link:** https://pub.dev/packages/mockito
+
+### fake_cloud_firestore
+
+Mock do Firestore para testes.
+
+```yaml
+dev_dependencies:
+  fake_cloud_firestore: ^2.4.0
+```
+
+```dart
+import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
+
+void main() {
+  test('teste com Firestore', () async {
+    final firestore = FakeFirebaseFirestore();
+    
+    await firestore.collection('users').doc('1').set({'name': 'Test'});
+    
+    final doc = await firestore.collection('users').doc('1').get();
+    expect(doc.data()?['name'], 'Test');
+  });
+}
+```
+
+**Link:** https://pub.dev/packages/fake_cloud_firestore
+
+### firebase_auth_mocks
+
+Mock do Firebase Auth para testes.
+
+```yaml
+dev_dependencies:
+  firebase_auth_mocks: ^0.13.0
+```
+
+```dart
+import 'package:firebase_auth_mocks/firebase_auth_mocks.dart';
+
+void main() {
+  test('teste com Auth', () async {
+    final auth = MockFirebaseAuth();
+    
+    final user = await auth.signInWithEmailAndPassword(
+      email: 'test@test.com',
+      password: 'password',
+    );
+    
+    expect(auth.currentUser, isNotNull);
+  });
+}
+```
+
+**Link:** https://pub.dev/packages/firebase_auth_mocks
+
+---
+
+## Quando Adicionar Packages
+
+### ✅ Usar Package Quando:
+- Está na lista de packages aprovados acima
+- Resolve um problema comum de forma eficiente
+- É mantido ativamente pela comunidade
+- Tem boa documentação
+
+### ⚠️ Consultar Antes de Adicionar:
+- Package não está na lista aprovada
+- Há alternativa nativa do Flutter
+- Package tem poucos downloads/stars
+- Package não é mantido há muito tempo
+
+### ❌ Nunca Adicionar:
+- Packages duplicados (mesma funcionalidade)
+- Packages abandonados
+- Packages com problemas de segurança
+- Packages sem necessidade real
+
+---
+
+## Tabela Resumo
+
+| Categoria | Package | Quando Usar |
+|-----------|---------|-------------|
+| **Ícones** | `fluentui_system_icons` | Ícones padrão de interface (Fluent Design) |
+| **Ícones** | `icons_plus` | Complemento (logos, ícones específicos) |
+| **Ícones** | `font_awesome_flutter` | Descontinuado - não usar |
+| **Modals** | `wolt_modal_sheet` | Bottomsheets customizados |
+| **Menus** | `pie_menu` | Menus circulares de ações |
+| **Menus** | `popover` | Conteúdo flutuante |
+| **Inputs** | `mask_text_input_formatter` | Máscaras (telefone, CPF, etc) |
+| **Inputs** | `pinput` | PIN/OTP |
+| **Inputs** | `country_code_picker_plus` | Seletor de código de país |
+| **Switches** | `toggle_switch` | Switches com múltiplas opções |
+| **Gráficos** | `syncfusion_flutter_charts` | Gráficos diversos |
+| **Gráficos** | `syncfusion_flutter_sliders` | Sliders e range sliders |
+| **Backend** | `appwrite` | Backend as a Service |
+| **UI** | `flutter_spinkit` | Loading indicators animados |
+| **UI** | `fluttertoast` | Toast messages |
+| **Onboarding** | `showcaseview` | Tutoriais interativos |
+| **Utilitários** | `uuid` | IDs únicos |
+
+---
+
+## Recursos
+
+- **Flutter Gems:** https://fluttergems.dev/ — Marketplace de packages Flutter
+- **Pub.dev:** https://pub.dev/ — Repositório oficial de packages Dart/Flutter
+
+---
+
+## Observações Finais
+
+- Sempre verificar se o package está na lista aprovada antes de usar
+- Manter packages atualizados regularmente
+- Remover packages não utilizados
+- Documentar packages customizados do projeto
+
+**Lembre-se:** Usar packages padronizados garante consistência e facilita manutenção em todos os projetos da empresa.

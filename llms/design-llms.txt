@@ -38,9 +38,9 @@ Objetivo: manter consistência visual, previsibilidade e alinhamento total com `
 
 (Conferir sempre no `app_theme.dart` antes de gerar código)
 
-* primary: `#005C63`
-* secondary: `#E7B96F`
-* background: `#FDF6ED`
+* primary: `#1DD3B0` (verde água)
+* secondary: `#086375` (azul)
+* background: `#EEF7F5` (fundo padrão claro)
 
 Se houver divergência:
 

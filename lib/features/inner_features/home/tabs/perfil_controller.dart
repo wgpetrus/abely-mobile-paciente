@@ -1,5 +1,5 @@
 import 'package:abely/core/mocks/mock_data.dart';
-import 'package:abely/features/core_features/auth/autenticar/entrar/login_view.dart';
+import 'package:abely/features/core_features/auth/login/login_view.dart';
 import 'package:abely/features/inner_features/perfil/editar/editar_perfil_binding.dart';
 import 'package:abely/features/inner_features/perfil/editar/editar_perfil_view.dart';
 import 'package:abely/features/inner_features/perfil/editar/editar_documentos_view.dart';

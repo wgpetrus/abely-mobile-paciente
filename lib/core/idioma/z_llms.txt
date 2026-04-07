@@ -1,0 +1,31 @@
+Feature de seleção de idioma do aplicativo Abely.
+
+Objetivo:
+Permitir que o usuário escolha o idioma preferido na primeira vez que abre o app.
+
+Fluxo:
+1. Exibido apenas uma vez (primeira abertura do app)
+2. Usuário escolhe entre Português, Inglês ou Espanhol
+3. Idioma é salvo via PreferencesHelper (SharedPreferences)
+4. Flag "idioma_configurado" é marcada para não exibir novamente
+5. Navega para LoginView
+
+Estrutura:
+- idioma_controller.dart - gerencia seleção e salvamento
+- idioma_view.dart - UI com lista de idiomas e flags
+
+Dependências:
+- PreferencesHelper (salvar idioma e flag)
+- AbelyLanguageSelector widget (exibir cada idioma com flag)
+
+Restrições:
+- Navegação direta com Get.off() para LoginView
+- Idiomas disponíveis: pt (Português), en (Inglês), es (Espanhol)
+- Flags em lib/assets/images/flags/ (brasil.png, ingles.png, espanha.png)
+- Não faz parte de auth, é uma feature core independente
+
+TODO:
+- Integrar com sistema de i18n do GetX para aplicar idioma em todo o app
+- Aguardando definição de tradução no app
+
+Estado atual: UI completa, salvamento funcional, aguardando integração com i18n.

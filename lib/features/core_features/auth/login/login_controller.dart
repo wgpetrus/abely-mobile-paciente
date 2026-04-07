@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:abely/core/helpers/snackbar_service.dart';
 import 'package:abely/features/core_features/auth/helpers/auth_repository.dart';
-import 'package:abely/features/core_features/auth/autenticar/otp/otp_bottomsheet.dart';
+import 'package:abely/features/core_features/auth/otp/otp_bottomsheet.dart';
 import 'package:abely/features/inner_features/home/home_view.dart';
 
 /// Gerencia o estado e fluxo da tela de login/signup.

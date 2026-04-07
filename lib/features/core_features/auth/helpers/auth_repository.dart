@@ -2,8 +2,7 @@ import 'package:amplify_flutter/amplify_flutter.dart';
 import 'package:amplify_auth_cognito/amplify_auth_cognito.dart';
 import 'package:abely/core/config/amplify_config.dart' as config;
 import 'package:abely/core/helpers/logger.dart';
-import 'package:abely/features/core_features/auth/helpers/auth_resultado.dart';
-import 'package:abely/features/core_features/auth/helpers/erro_tradutor.dart';
+import 'package:abely/features/core_features/auth/helpers/autherrors_helper.dart';
 
 /// Repository de autenticação usando AWS Amplify Cognito.
 ///

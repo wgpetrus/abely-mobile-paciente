@@ -5,9 +5,10 @@ Gerenciar o fluxo completo de autenticação do usuário usando AWS Amplify Cogn
 
 Fluxos principais:
 1. Wrapper - verifica estado do usuário (idioma, autenticação, perfil) e redireciona para tela apropriada
-2. Selecionar Idioma - escolha de idioma inicial do app (exibido apenas uma vez)
-3. Autenticar/Entrar - login passwordless (sem senha) com email + OTP, ou redes sociais (Google, Apple, Instagram)
-4. Autenticar/OTP - verificação de código OTP via bottomsheet
+2. Login - login passwordless (sem senha) com email + OTP, ou redes sociais (Google, Apple, Instagram)
+3. OTP - verificação de código OTP via bottomsheet ou tela dedicada
+
+Nota: Seleção de idioma foi movida para lib/core/idioma/ (não faz mais parte de auth)
 
 Integração AWS Amplify Cognito:
 - Repository pattern: AuthRepository centraliza toda integração com Amplify
@@ -33,12 +34,10 @@ Restrições e decisões de arquitetura:
 
 Estrutura:
 - wrapper/ - tela inicial de verificação de estado (usa AuthRepository.esta_autenticado)
-- selecionaridioma/ - escolha de idioma inicial
-- autenticar/entrar/ - login passwordless e social (usa AuthRepository)
-- autenticar/otp/ - verificação de código OTP (usa AuthRepository.confirmar_codigo)
+- login/ - login passwordless e social (usa AuthRepository)
+- otp/ - verificação de código OTP (usa AuthRepository.confirmar_codigo)
 - helpers/auth_repository.dart - centraliza integração com Amplify
-- helpers/auth_resultado.dart - model de resultado padronizado
-- helpers/erro_tradutor.dart - traduz erros do Amplify para português
+- helpers/autherrors_helper.dart - resultado padronizado (AuthResultado) e tradutor de erros (ErroTradutor)
 
 Métodos do AuthRepository:
 - inicializar_amplify() - inicializa Amplify (chamado no main.dart)

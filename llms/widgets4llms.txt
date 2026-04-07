@@ -1319,10 +1319,10 @@ AbelyRating(
 - **SEMPRE** usar `Get.theme.colorScheme` para cores principais
 - **SEMPRE** usar `Get.theme.semanticColors` para cores semânticas
 - Cores disponíveis:
-  - Primary: `#003C42`
-  - Secondary: `#00AED1`
-  - Background: `#EDEDED`
-  - Semantic: success (verde), error (vermelho), warning (laranja), info (azul)
+  - Primary: `#1DD3B0` (verde água)
+  - Secondary: `#086375` (azul)
+  - Background: `#EEF7F5` (fundo padrão claro)
+  - Semantic: success (verde), error (vermelho), warning (amarelo), info (azul)
 
 ### Tipografia
 - **SEMPRE** usar `Get.textTheme` para estilos de texto
