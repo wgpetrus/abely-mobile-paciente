@@ -53,20 +53,27 @@ class OtpController extends GetxController {
 
     _is_loading.value = true;
 
-    final resultado = await _authRepository.confirmarCodigo(
-      email,
-      otpcode.value,
-    );
+    // usar método correto baseado no modo (0 = login, 1 = signup)
+    final resultado = current_mode.value == 1
+        ? await _authRepository.confirmarRegistro(email, otpcode.value)
+        : await _authRepository.confirmarLogin(otpcode.value);
 
     _is_loading.value = false;
 
     if (resultado.sucesso) {
-      SnackbarService.success('Código verificado com sucesso!');
-      
-      // backend ainda não retorna informação se perfil está completo
-      // quando implementar, verificar resultado.perfilCompleto para decidir navegação
-      // perfil completo → Home, perfil incompleto → Setup
-      Get.offAll(() => const HomeView());
+      if (current_mode.value == 1) {
+        // após confirmar registro, usuário precisa fazer login
+        SnackbarService.success('Conta criada! Agora faça login');
+        Get.back(); // volta para tela de login
+      } else {
+        // após confirmar login, usuário está autenticado
+        SnackbarService.success('Login realizado com sucesso!');
+        
+        // TODO: verificar se perfil está completo
+        // quando backend implementar, verificar resultado.perfilCompleto
+        // perfil completo → Home, perfil incompleto → Setup
+        Get.offAll(() => const HomeView());
+      }
     } else {
       SnackbarService.error(
         resultado.mensagem_erro ?? 'Código inválido. Tente novamente',

@@ -41,9 +41,11 @@ class AuthRepository {
       final plugin_auth = AmplifyAuthCognito();
       await Amplify.addPlugin(plugin_auth);
 
-      // backend ainda não forneceu amplify_outputs.json
-      // usando configuração manual do AmplifyConfig por enquanto
-      // quando backend fornecer, substituir por: await Amplify.configure(amplifyconfig);
+      // configurando Amplify com estrutura manual do AmplifyConfig
+      // TODO: quando backend fornecer amplify_outputs.json, substituir por:
+      // import 'amplifyconfiguration.dart';
+      // await Amplify.configure(amplifyconfig);
+      await Amplify.configure(config.AmplifyConfig.amplifyConfiguration);
 
       Logger.info('[AuthRepository] Amplify inicializado com sucesso');
     } on AmplifyException catch (e) {
@@ -148,20 +150,29 @@ class AuthRepository {
         username: email,
       );
 
-      if (resultado.isSignedIn) {
-        final usuario = await Amplify.Auth.getCurrentUser();
-        Logger.info(
-          '[AuthRepository] login concluído — userId: ${usuario.userId}',
-        );
-        return AuthResultado.sucesso(
-          user_id: usuario.userId,
-          usuario: usuario,
-        );
-      } else {
-        Logger.info(
-          '[AuthRepository] login requer confirmação OTP — email: $email',
-        );
-        return AuthResultado.sucesso(precisa_confirmacao: true);
+      // verificar qual é o próximo passo do fluxo
+      switch (resultado.nextStep.signInStep) {
+        case AuthSignInStep.confirmSignInWithCustomChallenge:
+          Logger.info(
+            '[AuthRepository] login requer OTP — email: $email',
+          );
+          return AuthResultado.sucesso(precisa_confirmacao: true);
+
+        case AuthSignInStep.done:
+          final usuario = await Amplify.Auth.getCurrentUser();
+          Logger.info(
+            '[AuthRepository] login concluído — userId: ${usuario.userId}',
+          );
+          return AuthResultado.sucesso(
+            user_id: usuario.userId,
+            usuario: usuario,
+          );
+
+        default:
+          Logger.erro(
+            '[AuthRepository] fluxo inesperado — step: ${resultado.nextStep.signInStep}',
+          );
+          return AuthResultado.erro('Fluxo de autenticação inesperado');
       }
     } on AuthException catch (e) {
       final mensagem = ErroTradutor.traduzir(e.message);
@@ -175,22 +186,20 @@ class AuthRepository {
     }
   }
 
-  /// Confirma código OTP enviado por email.
+  /// Confirma código OTP após registro (signUp).
   ///
-  /// Usado após registrarComEmail() ou loginComEmail()
-  /// quando precisa_confirmacao = true.
+  /// Usado apenas após registrarComEmail() quando precisa_confirmacao = true.
+  /// Confirma o registro mas NÃO autentica o usuário.
+  /// Após confirmação, usuário deve fazer login.
   ///
   /// Parâmetros:
   /// - email: Email do usuário
   /// - codigo: Código OTP de 5 dígitos
   ///
   /// Retorna AuthResultado indicando sucesso ou erro.
-  Future<AuthResultado> confirmarCodigo(String email, String codigo) async {
+  Future<AuthResultado> confirmarRegistro(String email, String codigo) async {
     try {
-      // backend ainda não definiu se usa confirmSignUp ou confirmSignIn
-      // estrutura pode mudar quando Custom Auth Flow estiver completo
-      
-      Logger.info('[AuthRepository] tentativa de confirmação — email: $email');
+      Logger.info('[AuthRepository] confirmando registro — email: $email');
 
       final resultado = await Amplify.Auth.confirmSignUp(
         username: email,
@@ -198,22 +207,62 @@ class AuthRepository {
       );
 
       if (resultado.isSignUpComplete) {
-        Logger.info('[AuthRepository] confirmação concluída — email: $email');
+        Logger.info('[AuthRepository] registro confirmado — email: $email');
         return AuthResultado.sucesso();
       } else {
-        Logger.aviso(
-          '[AuthRepository] confirmação incompleta — email: $email',
-        );
+        Logger.aviso('[AuthRepository] registro incompleto — email: $email');
         return AuthResultado.erro('Confirmação incompleta');
       }
     } on AuthException catch (e) {
       final mensagem = ErroTradutor.traduzir(e.message);
       Logger.erro(
-        '[AuthRepository] erro ao confirmar código — email: $email, erro: ${e.message}',
+        '[AuthRepository] erro ao confirmar registro — email: $email, erro: ${e.message}',
       );
       return AuthResultado.erro(mensagem);
     } catch (e) {
-      Logger.erro('[AuthRepository] erro inesperado ao confirmar — $e');
+      Logger.erro('[AuthRepository] erro inesperado ao confirmar registro — $e');
+      return AuthResultado.erro('Erro ao confirmar código. Tente novamente');
+    }
+  }
+
+  /// Confirma código OTP após login (signIn).
+  ///
+  /// Usado apenas após loginComEmail() quando precisa_confirmacao = true.
+  /// Confirma o login e autentica o usuário.
+  ///
+  /// Parâmetros:
+  /// - codigo: Código OTP de 5 dígitos
+  ///
+  /// Retorna AuthResultado indicando sucesso ou erro.
+  Future<AuthResultado> confirmarLogin(String codigo) async {
+    try {
+      Logger.info('[AuthRepository] confirmando login');
+
+      final resultado = await Amplify.Auth.confirmSignIn(
+        confirmationValue: codigo,
+      );
+
+      if (resultado.isSignedIn) {
+        final usuario = await Amplify.Auth.getCurrentUser();
+        Logger.info(
+          '[AuthRepository] login confirmado — userId: ${usuario.userId}',
+        );
+        return AuthResultado.sucesso(
+          user_id: usuario.userId,
+          usuario: usuario,
+        );
+      } else {
+        Logger.aviso('[AuthRepository] login incompleto');
+        return AuthResultado.erro('Confirmação incompleta');
+      }
+    } on AuthException catch (e) {
+      final mensagem = ErroTradutor.traduzir(e.message);
+      Logger.erro(
+        '[AuthRepository] erro ao confirmar login — erro: ${e.message}',
+      );
+      return AuthResultado.erro(mensagem);
+    } catch (e) {
+      Logger.erro('[AuthRepository] erro inesperado ao confirmar login — $e');
       return AuthResultado.erro('Erro ao confirmar código. Tente novamente');
     }
   }
